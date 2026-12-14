@@ -1,1 +1,7068 @@
-{"version":"2026-12-14","nota":"Consumo mixto en litros (kWh si es eléctrico) cada 100 km y depreciación anual: estimados a verificar. Precios de lista de referencia, con su fecha.","modelos":[{"nombre":"Fiat Cronos","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.043,"lista":{"v":40400000,"mon":"ARS","fecha":"dic 2026"},"nota":"Fabricado en Córdoba. Versión de lista: Like 1.3 MT.","depFuente":"guía CCA dic 2026"},{"nombre":"Fiat Argo","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.053,"nota":"Dejó de venderse 0km en 2026: se carga como usado.","depFuente":"guía CCA dic 2026"},{"nombre":"Fiat Pulse","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.049,"lista":{"v":48460000,"mon":"ARS","fecha":"dic 2026"},"nota":"Versión de lista: Drive 1.3 MT.","depFuente":"guía CCA dic 2026"},{"nombre":"Fiat 600 Hybrid","motor":"hev","origen":"imp","consumo":5.3,"dep":0.1,"lista":{"v":49340000,"mon":"ARS","fecha":"dic 2026"},"nota":"Híbrido liviano (48 V): confirmá en API si tiene la exención de patente."},{"nombre":"Fiat Palio","motor":"nafta","origen":"nac","consumo":7.2,"dep":0.065,"depFuente":"guía CCA dic 2026"},{"nombre":"Fiat Uno","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.07},{"nombre":"Peugeot 208","motor":"nafta","origen":"nac","consumo":6.8,"dep":0.041,"lista":{"v":34960000,"mon":"ARS","fecha":"sep 2026"},"nota":"Fabricado en El Palomar. Versión de lista: Active MT.","depFuente":"guía CCA dic 2026"},{"nombre":"Peugeot 2008","motor":"nafta","origen":"nac","consumo":6.8,"dep":0.038,"depFuente":"guía CCA dic 2026"},{"nombre":"Peugeot 308","motor":"nafta","origen":"nac","consumo":8.0,"dep":0.042,"depFuente":"guía CCA dic 2026"},{"nombre":"Citroën C3","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.066,"depFuente":"guía CCA dic 2026"},{"nombre":"Renault Kwid","motor":"nafta","origen":"nac","consumo":5.5,"dep":0.052,"lista":{"v":26950000,"mon":"ARS","fecha":"dic 2026"},"nota":"El 0km más barato de diciembre 2026. Versión de lista: Techno.","depFuente":"guía CCA dic 2026"},{"nombre":"Renault Sandero","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.049,"depFuente":"guía CCA dic 2026"},{"nombre":"Renault Clio","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.07},{"nombre":"Renault Kardian","motor":"nafta","origen":"nac","consumo":6.3,"dep":0.09},{"nombre":"Renault Duster","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.069,"depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Gol Trend","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.053,"nota":"El usado más vendido del país: fácil de revender.","depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Gol","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.07},{"nombre":"Volkswagen Polo","motor":"nafta","origen":"nac","consumo":6.8,"dep":0.048,"lista":{"v":40466000,"mon":"ARS","fecha":"dic 2026"},"nota":"Versión de lista: Track.","depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Tera","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.08,"lista":{"v":39591050,"mon":"ARS","fecha":"dic 2026"},"nota":"Versión de lista: Trend 1.6 MSI manual."},{"nombre":"Volkswagen Nivus","motor":"nafta","origen":"nac","consumo":6.3,"dep":0.048,"depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen T-Cross","motor":"nafta","origen":"nac","consumo":6.8,"dep":0.049,"lista":{"v":39646250,"mon":"ARS","fecha":"nov 2026"},"nota":"Precio de lista: versión más barata.","depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Taos","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.053,"depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Vento","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.077,"depFuente":"guía CCA dic 2026"},{"nombre":"Chevrolet Onix","motor":"nafta","origen":"nac","consumo":6.0,"dep":0.049,"lista":{"v":34279900,"mon":"ARS","fecha":"dic 2026"},"nota":"Versión de lista: LT Turbo MT.","depFuente":"guía CCA dic 2026"},{"nombre":"Chevrolet Tracker","motor":"nafta","origen":"nac","consumo":6.8,"dep":0.04,"depFuente":"guía CCA dic 2026"},{"nombre":"Chevrolet Cruze","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.039,"nota":"Fabricado en Alvear (Santa Fe): repuestos y service sencillos.","depFuente":"guía CCA dic 2026"},{"nombre":"Chevrolet Corsa","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.07},{"nombre":"Chevrolet Classic","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.07},{"nombre":"Chevrolet Prisma","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.06,"depFuente":"guía CCA dic 2026"},{"nombre":"Chevrolet Spin","motor":"nafta","origen":"nac","consumo":9.0,"dep":0.065,"depFuente":"guía CCA dic 2026"},{"nombre":"Ford Ka","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.056,"depFuente":"guía CCA dic 2026"},{"nombre":"Ford Fiesta","motor":"nafta","origen":"nac","consumo":7.0,"dep":0.045,"depFuente":"guía CCA dic 2026"},{"nombre":"Ford Focus","motor":"nafta","origen":"nac","consumo":8.5,"dep":0.076,"depFuente":"guía CCA dic 2026"},{"nombre":"Ford EcoSport","motor":"nafta","origen":"nac","consumo":8.5,"dep":0.055,"depFuente":"guía CCA dic 2026"},{"nombre":"Ford Territory","motor":"nafta","origen":"imp","consumo":8.5,"dep":0.052,"nota":"Fabricado en China.","depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Etios","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.043,"depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Yaris Cross HEV","motor":"hev","origen":"nac","consumo":4.5,"dep":0.06,"lista":{"v":54528000,"mon":"ARS","fecha":"dic 2026"},"nota":"Versión de lista: SEG HEV."},{"nombre":"Toyota Yaris Cross","motor":"nafta","origen":"nac","consumo":6.5,"dep":0.06,"lista":{"v":41962000,"mon":"ARS","fecha":"dic 2026"},"nota":"Precio de lista: versión más barata."},{"nombre":"Toyota Yaris","motor":"nafta","origen":"nac","consumo":6.3,"dep":0.05,"depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Corolla Cross HEV","motor":"hev","origen":"nac","consumo":5.5,"dep":0.043,"nota":"El híbrido usado más vendido del país.","depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Corolla Cross","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.039,"depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Corolla HEV","motor":"hev","origen":"nac","consumo":4.5,"dep":0.039,"depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Corolla","motor":"nafta","origen":"nac","consumo":7.5,"dep":0.051,"depFuente":"guía CCA dic 2026"},{"nombre":"Toyota Hilux","motor":"diesel","origen":"nac","consumo":9.5,"dep":0.044,"nota":"La más vendida del país, 0km y usada: reventa muy firme.","depFuente":"guía CCA dic 2026"},{"nombre":"Ford Ranger","motor":"diesel","origen":"nac","consumo":9.0,"dep":0.048,"depFuente":"guía CCA dic 2026"},{"nombre":"Volkswagen Amarok","motor":"diesel","origen":"nac","consumo":10.0,"dep":0.053,"depFuente":"guía CCA dic 2026"},{"nombre":"BYD Dolphin Mini","motor":"ev","origen":"imp","consumo":11,"dep":0.13,"incierta":true,"lista":{"v":36800660,"mon":"ARS","fecha":"nov 2026"}},{"nombre":"BYD Yuan Pro","motor":"ev","origen":"imp","consumo":14,"dep":0.13,"incierta":true,"lista":{"v":29990,"mon":"USD","fecha":"2026"}},{"nombre":"BYD Atto 2 DM-i","motor":"hev","origen":"imp","consumo":4.0,"dep":0.12,"incierta":true,"lista":{"v":51503900,"mon":"ARS","fecha":"dic 2026"},"nota":"Híbrido enchufable: el consumo supone que lo cargás seguido. Versión de lista: GS."},{"nombre":"BYD Song Pro DM-i","motor":"hev","origen":"imp","consumo":4.5,"dep":0.12,"incierta":true,"lista":{"v":34990,"mon":"USD","fecha":"2026"},"nota":"Híbrido enchufable: el consumo supone que lo cargás seguido."},{"nombre":"Chery Tiggo 2 Pro Max","motor":"nafta","origen":"imp","consumo":7.8,"dep":0.06,"incierta":true,"lista":{"v":25500,"mon":"USD","fecha":"2026"},"nota":"Versión de lista: CVT Confort.","depFuente":"guía CCA dic 2026"},{"nombre":"Chery Tiggo 4 Hybrid","motor":"hev","origen":"imp","consumo":5.5,"dep":0.11,"incierta":true,"lista":{"v":33500,"mon":"USD","fecha":"2026"}},{"nombre":"Chery Tiggo 7 Pro Hybrid","motor":"hev","origen":"imp","consumo":5.8,"dep":0.11,"incierta":true,"lista":{"v":32900,"mon":"USD","fecha":"2026"}},{"nombre":"Haval Jolion Pro HEV","motor":"hev","origen":"imp","consumo":5.5,"dep":0.11,"incierta":true,"lista":{"v":28990,"mon":"USD","fecha":"2026"}},{"nombre":"Haval H6 HEV","motor":"hev","origen":"imp","consumo":5.5,"dep":0.11,"incierta":true,"lista":{"v":33500,"mon":"USD","fecha":"2026"}},{"nombre":"MG ZS HEV","motor":"hev","origen":"imp","consumo":5.2,"dep":0.11,"incierta":true,"lista":{"v":27500,"mon":"USD","fecha":"2026"}},{"nombre":"MG 3 HEV","motor":"hev","origen":"imp","consumo":4.5,"dep":0.11,"incierta":true,"lista":{"v":23500,"mon":"USD","fecha":"2026"}},{"nombre":"BAIC X35","motor":"nafta","origen":"imp","consumo":7.8,"dep":0.041,"incierta":true,"lista":{"v":25500,"mon":"USD","fecha":"2026"},"depFuente":"guía CCA dic 2026"},{"nombre":"BAIC BJ30 HEV","motor":"hev","origen":"imp","consumo":6.5,"dep":0.11,"incierta":true,"lista":{"v":35800,"mon":"USD","fecha":"2026"}}],"guiaCCA":{"Fiat Cronos":{"2018":[13689000,15843500,18115000],"2019":[14272000,17178000,20286000],"2020":[15057000,18581000,20470000],"2021":[16081000,19558000,21076000],"2022":[16885000,20401000,22168000],"2023":[18353000,21086000,23495000],"2024":[19849000,22413000,24670000],"2025":[20842000,24357000,26066000]},"Fiat Argo":{"2017":[13302000,15421000,16681000],"2018":[13707000,15891000,17189000],"2019":[15204000,17726000,19329000],"2020":[16009000,18923000,20099000],"2021":[16644000,19674000,20897000],"2022":[17899000,18816000,21996000],"2023":[19359000,19359000,19359000],"2025":[20979000,20979000,20979000]},"Fiat Pulse":{"2022":[20580000,21388000,25100000],"2023":[21609000,24002000,28779000],"2024":[22747000,25266000,30294000],"2025":[23884000,28833000,34370000]},"Fiat 600 Hybrid":{"2025":[30480000,30480000,30480000]},"Fiat Palio":{"2012":[8085000,10184000,11964000],"2013":[8408000,10841000,12927000],"2014":[8994000,11637000,14142000],"2015":[9619000,12362500,15045000],"2016":[11191000,13194000,15796000],"2017":[11745000,13335000,16891000],"2018":[12901000,17483000,18017000]},"Fiat Uno":{"2012":[7583000,8240000,10835000],"2013":[7722000,9559000,11414000],"2014":[7921000,8545500,11706000],"2015":[8107000,8720000,12195000],"2016":[11262000,11262000,11262000],"2018":[12980000,12980000,12980000],"2019":[13907000,13907000,13907000],"2020":[14733000,14733000,14733000],"2021":[15600000,15600000,15600000]},"Peugeot 208":{"2013":[9074000,9943000,12050000],"2014":[9323000,11048000,15278000],"2015":[9886000,11409000,15713000],"2016":[10497000,12350000,14969000],"2017":[11279000,13353000,18598000],"2018":[12277000,14376000,19901000],"2019":[13259000,15377000,19651000],"2020":[14059000,16301000,20616000],"2021":[15325000,18042000,26527000],"2022":[15931000,19310000,27574000],"2023":[16558000,19777000,28661000],"2024":[17836000,20181000,24674000],"2025":[19289000,22162000,27203000]},"Peugeot 2008":{"2016":[11612000,13814000,14724000],"2017":[12102000,14397000,15346000],"2018":[13076000,15247500,16581000],"2019":[14258000,17164000,21687000],"2020":[15074000,19093000,22107000],"2021":[15487000,19617000,22713000],"2022":[19133000,20570000,21443000],"2023":[20472000,22010000,22944000],"2024":[25298000,27368000,30582000],"2025":[26629000,30713500,35669000]},"Peugeot 308":{"2012":[10144000,12143000,25867000],"2013":[10349000,12458000,26390000],"2014":[10755000,12787000,27700000],"2015":[11047000,13466000,28804000],"2016":[12674000,15883500,17794000],"2017":[12843000,16765500,32025000],"2018":[13357000,17026500,33306000],"2019":[17256000,19459000,37914000],"2020":[19252000,19928000,35297000],"2021":[20215000,21004000,37062000],"2022":[21934000,22364000,38915000],"2023":[23000000,23451000,40806000]},"Citroën C3":{"2012":[8207000,9123500,10961000],"2013":[8532000,9506000,11395000],"2014":[9658000,10241000,12069000],"2015":[9848000,10619000,12307000],"2016":[10049000,11730000,13837000],"2017":[11491000,13756000,15857000],"2018":[12568000,14868500,15952000],"2019":[13700000,15808000,17389000],"2020":[15248000,17785000,19354000],"2021":[16019000,19063000,20098000],"2022":[15480000,18785000,20905000],"2023":[16254000,19537500,22390000],"2024":[17953000,21628000,23082000],"2025":[22451000,23570000,24681000]},"Renault Kwid":{"2017":[9975000,10594500,11107000],"2018":[10378000,11022500,11556000],"2019":[11208000,12195000,13097000],"2020":[11769000,12804000,13751000],"2021":[12357000,13445000,14439000],"2022":[13444000,14282000,15161000],"2025":[19407000,19407000,19407000]},"Renault Sandero":{"2012":[7664000,8364000,9587000],"2013":[8213000,9169000,10151000],"2014":[9214000,9658000,10644000],"2015":[9569000,10516000,11687000],"2016":[9258000,11107500,14677000],"2017":[9616000,11766000,15467000],"2018":[10089000,12510000,16227000],"2019":[12075000,13805500,18107000],"2020":[15286000,17922500,21610000],"2021":[15877000,18363000,22447000],"2022":[16713000,19127000,23308000],"2023":[18050000,20437000,22267000],"2024":[19900000,23016000,23381000],"2025":[20895000,24167000,24550000]},"Renault Clio":{"2012":[6907000,8669000,10323000],"2013":[8844000,10073000,11319000],"2014":[10084000,10953000,11988000],"2015":[10326000,11596000,12291000],"2016":[10740000,11713000,12710000],"2017":[11484000,12525000,13267000]},"Renault Kardian":{"2024":[24078000,26992000,29248000],"2025":[25282000,29180000,32811000]},"Renault Duster":{"2012":[10504000,11745500,14702000],"2013":[10909000,13878000,15535000],"2014":[11887000,14431000,16132000],"2015":[12460000,14269000,16515000],"2016":[13847000,15684000,17227000],"2017":[15518000,17189000,19306000],"2018":[16892000,18877000,21255000],"2019":[18553000,20964500,23345000],"2020":[19863000,22099000,24381000],"2021":[21187000,23435500,26537000],"2022":[22246000,24607500,27863000],"2023":[24522000,26317000,30447000],"2024":[27645000,28533000,32050000],"2025":[29304000,30245000,33973000]},"Volkswagen Gol Trend":{"2012":[7616000,9217000,10215000],"2013":[7949000,9783000,11557000],"2014":[8395000,10031500,11963000],"2015":[9348000,11031000,13673000],"2016":[9692000,12202500,14426000],"2017":[10812000,13933000,15140000],"2018":[11350000,14625000,15893000],"2019":[12139000,15642000,16998000],"2020":[15539000,16289000,17062000],"2021":[17202000,18031500,18888000],"2022":[18062000,18242500,18423000]},"Volkswagen Gol":{"2012":[6327000,6982000,7705000],"2013":[6806000,7515000,8281000],"2014":[7116000,7852500,8666000],"2015":[7535000,8315000,9176000],"2016":[7834000,8645000,9541000]},"Volkswagen Polo":{"2015":[11139000,11433000,11727000],"2016":[11627000,11934000,12241000],"2017":[12202000,13495500,16017000],"2018":[12937000,15988500,20014000],"2019":[13618000,17464000,21067000],"2020":[16665000,18801000,29850000],"2021":[17498000,20105500,31343000],"2022":[18094000,22885500,32910000],"2023":[18629000,21376500,29354000],"2024":[19560000,22528000,30822000],"2025":[20538000,25535000,32363000]},"Volkswagen Tera":{"2025":[25266000,28924500,32759000]},"Volkswagen Nivus":{"2020":[18055000,22851000,24456000],"2021":[18958000,23994000,25679000],"2022":[18911000,23079000,27841000],"2023":[21246000,23483000,29790000],"2024":[23483000,24910000,31358000],"2025":[24224000,26221000,33234000]},"Volkswagen T-Cross":{"2019":[16033000,20129000,24126000],"2020":[16876000,21531000,25396000],"2021":[17720000,22607000,26666000],"2022":[19673000,24239000,27294000],"2023":[21051000,25843000,29204000],"2024":[24982000,28893000,32479000],"2025":[26792000,30664000,34237000]},"Volkswagen Taos":{"2021":[26864000,29209000,30865000],"2022":[28278000,30746000,32489000],"2023":[30258000,33227000,34764000],"2024":[32487000,35322000,36029000],"2025":[34112000,37088000,37830000]},"Volkswagen Vento":{"2012":[10353000,12295000,14305000],"2013":[10763000,13017500,15498000],"2014":[11400000,14192000,16414000],"2015":[11841000,14372000,17381000],"2016":[13970000,16928500,24538000],"2017":[15102000,18393000,26526000],"2018":[19933000,22300500,30251000],"2019":[23817000,30069000,33456000],"2020":[25071000,29319500,35217000],"2021":[31214000,32193000,33172000],"2022":[34198000,34198000,34198000],"2023":[36592000,39661000,42730000],"2024":[44867000,44867000,44867000],"2025":[50197000,50360000,50523000]},"Chevrolet Onix":{"2013":[10900000,11374000,11659000],"2014":[11084000,11545000,11824000],"2015":[11309000,11812000,12031000],"2016":[10347000,12113000,13326000],"2017":[10757000,13341000,14174000],"2018":[11510000,14550500,15991000],"2019":[12305000,16539000,17443000],"2020":[12953000,17577500,21002000],"2021":[13601000,18487000,22052000],"2022":[16710000,20489000,23213000],"2023":[17546000,21514000,24374000],"2024":[18469000,22646000,25657000],"2025":[22589000,24935000,27328000]},"Chevrolet Tracker":{"2013":[11610000,13061000,14368000],"2014":[12317000,13796000,15089000],"2015":[13209000,14723000,16004000],"2016":[14139000,15759000,17130000],"2017":[15119000,17389500,18700000],"2018":[17228000,19358000,20193000],"2019":[18945000,20136500,22205000],"2020":[19892000,21998000,24396000],"2021":[20673000,22544000,26670000],"2022":[21761000,23730500,28074000],"2023":[22849000,25281000,30355000],"2024":[23535000,26331000,32204000],"2025":[25517000,32912000,36347000]},"Chevrolet Cruze":{"2012":[9276000,11381000,12225000],"2013":[9644000,11842000,13441000],"2014":[10274000,12414000,13840000],"2015":[10577000,13043000,14827000],"2016":[10916000,14021500,17380000],"2017":[13123000,16612500,19071000],"2018":[13236000,17875000,20318000],"2019":[14989000,20363000,23017000],"2020":[17882000,20038000,23362000],"2021":[18648000,21144500,24455000],"2022":[19629000,21740000,25743000],"2023":[22149000,23370500,27030000],"2024":[22834000,24337500,27866000]},"Chevrolet Classic":{"2012":[7288000,8370000,9122000],"2013":[7574000,8895500,9711000],"2014":[8971000,9322000,9685000],"2015":[9715000,9888500,10062000],"2016":[10301000,10484500,10668000]},"Chevrolet Prisma":{"2012":[9057000,9224500,9392000],"2013":[9125000,10057500,11433000],"2014":[10824000,11586000,11853000],"2015":[11023000,11778000,12040000],"2016":[11073000,12269500,14258000],"2017":[11541000,13268000,14860000],"2018":[12473000,14309000,16417000],"2019":[14250000,15420000,17730000],"2020":[15000000,16232000,18664000]},"Chevrolet Spin":{"2012":[9317000,10818500,11946000],"2013":[9525000,11636500,12512000],"2014":[10511000,12398000,13252000],"2015":[11451000,13026000,13821000],"2016":[12268000,13931500,14806000],"2017":[12875000,14621500,15538000],"2018":[14041000,16717000,17967000],"2019":[16783000,18904000,19781000],"2020":[18126000,20416000,21363000],"2021":[18686000,21262000,23190000],"2022":[21972000,23470000,24350000],"2023":[23071000,24643000,25567000],"2024":[24224000,25534500,26845000],"2025":[25432000,26906500,28381000]},"Ford Ka":{"2012":[7697000,8954000,9755000],"2013":[7890000,9124500,9902000],"2014":[8141000,8544500,8948000],"2015":[8378000,8780000,9182000],"2016":[10518000,11432000,12495000],"2017":[10969000,12105000,13285000],"2018":[11411000,13508500,15304000],"2019":[12687000,15181000,16528000],"2020":[13321000,15940000,17354000],"2021":[13987000,16737000,18222000]},"Ford Fiesta":{"2012":[6914000,8003000,11793000],"2013":[7614000,10008000,12177000],"2014":[7910000,10578000,12870000],"2015":[10583000,11831000,13660000],"2016":[11007000,12305500,14208000],"2017":[11210000,12531500,14469000],"2018":[11885000,13838000,16340000],"2019":[12890000,15416000,17200000],"2020":[13534000,16187000,18060000]},"Ford Focus":{"2012":[8742000,10607000,11945000],"2013":[9101000,11591500,14090000],"2014":[9371000,11997500,14629000],"2015":[11036000,13875500,15718000],"2016":[12495000,15248500,16406000],"2017":[13417000,16079500,17616000],"2018":[14645000,17374500,19138000],"2019":[15909000,18874500,20791000],"2020":[17182000,20384500,22454000]},"Ford EcoSport":{"2012":[9377000,11505500,12970000],"2013":[11576000,12506500,14643000],"2014":[12185000,13165000,15414000],"2015":[13201000,14178500,16478000],"2016":[14283000,15242500,17563000],"2017":[15273000,17377000,20466000],"2018":[16447000,19026000,23116000],"2019":[17414000,20145000,23413000],"2020":[18459000,21354000,24236000],"2021":[20381000,22668000,25448000],"2022":[21401000,23675000,23929000],"2023":[23113000,25569000,25843000]},"Ford Territory":{"2020":[28729000,29578500,30428000],"2021":[30165000,31057000,31949000],"2022":[31673000,32609500,33546000],"2023":[34207000,35594500,38137000],"2024":[36799000,38471500,40144000],"2025":[38639000,42175000,50845000]},"Toyota Etios":{"2013":[10597000,11255500,12325000],"2014":[11026000,12030000,13424000],"2015":[11374000,12938000,14235000],"2016":[11748000,13916500,16183000],"2017":[13178000,15439500,17320000],"2018":[13459000,15912500,18014000],"2019":[14530000,17023000,19095000],"2020":[14699000,17691000,19677000],"2021":[16219000,19304500,20460000],"2022":[15275000,20722000,22336000],"2023":[16333000,22158000,23884000]},"Toyota Yaris":{"2016":[16386000,16386000,16386000],"2017":[17063000,17063000,17063000],"2018":[15040000,17835000,20948000],"2019":[16236000,20461000,23416000],"2020":[17244000,20912500,24835000],"2021":[18686000,22943000,60805000],"2022":[19437000,23349000,63845000],"2023":[20793000,24709000,68952000],"2024":[21679000,25924000,72581000],"2025":[22763000,27346000,81128000]},"Toyota Corolla Cross HEV":{"2021":[28445000,30561500,32678000],"2022":[29868000,32089500,34311000],"2023":[31361000,34478000,37828000],"2024":[33947000,36472500,38998000],"2025":[35645000,38296500,40948000]},"Toyota Corolla Cross":{"2021":[25383000,31348000,33754000],"2022":[26652000,34178000,37141000],"2023":[27984000,36751000,40948000],"2024":[30292000,38846500,42215000],"2025":[31807000,40789500,44325000]},"Toyota Corolla HEV":{"2023":[30735000,32891000,35047000],"2024":[31686000,33908500,36131000],"2025":[33270000,36436000,39834000]},"Toyota Corolla":{"2012":[9777000,12082500,14334000],"2013":[10294000,13439000,14481000],"2014":[12782000,15583500,17623000],"2015":[13160000,16535000,18442000],"2016":[14872000,17551500,19048000],"2017":[15461000,19038500,22312000],"2018":[17944000,21220500,23876000],"2019":[19379000,23420500,28638000],"2020":[20530000,24056000,30145000],"2021":[21557000,26035500,31652000],"2022":[22635000,27337000,33235000],"2023":[24013000,29411000,35259000],"2024":[26809000,31716000,35843000],"2025":[28150000,34085500,39517000]},"Toyota Hilux":{"2012":[16933000,24618500,32699000],"2013":[18075000,25521000,33706000],"2014":[18272000,26568000,35089000],"2015":[18423000,29114000,40196000],"2016":[20209000,30515000,40319000],"2017":[20446000,32502000,40793000],"2018":[20693000,34462500,47688000],"2019":[21735000,37298000,49186000],"2020":[22452000,38754000,50242000],"2021":[24096000,40158000,52703000],"2022":[25060000,42806000,57004000],"2023":[26313000,45457000,66694000],"2024":[29083000,43883000,72311000],"2025":[30537000,46319000,75926000]},"Ford Ranger":{"2012":[10709000,14147000,21941000],"2013":[11322000,15326000,22616000],"2014":[13072000,16607500,23953000],"2015":[13186000,18448000,24895000],"2016":[13216000,19270000,27753000],"2017":[14133000,21288500,29965000],"2018":[15861000,22219000,32364000],"2019":[17402000,24045000,49917000],"2020":[18396000,25571000,52821000],"2021":[19127000,26586000,54919000],"2022":[20083000,28276000,57664000],"2023":[22338000,33569000,76715000],"2024":[30160000,43824000,79912000],"2025":[31668000,46015000,83907000]},"Volkswagen Amarok":{"2012":[12923000,18392000,23435000],"2013":[13435000,19051000,24363000],"2014":[13778000,22196500,25836000],"2015":[14318000,23869000,29564000],"2016":[14889000,25494000,31549000],"2017":[16614000,25056000,39022000],"2018":[17269000,27280000,41388000],"2019":[18295000,26179000,44300000],"2020":[19084000,30428000,47021000],"2021":[20039000,31950000,49372000],"2022":[23791000,36118000,52426000],"2023":[26220000,42617000,56096000],"2024":[27531000,44748000,61465000],"2025":[35749000,44018500,64538000]},"BYD Dolphin Mini":{"2025":[24896000,25437500,25979000]},"BYD Yuan Pro":{"2025":[32476000,33017500,33559000]},"BYD Song Pro DM-i":{"2025":[37891000,38974000,40057000]},"Chery Tiggo 2 Pro Max":{"0km":[23000000,24250000,25500000],"2018":[12489000,13232500,13976000],"2019":[13375000,14171000,14967000],"2020":[13785000,15426000,16216000],"2021":[14510000,17239000,19246000],"2022":[15236000,18101000,20208000],"2023":[19741000,20278000,21825000],"2024":[20278000,22233000,24249000],"2025":[21292000,24560000,28156000]},"Chery Tiggo 4 Hybrid":{"0km":[35500000,35500000,35500000],"2025":[31180000,31180000,31180000]},"Chery Tiggo 7 Pro Hybrid":{"0km":[32900000,34700000,36500000],"2025":[34714000,34714000,34714000]},"Haval Jolion Pro HEV":{"0km":[28990000,29990000,30990000],"2025":[30107000,31613000,33119000]},"Haval H6 HEV":{"0km":[35500000,35500000,35500000],"2025":[30571000,31483500,32396000]},"MG ZS HEV":{"0km":[27500000,28700000,29900000],"2025":[27874000,27874000,27874000]},"MG 3 HEV":{"0km":[23500000,24700000,25900000],"2025":[23105000,23105000,23105000]},"BAIC X35":{"0km":[28200000,28200000,28200000],"2017":[13235000,13925000,14615000],"2018":[13769000,14486500,15204000],"2019":[14870000,15645500,16421000],"2020":[16060000,16897000,17734000],"2021":[15330000,16129000,16928000],"2022":[16096000,16935500,17775000],"2023":[17384000,18290500,19197000],"2024":[23041000,24577000,25480000],"2025":[25601000,27308000,28311000]},"BAIC BJ30 HEV":{"0km":[35800000,39150000,42500000],"2025":[35942000,39764500,43587000]}},"guiaMes":"dic 2026"}
+{
+ "version": "2026-12-14",
+ "nota": "Consumo mixto en litros (kWh si es eléctrico) cada 100 km y depreciación anual: estimados a verificar. Precios de lista de referencia, con su fecha.",
+ "modelos": [
+  {
+   "nombre": "Fiat Cronos",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.043,
+   "lista": {
+    "v": 40400000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Fabricado en Córdoba. Versión de lista: Like 1.3 MT.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Argo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.053,
+   "nota": "Dejó de venderse 0km en 2026: se carga como usado.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Pulse",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.049,
+   "lista": {
+    "v": 48460000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Drive 1.3 MT.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat 600 Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.3,
+   "dep": 0.1,
+   "lista": {
+    "v": 49340000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Híbrido liviano (48 V): confirmá en API si tiene la exención de patente."
+  },
+  {
+   "nombre": "Fiat Palio",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.2,
+   "dep": 0.065,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Uno",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Peugeot 208",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.041,
+   "lista": {
+    "v": 34960000,
+    "mon": "ARS",
+    "fecha": "sep 2026"
+   },
+   "nota": "Fabricado en El Palomar. Versión de lista: Active MT.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Peugeot 2008",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.038,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Peugeot 308",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.042,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Citroën C3",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.066,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Kwid",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 5.5,
+   "dep": 0.052,
+   "lista": {
+    "v": 26950000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "El 0km más barato de diciembre 2026. Versión de lista: Techno.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Sandero",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.049,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Clio",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Renault Kardian",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.09
+  },
+  {
+   "nombre": "Renault Duster",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.069,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Gol Trend",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.053,
+   "nota": "El usado más vendido del país: fácil de revender.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Gol",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Volkswagen Polo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.048,
+   "lista": {
+    "v": 40466000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Track.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Tera",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.08,
+   "lista": {
+    "v": 39591050,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Trend 1.6 MSI manual."
+  },
+  {
+   "nombre": "Volkswagen Nivus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen T-Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.049,
+   "lista": {
+    "v": 39646250,
+    "mon": "ARS",
+    "fecha": "nov 2026"
+   },
+   "nota": "Precio de lista: versión más barata.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Taos",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.053,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Vento",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.077,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Onix",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.0,
+   "dep": 0.049,
+   "lista": {
+    "v": 34279900,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: LT Turbo MT.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Tracker",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.04,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Cruze",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.039,
+   "nota": "Fabricado en Alvear (Santa Fe): repuestos y service sencillos.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Corsa",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Classic",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Prisma",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.06,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Spin",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 9.0,
+   "dep": 0.065,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford Ka",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford Fiesta",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.045,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford Focus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.5,
+   "dep": 0.076,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford EcoSport",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.5,
+   "dep": 0.055,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford Territory",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.052,
+   "nota": "Fabricado en China.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Etios",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.043,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Yaris Cross HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 4.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 54528000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: SEG HEV."
+  },
+  {
+   "nombre": "Toyota Yaris Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 41962000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Precio de lista: versión más barata."
+  },
+  {
+   "nombre": "Toyota Yaris",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.05,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Corolla Cross HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 5.5,
+   "dep": 0.043,
+   "nota": "El híbrido usado más vendido del país.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Corolla Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.039,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Corolla HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 4.5,
+   "dep": 0.039,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Corolla",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.051,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota Hilux",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.5,
+   "dep": 0.044,
+   "nota": "La más vendida del país, 0km y usada: reventa muy firme.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Ford Ranger",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.0,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Amarok",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 10.0,
+   "dep": 0.053,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "BYD Dolphin Mini",
+   "motor": "ev",
+   "origen": "imp",
+   "consumo": 11,
+   "dep": 0.13,
+   "incierta": true,
+   "lista": {
+    "v": 36800660,
+    "mon": "ARS",
+    "fecha": "nov 2026"
+   }
+  },
+  {
+   "nombre": "BYD Yuan Pro",
+   "motor": "ev",
+   "origen": "imp",
+   "consumo": 14,
+   "dep": 0.13,
+   "incierta": true,
+   "lista": {
+    "v": 29990,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "BYD Atto 2 DM-i",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.0,
+   "dep": 0.12,
+   "incierta": true,
+   "lista": {
+    "v": 51503900,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Híbrido enchufable: el consumo supone que lo cargás seguido. Versión de lista: GS."
+  },
+  {
+   "nombre": "BYD Song Pro DM-i",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.5,
+   "dep": 0.12,
+   "incierta": true,
+   "lista": {
+    "v": 34990,
+    "mon": "USD",
+    "fecha": "2026"
+   },
+   "nota": "Híbrido enchufable: el consumo supone que lo cargás seguido."
+  },
+  {
+   "nombre": "Chery Tiggo 2 Pro Max",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.8,
+   "dep": 0.06,
+   "incierta": true,
+   "lista": {
+    "v": 25500,
+    "mon": "USD",
+    "fecha": "2026"
+   },
+   "nota": "Versión de lista: CVT Confort.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chery Tiggo 4 Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 33500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Chery Tiggo 7 Pro Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.8,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 32900,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Haval Jolion Pro HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 28990,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Haval H6 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 33500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "MG ZS HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.2,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 27500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "MG 3 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 23500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "BAIC X35",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.8,
+   "dep": 0.041,
+   "incierta": true,
+   "lista": {
+    "v": 25500,
+    "mon": "USD",
+    "fecha": "2026"
+   },
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "BAIC BJ30 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 6.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 35800,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Honda Fit",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.068,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Honda City",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 39490000,
+    "mon": "ARS",
+    "fecha": "nov 2026"
+   },
+   "nota": "Precio de lista: City Hatchback EXL (preventa)."
+  },
+  {
+   "nombre": "Honda Civic Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.5,
+   "dep": 0.07,
+   "lista": {
+    "v": 49900,
+    "mon": "USD",
+    "fecha": "dic 2026"
+   },
+   "nota": "Precio promocional de diciembre (antes US$ 54.000)."
+  },
+  {
+   "nombre": "Honda Civic",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.0,
+   "dep": 0.06,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Honda HR-V",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.045,
+   "lista": {
+    "v": 45890000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: LX CVT.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Honda WR-V",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Honda CR-V Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 6.0,
+   "dep": 0.07,
+   "lista": {
+    "v": 70900,
+    "mon": "USD",
+    "fecha": "dic 2026"
+   },
+   "nota": "Precio promocional de diciembre (antes US$ 74.900)."
+  },
+  {
+   "nombre": "Honda CR-V",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.063,
+   "lista": {
+    "v": 64800,
+    "mon": "USD",
+    "fecha": "dic 2026"
+   },
+   "nota": "Precio promocional de diciembre: EXL (antes US$ 70.800).",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Honda ZR-V",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 59990000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: TRG."
+  },
+  {
+   "nombre": "Nissan March",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.059,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Versa",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 6.5,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Sentra",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.0,
+   "dep": 0.053,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Kicks",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.052,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Note",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 6.5,
+   "dep": 0.068,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Tiida",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Nissan X-Trail",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.072,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Nissan Frontier",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.5,
+   "dep": 0.048,
+   "nota": "Pick-up fabricada en Córdoba.",
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Jeep Renegade",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.053,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Jeep Compass",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.5,
+   "dep": 0.06,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Hyundai HB20",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Hyundai Creta",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.051,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Hyundai Tucson",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.063,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Hyundai i30",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Kia Picanto",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 6.0,
+   "dep": 0.061,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Kia Rio",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 6.5,
+   "dep": 0.051,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Kia Cerato",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.5,
+   "dep": 0.045,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Kia Sportage",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.073,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Kia Seltos",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Renault Logan",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.059,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Sandero Stepway",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Captur",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.069,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Duster Oroch",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.065,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Kangoo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.069,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Fluence",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.062,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Renault Alaskan",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.5,
+   "dep": 0.049,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Citroën C4 Cactus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Citroën C4 Lounge",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.045,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Citroën C3 Aircross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.067,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Citroën Basalt",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Citroën Berlingo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Mobi",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 5.8,
+   "dep": 0.059,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Strada",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.071,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Toro",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 9.0,
+   "dep": 0.06,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Siena",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.081,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Grand Siena",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Fiat Punto",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Fiat Idea",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Fiat Fastback",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Peugeot 207",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Peugeot 408",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.055,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Peugeot 3008",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.0,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Peugeot Partner",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.049,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Suran",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.053,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Fox",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Up!",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 5.5,
+   "dep": 0.043,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Virtus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.054,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Voyage",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Saveiro",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Golf",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.5,
+   "dep": 0.078,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Tiguan",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.066,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Volkswagen Bora",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet S10",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.5,
+   "dep": 0.055,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Agile",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Sonic",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Cobalt",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.055,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Chevrolet Celta",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Montana",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.061,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota SW4",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 10.5,
+   "dep": 0.034,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota RAV4 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.048,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Toyota RAV4",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.061,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Mitsubishi L200",
+   "motor": "diesel",
+   "origen": "imp",
+   "consumo": 9.5,
+   "dep": 0.056,
+   "depFuente": "guía CCA dic 2026"
+  },
+  {
+   "nombre": "Mitsubishi Outlander",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.046,
+   "depFuente": "guía CCA dic 2026"
+  }
+ ],
+ "guiaCCA": {
+  "Fiat Cronos": {
+   "2018": [
+    13689000,
+    15843500,
+    18115000
+   ],
+   "2019": [
+    14272000,
+    17178000,
+    20286000
+   ],
+   "2020": [
+    15057000,
+    18581000,
+    20470000
+   ],
+   "2021": [
+    16081000,
+    19558000,
+    21076000
+   ],
+   "2022": [
+    16885000,
+    20401000,
+    22168000
+   ],
+   "2023": [
+    18353000,
+    21086000,
+    23495000
+   ],
+   "2024": [
+    19849000,
+    22413000,
+    24670000
+   ],
+   "2025": [
+    20842000,
+    24357000,
+    26066000
+   ]
+  },
+  "Fiat Argo": {
+   "2017": [
+    13302000,
+    15421000,
+    16681000
+   ],
+   "2018": [
+    13707000,
+    15891000,
+    17189000
+   ],
+   "2019": [
+    15204000,
+    17726000,
+    19329000
+   ],
+   "2020": [
+    16009000,
+    18923000,
+    20099000
+   ],
+   "2021": [
+    16644000,
+    19674000,
+    20897000
+   ],
+   "2022": [
+    17899000,
+    18816000,
+    21996000
+   ],
+   "2023": [
+    19359000,
+    19359000,
+    19359000
+   ],
+   "2025": [
+    20979000,
+    20979000,
+    20979000
+   ]
+  },
+  "Fiat Pulse": {
+   "2022": [
+    20580000,
+    21388000,
+    25100000
+   ],
+   "2023": [
+    21609000,
+    24002000,
+    28779000
+   ],
+   "2024": [
+    22747000,
+    25266000,
+    30294000
+   ],
+   "2025": [
+    23884000,
+    28833000,
+    34370000
+   ]
+  },
+  "Fiat 600 Hybrid": {
+   "2025": [
+    30480000,
+    30480000,
+    30480000
+   ]
+  },
+  "Fiat Palio": {
+   "2012": [
+    8085000,
+    10184000,
+    11964000
+   ],
+   "2013": [
+    8408000,
+    10841000,
+    12927000
+   ],
+   "2014": [
+    8994000,
+    11637000,
+    14142000
+   ],
+   "2015": [
+    9619000,
+    12362500,
+    15045000
+   ],
+   "2016": [
+    11191000,
+    13194000,
+    15796000
+   ],
+   "2017": [
+    11745000,
+    13335000,
+    16891000
+   ],
+   "2018": [
+    12901000,
+    17483000,
+    18017000
+   ]
+  },
+  "Fiat Uno": {
+   "2012": [
+    7583000,
+    8240000,
+    10835000
+   ],
+   "2013": [
+    7722000,
+    9559000,
+    11414000
+   ],
+   "2014": [
+    7921000,
+    8545500,
+    11706000
+   ],
+   "2015": [
+    8107000,
+    8720000,
+    12195000
+   ],
+   "2016": [
+    11262000,
+    11262000,
+    11262000
+   ],
+   "2018": [
+    12980000,
+    12980000,
+    12980000
+   ],
+   "2019": [
+    13907000,
+    13907000,
+    13907000
+   ],
+   "2020": [
+    14733000,
+    14733000,
+    14733000
+   ],
+   "2021": [
+    15600000,
+    15600000,
+    15600000
+   ]
+  },
+  "Peugeot 208": {
+   "2013": [
+    9074000,
+    9943000,
+    12050000
+   ],
+   "2014": [
+    9323000,
+    11048000,
+    15278000
+   ],
+   "2015": [
+    9886000,
+    11409000,
+    15713000
+   ],
+   "2016": [
+    10497000,
+    12350000,
+    14969000
+   ],
+   "2017": [
+    11279000,
+    13353000,
+    18598000
+   ],
+   "2018": [
+    12277000,
+    14376000,
+    19901000
+   ],
+   "2019": [
+    13259000,
+    15377000,
+    19651000
+   ],
+   "2020": [
+    14059000,
+    16301000,
+    20616000
+   ],
+   "2021": [
+    15325000,
+    18042000,
+    26527000
+   ],
+   "2022": [
+    15931000,
+    19310000,
+    27574000
+   ],
+   "2023": [
+    16558000,
+    19777000,
+    28661000
+   ],
+   "2024": [
+    17836000,
+    20181000,
+    24674000
+   ],
+   "2025": [
+    19289000,
+    22162000,
+    27203000
+   ]
+  },
+  "Peugeot 2008": {
+   "2016": [
+    11612000,
+    13814000,
+    14724000
+   ],
+   "2017": [
+    12102000,
+    14397000,
+    15346000
+   ],
+   "2018": [
+    13076000,
+    15247500,
+    16581000
+   ],
+   "2019": [
+    14258000,
+    17164000,
+    21687000
+   ],
+   "2020": [
+    15074000,
+    19093000,
+    22107000
+   ],
+   "2021": [
+    15487000,
+    19617000,
+    22713000
+   ],
+   "2022": [
+    19133000,
+    20570000,
+    21443000
+   ],
+   "2023": [
+    20472000,
+    22010000,
+    22944000
+   ],
+   "2024": [
+    25298000,
+    27368000,
+    30582000
+   ],
+   "2025": [
+    26629000,
+    30713500,
+    35669000
+   ]
+  },
+  "Peugeot 308": {
+   "2012": [
+    10144000,
+    12143000,
+    25867000
+   ],
+   "2013": [
+    10349000,
+    12458000,
+    26390000
+   ],
+   "2014": [
+    10755000,
+    12787000,
+    27700000
+   ],
+   "2015": [
+    11047000,
+    13466000,
+    28804000
+   ],
+   "2016": [
+    12674000,
+    15883500,
+    17794000
+   ],
+   "2017": [
+    12843000,
+    16765500,
+    32025000
+   ],
+   "2018": [
+    13357000,
+    17026500,
+    33306000
+   ],
+   "2019": [
+    17256000,
+    19459000,
+    37914000
+   ],
+   "2020": [
+    19252000,
+    19928000,
+    35297000
+   ],
+   "2021": [
+    20215000,
+    21004000,
+    37062000
+   ],
+   "2022": [
+    21934000,
+    22364000,
+    38915000
+   ],
+   "2023": [
+    23000000,
+    23451000,
+    40806000
+   ]
+  },
+  "Citroën C3": {
+   "2012": [
+    8207000,
+    9123500,
+    10961000
+   ],
+   "2013": [
+    8532000,
+    9506000,
+    11395000
+   ],
+   "2014": [
+    9658000,
+    10241000,
+    12069000
+   ],
+   "2015": [
+    9848000,
+    10619000,
+    12307000
+   ],
+   "2016": [
+    10049000,
+    11730000,
+    13837000
+   ],
+   "2017": [
+    11491000,
+    13756000,
+    15857000
+   ],
+   "2018": [
+    12568000,
+    14868500,
+    15952000
+   ],
+   "2019": [
+    13700000,
+    15808000,
+    17389000
+   ],
+   "2020": [
+    15248000,
+    17785000,
+    19354000
+   ],
+   "2021": [
+    16019000,
+    19063000,
+    20098000
+   ],
+   "2022": [
+    15480000,
+    18785000,
+    20905000
+   ],
+   "2023": [
+    16254000,
+    19537500,
+    22390000
+   ],
+   "2024": [
+    17953000,
+    21628000,
+    23082000
+   ],
+   "2025": [
+    22451000,
+    23570000,
+    24681000
+   ]
+  },
+  "Renault Kwid": {
+   "2017": [
+    9975000,
+    10594500,
+    11107000
+   ],
+   "2018": [
+    10378000,
+    11022500,
+    11556000
+   ],
+   "2019": [
+    11208000,
+    12195000,
+    13097000
+   ],
+   "2020": [
+    11769000,
+    12804000,
+    13751000
+   ],
+   "2021": [
+    12357000,
+    13445000,
+    14439000
+   ],
+   "2022": [
+    13444000,
+    14282000,
+    15161000
+   ],
+   "2025": [
+    19407000,
+    19407000,
+    19407000
+   ]
+  },
+  "Renault Sandero": {
+   "2012": [
+    7664000,
+    8364000,
+    9587000
+   ],
+   "2013": [
+    8213000,
+    9169000,
+    10151000
+   ],
+   "2014": [
+    9214000,
+    9658000,
+    10644000
+   ],
+   "2015": [
+    9569000,
+    10516000,
+    11687000
+   ],
+   "2016": [
+    9258000,
+    11107500,
+    14677000
+   ],
+   "2017": [
+    9616000,
+    11766000,
+    15467000
+   ],
+   "2018": [
+    10089000,
+    12510000,
+    16227000
+   ],
+   "2019": [
+    12075000,
+    13805500,
+    18107000
+   ],
+   "2020": [
+    15286000,
+    17922500,
+    21610000
+   ],
+   "2021": [
+    15877000,
+    18363000,
+    22447000
+   ],
+   "2022": [
+    16713000,
+    19127000,
+    23308000
+   ],
+   "2023": [
+    18050000,
+    20437000,
+    22267000
+   ],
+   "2024": [
+    19900000,
+    23016000,
+    23381000
+   ],
+   "2025": [
+    20895000,
+    24167000,
+    24550000
+   ]
+  },
+  "Renault Clio": {
+   "2012": [
+    6907000,
+    8669000,
+    10323000
+   ],
+   "2013": [
+    8844000,
+    10073000,
+    11319000
+   ],
+   "2014": [
+    10084000,
+    10953000,
+    11988000
+   ],
+   "2015": [
+    10326000,
+    11596000,
+    12291000
+   ],
+   "2016": [
+    10740000,
+    11713000,
+    12710000
+   ],
+   "2017": [
+    11484000,
+    12525000,
+    13267000
+   ]
+  },
+  "Renault Kardian": {
+   "2024": [
+    24078000,
+    26992000,
+    29248000
+   ],
+   "2025": [
+    25282000,
+    29180000,
+    32811000
+   ]
+  },
+  "Renault Duster": {
+   "2012": [
+    10504000,
+    11745500,
+    14702000
+   ],
+   "2013": [
+    10909000,
+    13878000,
+    15535000
+   ],
+   "2014": [
+    11887000,
+    14431000,
+    16132000
+   ],
+   "2015": [
+    12460000,
+    14269000,
+    16515000
+   ],
+   "2016": [
+    13847000,
+    15684000,
+    17227000
+   ],
+   "2017": [
+    15518000,
+    17189000,
+    19306000
+   ],
+   "2018": [
+    16892000,
+    18877000,
+    21255000
+   ],
+   "2019": [
+    18553000,
+    20964500,
+    23345000
+   ],
+   "2020": [
+    19863000,
+    22099000,
+    24381000
+   ],
+   "2021": [
+    21187000,
+    23435500,
+    26537000
+   ],
+   "2022": [
+    22246000,
+    24607500,
+    27863000
+   ],
+   "2023": [
+    24522000,
+    26317000,
+    30447000
+   ],
+   "2024": [
+    27645000,
+    28533000,
+    32050000
+   ],
+   "2025": [
+    29304000,
+    30245000,
+    33973000
+   ]
+  },
+  "Volkswagen Gol Trend": {
+   "2012": [
+    7616000,
+    9217000,
+    10215000
+   ],
+   "2013": [
+    7949000,
+    9783000,
+    11557000
+   ],
+   "2014": [
+    8395000,
+    10031500,
+    11963000
+   ],
+   "2015": [
+    9348000,
+    11031000,
+    13673000
+   ],
+   "2016": [
+    9692000,
+    12202500,
+    14426000
+   ],
+   "2017": [
+    10812000,
+    13933000,
+    15140000
+   ],
+   "2018": [
+    11350000,
+    14625000,
+    15893000
+   ],
+   "2019": [
+    12139000,
+    15642000,
+    16998000
+   ],
+   "2020": [
+    15539000,
+    16289000,
+    17062000
+   ],
+   "2021": [
+    17202000,
+    18031500,
+    18888000
+   ],
+   "2022": [
+    18062000,
+    18242500,
+    18423000
+   ]
+  },
+  "Volkswagen Gol": {
+   "2012": [
+    6327000,
+    6982000,
+    7705000
+   ],
+   "2013": [
+    6806000,
+    7515000,
+    8281000
+   ],
+   "2014": [
+    7116000,
+    7852500,
+    8666000
+   ],
+   "2015": [
+    7535000,
+    8315000,
+    9176000
+   ],
+   "2016": [
+    7834000,
+    8645000,
+    9541000
+   ]
+  },
+  "Volkswagen Polo": {
+   "2015": [
+    11139000,
+    11433000,
+    11727000
+   ],
+   "2016": [
+    11627000,
+    11934000,
+    12241000
+   ],
+   "2017": [
+    12202000,
+    13495500,
+    16017000
+   ],
+   "2018": [
+    12937000,
+    15988500,
+    20014000
+   ],
+   "2019": [
+    13618000,
+    17464000,
+    21067000
+   ],
+   "2020": [
+    16665000,
+    18801000,
+    29850000
+   ],
+   "2021": [
+    17498000,
+    20105500,
+    31343000
+   ],
+   "2022": [
+    18094000,
+    22885500,
+    32910000
+   ],
+   "2023": [
+    18629000,
+    21376500,
+    29354000
+   ],
+   "2024": [
+    19560000,
+    22528000,
+    30822000
+   ],
+   "2025": [
+    20538000,
+    25535000,
+    32363000
+   ]
+  },
+  "Volkswagen Tera": {
+   "2025": [
+    25266000,
+    28924500,
+    32759000
+   ]
+  },
+  "Volkswagen Nivus": {
+   "2020": [
+    18055000,
+    22851000,
+    24456000
+   ],
+   "2021": [
+    18958000,
+    23994000,
+    25679000
+   ],
+   "2022": [
+    18911000,
+    23079000,
+    27841000
+   ],
+   "2023": [
+    21246000,
+    23483000,
+    29790000
+   ],
+   "2024": [
+    23483000,
+    24910000,
+    31358000
+   ],
+   "2025": [
+    24224000,
+    26221000,
+    33234000
+   ]
+  },
+  "Volkswagen T-Cross": {
+   "2019": [
+    16033000,
+    20129000,
+    24126000
+   ],
+   "2020": [
+    16876000,
+    21531000,
+    25396000
+   ],
+   "2021": [
+    17720000,
+    22607000,
+    26666000
+   ],
+   "2022": [
+    19673000,
+    24239000,
+    27294000
+   ],
+   "2023": [
+    21051000,
+    25843000,
+    29204000
+   ],
+   "2024": [
+    24982000,
+    28893000,
+    32479000
+   ],
+   "2025": [
+    26792000,
+    30664000,
+    34237000
+   ]
+  },
+  "Volkswagen Taos": {
+   "2021": [
+    26864000,
+    29209000,
+    30865000
+   ],
+   "2022": [
+    28278000,
+    30746000,
+    32489000
+   ],
+   "2023": [
+    30258000,
+    33227000,
+    34764000
+   ],
+   "2024": [
+    32487000,
+    35322000,
+    36029000
+   ],
+   "2025": [
+    34112000,
+    37088000,
+    37830000
+   ]
+  },
+  "Volkswagen Vento": {
+   "2012": [
+    10353000,
+    12295000,
+    14305000
+   ],
+   "2013": [
+    10763000,
+    13017500,
+    15498000
+   ],
+   "2014": [
+    11400000,
+    14192000,
+    16414000
+   ],
+   "2015": [
+    11841000,
+    14372000,
+    17381000
+   ],
+   "2016": [
+    13970000,
+    16928500,
+    24538000
+   ],
+   "2017": [
+    15102000,
+    18393000,
+    26526000
+   ],
+   "2018": [
+    19933000,
+    22300500,
+    30251000
+   ],
+   "2019": [
+    23817000,
+    30069000,
+    33456000
+   ],
+   "2020": [
+    25071000,
+    29319500,
+    35217000
+   ],
+   "2021": [
+    31214000,
+    32193000,
+    33172000
+   ],
+   "2022": [
+    34198000,
+    34198000,
+    34198000
+   ],
+   "2023": [
+    36592000,
+    39661000,
+    42730000
+   ],
+   "2024": [
+    44867000,
+    44867000,
+    44867000
+   ],
+   "2025": [
+    50197000,
+    50360000,
+    50523000
+   ]
+  },
+  "Chevrolet Onix": {
+   "2013": [
+    10900000,
+    11374000,
+    11659000
+   ],
+   "2014": [
+    11084000,
+    11545000,
+    11824000
+   ],
+   "2015": [
+    11309000,
+    11812000,
+    12031000
+   ],
+   "2016": [
+    10347000,
+    12113000,
+    13326000
+   ],
+   "2017": [
+    10757000,
+    13341000,
+    14174000
+   ],
+   "2018": [
+    11510000,
+    14550500,
+    15991000
+   ],
+   "2019": [
+    12305000,
+    16539000,
+    17443000
+   ],
+   "2020": [
+    12953000,
+    17577500,
+    21002000
+   ],
+   "2021": [
+    13601000,
+    18487000,
+    22052000
+   ],
+   "2022": [
+    16710000,
+    20489000,
+    23213000
+   ],
+   "2023": [
+    17546000,
+    21514000,
+    24374000
+   ],
+   "2024": [
+    18469000,
+    22646000,
+    25657000
+   ],
+   "2025": [
+    22589000,
+    24935000,
+    27328000
+   ]
+  },
+  "Chevrolet Tracker": {
+   "2013": [
+    11610000,
+    13061000,
+    14368000
+   ],
+   "2014": [
+    12317000,
+    13796000,
+    15089000
+   ],
+   "2015": [
+    13209000,
+    14723000,
+    16004000
+   ],
+   "2016": [
+    14139000,
+    15759000,
+    17130000
+   ],
+   "2017": [
+    15119000,
+    17389500,
+    18700000
+   ],
+   "2018": [
+    17228000,
+    19358000,
+    20193000
+   ],
+   "2019": [
+    18945000,
+    20136500,
+    22205000
+   ],
+   "2020": [
+    19892000,
+    21998000,
+    24396000
+   ],
+   "2021": [
+    20673000,
+    22544000,
+    26670000
+   ],
+   "2022": [
+    21761000,
+    23730500,
+    28074000
+   ],
+   "2023": [
+    22849000,
+    25281000,
+    30355000
+   ],
+   "2024": [
+    23535000,
+    26331000,
+    32204000
+   ],
+   "2025": [
+    25517000,
+    32912000,
+    36347000
+   ]
+  },
+  "Chevrolet Cruze": {
+   "2012": [
+    9276000,
+    11381000,
+    12225000
+   ],
+   "2013": [
+    9644000,
+    11842000,
+    13441000
+   ],
+   "2014": [
+    10274000,
+    12414000,
+    13840000
+   ],
+   "2015": [
+    10577000,
+    13043000,
+    14827000
+   ],
+   "2016": [
+    10916000,
+    14021500,
+    17380000
+   ],
+   "2017": [
+    13123000,
+    16612500,
+    19071000
+   ],
+   "2018": [
+    13236000,
+    17875000,
+    20318000
+   ],
+   "2019": [
+    14989000,
+    20363000,
+    23017000
+   ],
+   "2020": [
+    17882000,
+    20038000,
+    23362000
+   ],
+   "2021": [
+    18648000,
+    21144500,
+    24455000
+   ],
+   "2022": [
+    19629000,
+    21740000,
+    25743000
+   ],
+   "2023": [
+    22149000,
+    23370500,
+    27030000
+   ],
+   "2024": [
+    22834000,
+    24337500,
+    27866000
+   ]
+  },
+  "Chevrolet Classic": {
+   "2012": [
+    7288000,
+    8370000,
+    9122000
+   ],
+   "2013": [
+    7574000,
+    8895500,
+    9711000
+   ],
+   "2014": [
+    8971000,
+    9322000,
+    9685000
+   ],
+   "2015": [
+    9715000,
+    9888500,
+    10062000
+   ],
+   "2016": [
+    10301000,
+    10484500,
+    10668000
+   ]
+  },
+  "Chevrolet Prisma": {
+   "2012": [
+    9057000,
+    9224500,
+    9392000
+   ],
+   "2013": [
+    9125000,
+    10057500,
+    11433000
+   ],
+   "2014": [
+    10824000,
+    11586000,
+    11853000
+   ],
+   "2015": [
+    11023000,
+    11778000,
+    12040000
+   ],
+   "2016": [
+    11073000,
+    12269500,
+    14258000
+   ],
+   "2017": [
+    11541000,
+    13268000,
+    14860000
+   ],
+   "2018": [
+    12473000,
+    14309000,
+    16417000
+   ],
+   "2019": [
+    14250000,
+    15420000,
+    17730000
+   ],
+   "2020": [
+    15000000,
+    16232000,
+    18664000
+   ]
+  },
+  "Chevrolet Spin": {
+   "2012": [
+    9317000,
+    10818500,
+    11946000
+   ],
+   "2013": [
+    9525000,
+    11636500,
+    12512000
+   ],
+   "2014": [
+    10511000,
+    12398000,
+    13252000
+   ],
+   "2015": [
+    11451000,
+    13026000,
+    13821000
+   ],
+   "2016": [
+    12268000,
+    13931500,
+    14806000
+   ],
+   "2017": [
+    12875000,
+    14621500,
+    15538000
+   ],
+   "2018": [
+    14041000,
+    16717000,
+    17967000
+   ],
+   "2019": [
+    16783000,
+    18904000,
+    19781000
+   ],
+   "2020": [
+    18126000,
+    20416000,
+    21363000
+   ],
+   "2021": [
+    18686000,
+    21262000,
+    23190000
+   ],
+   "2022": [
+    21972000,
+    23470000,
+    24350000
+   ],
+   "2023": [
+    23071000,
+    24643000,
+    25567000
+   ],
+   "2024": [
+    24224000,
+    25534500,
+    26845000
+   ],
+   "2025": [
+    25432000,
+    26906500,
+    28381000
+   ]
+  },
+  "Ford Ka": {
+   "2012": [
+    7697000,
+    8954000,
+    9755000
+   ],
+   "2013": [
+    7890000,
+    9124500,
+    9902000
+   ],
+   "2014": [
+    8141000,
+    8544500,
+    8948000
+   ],
+   "2015": [
+    8378000,
+    8780000,
+    9182000
+   ],
+   "2016": [
+    10518000,
+    11432000,
+    12495000
+   ],
+   "2017": [
+    10969000,
+    12105000,
+    13285000
+   ],
+   "2018": [
+    11411000,
+    13508500,
+    15304000
+   ],
+   "2019": [
+    12687000,
+    15181000,
+    16528000
+   ],
+   "2020": [
+    13321000,
+    15940000,
+    17354000
+   ],
+   "2021": [
+    13987000,
+    16737000,
+    18222000
+   ]
+  },
+  "Ford Fiesta": {
+   "2012": [
+    6914000,
+    8003000,
+    11793000
+   ],
+   "2013": [
+    7614000,
+    10008000,
+    12177000
+   ],
+   "2014": [
+    7910000,
+    10578000,
+    12870000
+   ],
+   "2015": [
+    10583000,
+    11831000,
+    13660000
+   ],
+   "2016": [
+    11007000,
+    12305500,
+    14208000
+   ],
+   "2017": [
+    11210000,
+    12531500,
+    14469000
+   ],
+   "2018": [
+    11885000,
+    13838000,
+    16340000
+   ],
+   "2019": [
+    12890000,
+    15416000,
+    17200000
+   ],
+   "2020": [
+    13534000,
+    16187000,
+    18060000
+   ]
+  },
+  "Ford Focus": {
+   "2012": [
+    8742000,
+    10607000,
+    11945000
+   ],
+   "2013": [
+    9101000,
+    11591500,
+    14090000
+   ],
+   "2014": [
+    9371000,
+    11997500,
+    14629000
+   ],
+   "2015": [
+    11036000,
+    13875500,
+    15718000
+   ],
+   "2016": [
+    12495000,
+    15248500,
+    16406000
+   ],
+   "2017": [
+    13417000,
+    16079500,
+    17616000
+   ],
+   "2018": [
+    14645000,
+    17374500,
+    19138000
+   ],
+   "2019": [
+    15909000,
+    18874500,
+    20791000
+   ],
+   "2020": [
+    17182000,
+    20384500,
+    22454000
+   ]
+  },
+  "Ford EcoSport": {
+   "2012": [
+    9377000,
+    11505500,
+    12970000
+   ],
+   "2013": [
+    11576000,
+    12506500,
+    14643000
+   ],
+   "2014": [
+    12185000,
+    13165000,
+    15414000
+   ],
+   "2015": [
+    13201000,
+    14178500,
+    16478000
+   ],
+   "2016": [
+    14283000,
+    15242500,
+    17563000
+   ],
+   "2017": [
+    15273000,
+    17377000,
+    20466000
+   ],
+   "2018": [
+    16447000,
+    19026000,
+    23116000
+   ],
+   "2019": [
+    17414000,
+    20145000,
+    23413000
+   ],
+   "2020": [
+    18459000,
+    21354000,
+    24236000
+   ],
+   "2021": [
+    20381000,
+    22668000,
+    25448000
+   ],
+   "2022": [
+    21401000,
+    23675000,
+    23929000
+   ],
+   "2023": [
+    23113000,
+    25569000,
+    25843000
+   ]
+  },
+  "Ford Territory": {
+   "2020": [
+    28729000,
+    29578500,
+    30428000
+   ],
+   "2021": [
+    30165000,
+    31057000,
+    31949000
+   ],
+   "2022": [
+    31673000,
+    32609500,
+    33546000
+   ],
+   "2023": [
+    34207000,
+    35594500,
+    38137000
+   ],
+   "2024": [
+    36799000,
+    38471500,
+    40144000
+   ],
+   "2025": [
+    38639000,
+    42175000,
+    50845000
+   ]
+  },
+  "Toyota Etios": {
+   "2013": [
+    10597000,
+    11255500,
+    12325000
+   ],
+   "2014": [
+    11026000,
+    12030000,
+    13424000
+   ],
+   "2015": [
+    11374000,
+    12938000,
+    14235000
+   ],
+   "2016": [
+    11748000,
+    13916500,
+    16183000
+   ],
+   "2017": [
+    13178000,
+    15439500,
+    17320000
+   ],
+   "2018": [
+    13459000,
+    15912500,
+    18014000
+   ],
+   "2019": [
+    14530000,
+    17023000,
+    19095000
+   ],
+   "2020": [
+    14699000,
+    17691000,
+    19677000
+   ],
+   "2021": [
+    16219000,
+    19304500,
+    20460000
+   ],
+   "2022": [
+    15275000,
+    20722000,
+    22336000
+   ],
+   "2023": [
+    16333000,
+    22158000,
+    23884000
+   ]
+  },
+  "Toyota Yaris": {
+   "2016": [
+    16386000,
+    16386000,
+    16386000
+   ],
+   "2017": [
+    17063000,
+    17063000,
+    17063000
+   ],
+   "2018": [
+    15040000,
+    17835000,
+    20948000
+   ],
+   "2019": [
+    16236000,
+    20461000,
+    23416000
+   ],
+   "2020": [
+    17244000,
+    20912500,
+    24835000
+   ],
+   "2021": [
+    18686000,
+    22943000,
+    60805000
+   ],
+   "2022": [
+    19437000,
+    23349000,
+    63845000
+   ],
+   "2023": [
+    20793000,
+    24709000,
+    68952000
+   ],
+   "2024": [
+    21679000,
+    25924000,
+    72581000
+   ],
+   "2025": [
+    22763000,
+    27346000,
+    81128000
+   ]
+  },
+  "Toyota Corolla Cross HEV": {
+   "2021": [
+    28445000,
+    30561500,
+    32678000
+   ],
+   "2022": [
+    29868000,
+    32089500,
+    34311000
+   ],
+   "2023": [
+    31361000,
+    34478000,
+    37828000
+   ],
+   "2024": [
+    33947000,
+    36472500,
+    38998000
+   ],
+   "2025": [
+    35645000,
+    38296500,
+    40948000
+   ]
+  },
+  "Toyota Corolla Cross": {
+   "2021": [
+    25383000,
+    31348000,
+    33754000
+   ],
+   "2022": [
+    26652000,
+    34178000,
+    37141000
+   ],
+   "2023": [
+    27984000,
+    36751000,
+    40948000
+   ],
+   "2024": [
+    30292000,
+    38846500,
+    42215000
+   ],
+   "2025": [
+    31807000,
+    40789500,
+    44325000
+   ]
+  },
+  "Toyota Corolla HEV": {
+   "2023": [
+    30735000,
+    32891000,
+    35047000
+   ],
+   "2024": [
+    31686000,
+    33908500,
+    36131000
+   ],
+   "2025": [
+    33270000,
+    36436000,
+    39834000
+   ]
+  },
+  "Toyota Corolla": {
+   "2012": [
+    9777000,
+    12082500,
+    14334000
+   ],
+   "2013": [
+    10294000,
+    13439000,
+    14481000
+   ],
+   "2014": [
+    12782000,
+    15583500,
+    17623000
+   ],
+   "2015": [
+    13160000,
+    16535000,
+    18442000
+   ],
+   "2016": [
+    14872000,
+    17551500,
+    19048000
+   ],
+   "2017": [
+    15461000,
+    19038500,
+    22312000
+   ],
+   "2018": [
+    17944000,
+    21220500,
+    23876000
+   ],
+   "2019": [
+    19379000,
+    23420500,
+    28638000
+   ],
+   "2020": [
+    20530000,
+    24056000,
+    30145000
+   ],
+   "2021": [
+    21557000,
+    26035500,
+    31652000
+   ],
+   "2022": [
+    22635000,
+    27337000,
+    33235000
+   ],
+   "2023": [
+    24013000,
+    29411000,
+    35259000
+   ],
+   "2024": [
+    26809000,
+    31716000,
+    35843000
+   ],
+   "2025": [
+    28150000,
+    34085500,
+    39517000
+   ]
+  },
+  "Toyota Hilux": {
+   "2012": [
+    16933000,
+    24618500,
+    32699000
+   ],
+   "2013": [
+    18075000,
+    25521000,
+    33706000
+   ],
+   "2014": [
+    18272000,
+    26568000,
+    35089000
+   ],
+   "2015": [
+    18423000,
+    29114000,
+    40196000
+   ],
+   "2016": [
+    20209000,
+    30515000,
+    40319000
+   ],
+   "2017": [
+    20446000,
+    32502000,
+    40793000
+   ],
+   "2018": [
+    20693000,
+    34462500,
+    47688000
+   ],
+   "2019": [
+    21735000,
+    37298000,
+    49186000
+   ],
+   "2020": [
+    22452000,
+    38754000,
+    50242000
+   ],
+   "2021": [
+    24096000,
+    40158000,
+    52703000
+   ],
+   "2022": [
+    25060000,
+    42806000,
+    57004000
+   ],
+   "2023": [
+    26313000,
+    45457000,
+    66694000
+   ],
+   "2024": [
+    29083000,
+    43883000,
+    72311000
+   ],
+   "2025": [
+    30537000,
+    46319000,
+    75926000
+   ]
+  },
+  "Ford Ranger": {
+   "2012": [
+    10709000,
+    14147000,
+    21941000
+   ],
+   "2013": [
+    11322000,
+    15326000,
+    22616000
+   ],
+   "2014": [
+    13072000,
+    16607500,
+    23953000
+   ],
+   "2015": [
+    13186000,
+    18448000,
+    24895000
+   ],
+   "2016": [
+    13216000,
+    19270000,
+    27753000
+   ],
+   "2017": [
+    14133000,
+    21288500,
+    29965000
+   ],
+   "2018": [
+    15861000,
+    22219000,
+    32364000
+   ],
+   "2019": [
+    17402000,
+    24045000,
+    49917000
+   ],
+   "2020": [
+    18396000,
+    25571000,
+    52821000
+   ],
+   "2021": [
+    19127000,
+    26586000,
+    54919000
+   ],
+   "2022": [
+    20083000,
+    28276000,
+    57664000
+   ],
+   "2023": [
+    22338000,
+    33569000,
+    76715000
+   ],
+   "2024": [
+    30160000,
+    43824000,
+    79912000
+   ],
+   "2025": [
+    31668000,
+    46015000,
+    83907000
+   ]
+  },
+  "Volkswagen Amarok": {
+   "2012": [
+    12923000,
+    18392000,
+    23435000
+   ],
+   "2013": [
+    13435000,
+    19051000,
+    24363000
+   ],
+   "2014": [
+    13778000,
+    22196500,
+    25836000
+   ],
+   "2015": [
+    14318000,
+    23869000,
+    29564000
+   ],
+   "2016": [
+    14889000,
+    25494000,
+    31549000
+   ],
+   "2017": [
+    16614000,
+    25056000,
+    39022000
+   ],
+   "2018": [
+    17269000,
+    27280000,
+    41388000
+   ],
+   "2019": [
+    18295000,
+    26179000,
+    44300000
+   ],
+   "2020": [
+    19084000,
+    30428000,
+    47021000
+   ],
+   "2021": [
+    20039000,
+    31950000,
+    49372000
+   ],
+   "2022": [
+    23791000,
+    36118000,
+    52426000
+   ],
+   "2023": [
+    26220000,
+    42617000,
+    56096000
+   ],
+   "2024": [
+    27531000,
+    44748000,
+    61465000
+   ],
+   "2025": [
+    35749000,
+    44018500,
+    64538000
+   ]
+  },
+  "BYD Dolphin Mini": {
+   "2025": [
+    24896000,
+    25437500,
+    25979000
+   ]
+  },
+  "BYD Yuan Pro": {
+   "2025": [
+    32476000,
+    33017500,
+    33559000
+   ]
+  },
+  "BYD Song Pro DM-i": {
+   "2025": [
+    37891000,
+    38974000,
+    40057000
+   ]
+  },
+  "Chery Tiggo 2 Pro Max": {
+   "0km": [
+    23000000,
+    24250000,
+    25500000
+   ],
+   "2018": [
+    12489000,
+    13232500,
+    13976000
+   ],
+   "2019": [
+    13375000,
+    14171000,
+    14967000
+   ],
+   "2020": [
+    13785000,
+    15426000,
+    16216000
+   ],
+   "2021": [
+    14510000,
+    17239000,
+    19246000
+   ],
+   "2022": [
+    15236000,
+    18101000,
+    20208000
+   ],
+   "2023": [
+    19741000,
+    20278000,
+    21825000
+   ],
+   "2024": [
+    20278000,
+    22233000,
+    24249000
+   ],
+   "2025": [
+    21292000,
+    24560000,
+    28156000
+   ]
+  },
+  "Chery Tiggo 4 Hybrid": {
+   "0km": [
+    35500000,
+    35500000,
+    35500000
+   ],
+   "2025": [
+    31180000,
+    31180000,
+    31180000
+   ]
+  },
+  "Chery Tiggo 7 Pro Hybrid": {
+   "0km": [
+    32900000,
+    34700000,
+    36500000
+   ],
+   "2025": [
+    34714000,
+    34714000,
+    34714000
+   ]
+  },
+  "Haval Jolion Pro HEV": {
+   "0km": [
+    28990000,
+    29990000,
+    30990000
+   ],
+   "2025": [
+    30107000,
+    31613000,
+    33119000
+   ]
+  },
+  "Haval H6 HEV": {
+   "0km": [
+    35500000,
+    35500000,
+    35500000
+   ],
+   "2025": [
+    30571000,
+    31483500,
+    32396000
+   ]
+  },
+  "MG ZS HEV": {
+   "0km": [
+    27500000,
+    28700000,
+    29900000
+   ],
+   "2025": [
+    27874000,
+    27874000,
+    27874000
+   ]
+  },
+  "MG 3 HEV": {
+   "0km": [
+    23500000,
+    24700000,
+    25900000
+   ],
+   "2025": [
+    23105000,
+    23105000,
+    23105000
+   ]
+  },
+  "BAIC X35": {
+   "0km": [
+    28200000,
+    28200000,
+    28200000
+   ],
+   "2017": [
+    13235000,
+    13925000,
+    14615000
+   ],
+   "2018": [
+    13769000,
+    14486500,
+    15204000
+   ],
+   "2019": [
+    14870000,
+    15645500,
+    16421000
+   ],
+   "2020": [
+    16060000,
+    16897000,
+    17734000
+   ],
+   "2021": [
+    15330000,
+    16129000,
+    16928000
+   ],
+   "2022": [
+    16096000,
+    16935500,
+    17775000
+   ],
+   "2023": [
+    17384000,
+    18290500,
+    19197000
+   ],
+   "2024": [
+    23041000,
+    24577000,
+    25480000
+   ],
+   "2025": [
+    25601000,
+    27308000,
+    28311000
+   ]
+  },
+  "BAIC BJ30 HEV": {
+   "0km": [
+    35800000,
+    39150000,
+    42500000
+   ],
+   "2025": [
+    35942000,
+    39764500,
+    43587000
+   ]
+  },
+  "Honda Fit": {
+   "2012": [
+    12139000,
+    14185000,
+    17340000
+   ],
+   "2013": [
+    12613000,
+    14960000,
+    17367000
+   ],
+   "2014": [
+    12806000,
+    15104500,
+    17541000
+   ],
+   "2015": [
+    12985000,
+    15289000,
+    17698000
+   ],
+   "2016": [
+    13501000,
+    15895500,
+    18401000
+   ],
+   "2017": [
+    19351000,
+    19351000,
+    19351000
+   ],
+   "2018": [
+    19296000,
+    20607000,
+    20650000
+   ],
+   "2019": [
+    20571000,
+    21901000,
+    21942000
+   ],
+   "2020": [
+    24204000,
+    24204000,
+    24204000
+   ],
+   "2021": [
+    26204000,
+    26204000,
+    26204000
+   ],
+   "2022": [
+    28039000,
+    28039000,
+    28039000
+   ],
+   "2023": [
+    30282000,
+    30282000,
+    30282000
+   ]
+  },
+  "Honda City": {
+   "2012": [
+    10998000,
+    12038000,
+    13078000
+   ],
+   "2013": [
+    12418000,
+    12996000,
+    13573000
+   ],
+   "2014": [
+    13028000,
+    13594000,
+    14161000
+   ],
+   "2015": [
+    13607000,
+    14162000,
+    14717000
+   ],
+   "2016": [
+    14152000,
+    14729000,
+    15307000
+   ]
+  },
+  "Honda Civic Hybrid": {
+   "0km": [
+    54000000,
+    54000000,
+    54000000
+   ],
+   "2024": [
+    50091000,
+    50091000,
+    50091000
+   ],
+   "2025": [
+    53016000,
+    53016000,
+    53016000
+   ]
+  },
+  "Honda Civic": {
+   "2012": [
+    12505000,
+    14311500,
+    16231000
+   ],
+   "2013": [
+    13622000,
+    15348000,
+    16741000
+   ],
+   "2014": [
+    14303000,
+    15522000,
+    16665000
+   ],
+   "2015": [
+    14590000,
+    16571500,
+    18675000
+   ],
+   "2016": [
+    17575000,
+    19001000,
+    20587000
+   ],
+   "2017": [
+    18445000,
+    21606000,
+    29229000
+   ],
+   "2018": [
+    25443000,
+    27579000,
+    31857000
+   ],
+   "2019": [
+    29785000,
+    32095500,
+    34406000
+   ],
+   "2020": [
+    30666000,
+    33396000,
+    36126000
+   ],
+   "2021": [
+    31473000,
+    31473000,
+    31473000
+   ],
+   "2022": [
+    33047000,
+    33047000,
+    33047000
+   ],
+   "2023": [
+    35691000,
+    35691000,
+    35691000
+   ]
+  },
+  "Honda HR-V": {
+   "2015": [
+    16847000,
+    17191000,
+    21046000
+   ],
+   "2016": [
+    17389000,
+    18994000,
+    21723000
+   ],
+   "2017": [
+    18742000,
+    21382000,
+    22944000
+   ],
+   "2018": [
+    19443000,
+    22182000,
+    23803000
+   ],
+   "2019": [
+    20245000,
+    24252000,
+    27455000
+   ],
+   "2020": [
+    23426000,
+    27621500,
+    30257000
+   ],
+   "2021": [
+    25001000,
+    28639000,
+    30869000
+   ],
+   "2022": [
+    28380000,
+    31927000,
+    32413000
+   ],
+   "2023": [
+    30650000,
+    34481000,
+    38495000
+   ],
+   "2024": [
+    34789000,
+    37655000,
+    40521000
+   ],
+   "2025": [
+    37838000,
+    40043500,
+    42249000
+   ]
+  },
+  "Honda WR-V": {
+   "2018": [
+    19760000,
+    20331000,
+    20902000
+   ],
+   "2019": [
+    21340000,
+    21957000,
+    22574000
+   ],
+   "2020": [
+    22463000,
+    23112500,
+    23762000
+   ],
+   "2021": [
+    23062000,
+    23928000,
+    24794000
+   ],
+   "2022": [
+    24676000,
+    25602500,
+    26529000
+   ],
+   "2023": [
+    26650000,
+    27650500,
+    28651000
+   ]
+  },
+  "Honda CR-V Hybrid": {
+   "0km": [
+    74900000,
+    74900000,
+    74900000
+   ],
+   "2024": [
+    71816000,
+    71816000,
+    71816000
+   ],
+   "2025": [
+    73683000,
+    73683000,
+    73683000
+   ]
+  },
+  "Honda CR-V": {
+   "0km": [
+    70800000,
+    70800000,
+    70800000
+   ],
+   "2012": [
+    15387000,
+    17907000,
+    24133000
+   ],
+   "2013": [
+    19554000,
+    22456000,
+    25124000
+   ],
+   "2014": [
+    22898000,
+    24416500,
+    25935000
+   ],
+   "2015": [
+    23798000,
+    25376500,
+    26955000
+   ],
+   "2016": [
+    27805000,
+    33038500,
+    38272000
+   ],
+   "2017": [
+    28721000,
+    35032000,
+    43396000
+   ],
+   "2018": [
+    31303000,
+    38181000,
+    47689000
+   ],
+   "2019": [
+    52304000,
+    52304000,
+    52304000
+   ],
+   "2020": [
+    39207000,
+    50684000,
+    56316000
+   ],
+   "2021": [
+    41168000,
+    51871500,
+    59132000
+   ],
+   "2022": [
+    44049000,
+    55502500,
+    63271000
+   ],
+   "2023": [
+    47573000,
+    59942500,
+    68333000
+   ],
+   "2024": [
+    54625000,
+    56578500,
+    58532000
+   ],
+   "2025": [
+    69650000,
+    69650000,
+    69650000
+   ]
+  },
+  "Honda ZR-V": {
+   "2023": [
+    35135000,
+    37952000,
+    40769000
+   ],
+   "2024": [
+    36984000,
+    39949500,
+    42915000
+   ],
+   "2025": [
+    46348000,
+    46348000,
+    46348000
+   ]
+  },
+  "Nissan March": {
+   "2012": [
+    10052000,
+    10519000,
+    11683000
+   ],
+   "2013": [
+    10502000,
+    11203500,
+    12206000
+   ],
+   "2014": [
+    10001000,
+    11694500,
+    12928000
+   ],
+   "2015": [
+    10322000,
+    11640500,
+    12775000
+   ],
+   "2016": [
+    11194000,
+    13151000,
+    14750000
+   ],
+   "2017": [
+    11666000,
+    13706000,
+    15372000
+   ],
+   "2018": [
+    12368000,
+    14919500,
+    16298000
+   ],
+   "2019": [
+    13358000,
+    15838000,
+    17698000
+   ],
+   "2020": [
+    15148000,
+    17105000,
+    19114000
+   ],
+   "2021": [
+    15905000,
+    17961000,
+    20070000
+   ]
+  },
+  "Nissan Versa": {
+   "2013": [
+    9243000,
+    10007000,
+    10722000
+   ],
+   "2014": [
+    9695000,
+    10904000,
+    13092000
+   ],
+   "2015": [
+    10007000,
+    11122500,
+    13512000
+   ],
+   "2016": [
+    10852000,
+    12020000,
+    14654000
+   ],
+   "2017": [
+    11293000,
+    12508500,
+    15249000
+   ],
+   "2018": [
+    11972000,
+    12980000,
+    16167000
+   ],
+   "2019": [
+    12930000,
+    15127000,
+    19250000
+   ],
+   "2020": [
+    14309000,
+    17745500,
+    23558000
+   ],
+   "2021": [
+    15025000,
+    20188000,
+    24736000
+   ],
+   "2022": [
+    19930000,
+    21564000,
+    25973000
+   ],
+   "2023": [
+    21524000,
+    23987000,
+    28892000
+   ],
+   "2024": [
+    23278000,
+    26223000,
+    30337000
+   ],
+   "2025": [
+    24442000,
+    27534000,
+    31854000
+   ]
+  },
+  "Nissan Sentra": {
+   "2012": [
+    9287000,
+    9927000,
+    11243000
+   ],
+   "2013": [
+    9719000,
+    10387000,
+    11765000
+   ],
+   "2014": [
+    10206000,
+    11287500,
+    12662000
+   ],
+   "2015": [
+    11377000,
+    12771500,
+    13883000
+   ],
+   "2016": [
+    11664000,
+    13907500,
+    17763000
+   ],
+   "2017": [
+    12982000,
+    15739500,
+    18305000
+   ],
+   "2018": [
+    13643000,
+    16540000,
+    19237000
+   ],
+   "2019": [
+    14604000,
+    18942000,
+    23974000
+   ],
+   "2020": [
+    15631000,
+    20365500,
+    25661000
+   ],
+   "2021": [
+    19946000,
+    26728500,
+    30321000
+   ],
+   "2022": [
+    20753000,
+    27810000,
+    31548000
+   ],
+   "2023": [
+    22208000,
+    32606000,
+    33759000
+   ],
+   "2024": [
+    32623000,
+    33790000,
+    33790000
+   ],
+   "2025": [
+    34340000,
+    35568000,
+    35808000
+   ]
+  },
+  "Nissan Kicks": {
+   "2017": [
+    16865000,
+    18432500,
+    19806000
+   ],
+   "2018": [
+    15906000,
+    19181500,
+    20611000
+   ],
+   "2019": [
+    16522000,
+    20830000,
+    24054000
+   ],
+   "2020": [
+    18980000,
+    21850000,
+    25128000
+   ],
+   "2021": [
+    20348000,
+    23673000,
+    28238000
+   ],
+   "2022": [
+    22268000,
+    25600000,
+    29363000
+   ],
+   "2023": [
+    23813000,
+    27509000,
+    31419000
+   ],
+   "2024": [
+    26320000,
+    30878500,
+    33073000
+   ],
+   "2025": [
+    27705000,
+    34381000,
+    37862000
+   ]
+  },
+  "Nissan Note": {
+   "2015": [
+    12625000,
+    13221000,
+    15688000
+   ],
+   "2016": [
+    13692000,
+    14338000,
+    17013000
+   ],
+   "2017": [
+    14248000,
+    16312500,
+    18548000
+   ],
+   "2018": [
+    15105000,
+    16940000,
+    20167000
+   ],
+   "2019": [
+    16314000,
+    17689500,
+    21780000
+   ],
+   "2020": [
+    17619000,
+    19105000,
+    23523000
+   ]
+  },
+  "Nissan Tiida": {
+   "2012": [
+    9952000,
+    10648000,
+    11529000
+   ],
+   "2013": [
+    10953000,
+    11748000,
+    12165000
+   ],
+   "2014": [
+    11815000,
+    12673000,
+    13123000
+   ],
+   "2015": [
+    12512000,
+    13420000,
+    13896000
+   ]
+  },
+  "Nissan X-Trail": {
+   "2012": [
+    17013000,
+    18390500,
+    19768000
+   ],
+   "2013": [
+    18661000,
+    19922500,
+    21184000
+   ],
+   "2014": [
+    20131000,
+    21492000,
+    22853000
+   ],
+   "2015": [
+    20904000,
+    22499000,
+    24094000
+   ],
+   "2018": [
+    31843000,
+    31843000,
+    31843000
+   ],
+   "2019": [
+    33519000,
+    33519000,
+    33519000
+   ],
+   "2020": [
+    34665000,
+    34665000,
+    34665000
+   ],
+   "2021": [
+    33065000,
+    34664500,
+    36264000
+   ],
+   "2022": [
+    35379000,
+    36697500,
+    38016000
+   ],
+   "2023": [
+    38209000,
+    42138500,
+    51862000
+   ],
+   "2024": [
+    48021000,
+    52823000,
+    57625000
+   ],
+   "2025": [
+    42294000,
+    50422000,
+    60506000
+   ]
+  },
+  "Nissan Frontier": {
+   "2012": [
+    16481000,
+    17169000,
+    17857000
+   ],
+   "2013": [
+    16802000,
+    17746000,
+    18709000
+   ],
+   "2014": [
+    18375000,
+    19052000,
+    19815000
+   ],
+   "2015": [
+    20042000,
+    20779000,
+    21612000
+   ],
+   "2016": [
+    24071000,
+    28294000,
+    30669000
+   ],
+   "2017": [
+    19894000,
+    25450000,
+    31679000
+   ],
+   "2018": [
+    20244000,
+    26307500,
+    32971000
+   ],
+   "2019": [
+    20230000,
+    26217000,
+    34690000
+   ],
+   "2020": [
+    21247000,
+    27535000,
+    36434000
+   ],
+   "2021": [
+    22309000,
+    29681500,
+    38684000
+   ],
+   "2022": [
+    22978000,
+    31645500,
+    42663000
+   ],
+   "2023": [
+    26519000,
+    37851500,
+    47310000
+   ],
+   "2024": [
+    27915000,
+    39463000,
+    49800000
+   ],
+   "2025": [
+    29384000,
+    41540000,
+    52421000
+   ]
+  },
+  "Jeep Renegade": {
+   "2016": [
+    16135000,
+    17284000,
+    22193000
+   ],
+   "2017": [
+    17202000,
+    18798000,
+    23661000
+   ],
+   "2018": [
+    18846000,
+    21225000,
+    25545000
+   ],
+   "2019": [
+    19928000,
+    22704000,
+    27326000
+   ],
+   "2020": [
+    20800000,
+    22663500,
+    27922000
+   ],
+   "2021": [
+    21840000,
+    24767000,
+    29318000
+   ],
+   "2022": [
+    22990000,
+    25049500,
+    30861000
+   ],
+   "2023": [
+    24829000,
+    32303000,
+    33592000
+   ],
+   "2024": [
+    28755000,
+    35925500,
+    37221000
+   ],
+   "2025": [
+    30268000,
+    37816000,
+    40760000
+   ]
+  },
+  "Jeep Compass": {
+   "2012": [
+    16252000,
+    16252000,
+    16252000
+   ],
+   "2013": [
+    13689000,
+    15154500,
+    16620000
+   ],
+   "2014": [
+    14499000,
+    16118000,
+    17737000
+   ],
+   "2015": [
+    16219000,
+    18259000,
+    20299000
+   ],
+   "2016": [
+    17187000,
+    19349000,
+    21511000
+   ],
+   "2017": [
+    18282000,
+    22199000,
+    26406000
+   ],
+   "2018": [
+    19247000,
+    24405000,
+    28780000
+   ],
+   "2019": [
+    19898000,
+    26131000,
+    31444000
+   ],
+   "2020": [
+    20973000,
+    25006000,
+    32733000
+   ],
+   "2021": [
+    22022000,
+    28568000,
+    34279000
+   ],
+   "2022": [
+    27875000,
+    32635000,
+    34570000
+   ],
+   "2023": [
+    30105000,
+    36013500,
+    37335000
+   ],
+   "2024": [
+    31689000,
+    38465500,
+    43404000
+   ],
+   "2025": [
+    34358000,
+    41979000,
+    46753000
+   ]
+  },
+  "Hyundai HB20": {
+   "2024": [
+    18042000,
+    20229000,
+    22963000
+   ],
+   "2025": [
+    19316000,
+    21695000,
+    24495000
+   ]
+  },
+  "Hyundai Creta": {
+   "0km": [
+    27500000,
+    31250000,
+    35000000
+   ],
+   "2016": [
+    18584000,
+    19056500,
+    19529000
+   ],
+   "2017": [
+    19172000,
+    19755000,
+    20348000
+   ],
+   "2018": [
+    20102000,
+    20990000,
+    20990000
+   ],
+   "2019": [
+    20976000,
+    21509500,
+    22043000
+   ],
+   "2020": [
+    21461000,
+    22552000,
+    26255000
+   ],
+   "2021": [
+    22799000,
+    24622000,
+    27568000
+   ],
+   "2022": [
+    23938000,
+    25854000,
+    29019000
+   ],
+   "2023": [
+    25854000,
+    30726000,
+    34152000
+   ],
+   "2024": [
+    33015000,
+    34482500,
+    35950000
+   ],
+   "2025": [
+    37427000,
+    37427000,
+    37427000
+   ]
+  },
+  "Hyundai Tucson": {
+   "0km": [
+    45900000,
+    55900000,
+    66000000
+   ],
+   "2012": [
+    12887000,
+    15181000,
+    17103000
+   ],
+   "2013": [
+    13799000,
+    16255000,
+    18313000
+   ],
+   "2014": [
+    14615000,
+    18329000,
+    23445000
+   ],
+   "2015": [
+    15189000,
+    19050000,
+    24367000
+   ],
+   "2016": [
+    19818000,
+    23990500,
+    30895000
+   ],
+   "2017": [
+    23641000,
+    28048000,
+    32733000
+   ],
+   "2018": [
+    25295000,
+    28799500,
+    35024000
+   ],
+   "2019": [
+    27064000,
+    30922000,
+    37473000
+   ],
+   "2020": [
+    29658000,
+    34399000,
+    38091000
+   ],
+   "2021": [
+    31141000,
+    36119000,
+    39996000
+   ],
+   "2022": [
+    32698000,
+    37925000,
+    41996000
+   ],
+   "2023": [
+    35314000,
+    40959000,
+    45355000
+   ],
+   "2024": [
+    44748000,
+    49135000,
+    53522000
+   ],
+   "2025": [
+    47604000,
+    56939000,
+    63939000
+   ]
+  },
+  "Hyundai i30": {
+   "2012": [
+    8555000,
+    9820000,
+    11025000
+   ],
+   "2013": [
+    8979000,
+    11128000,
+    15470000
+   ],
+   "2014": [
+    14110000,
+    15247000,
+    16384000
+   ],
+   "2015": [
+    14941000,
+    16145500,
+    17350000
+   ],
+   "2016": [
+    16101000,
+    18186500,
+    20272000
+   ],
+   "2017": [
+    17217000,
+    19447000,
+    21677000
+   ]
+  },
+  "Kia Picanto": {
+   "2012": [
+    9805000,
+    10966000,
+    11666000
+   ],
+   "2013": [
+    12090000,
+    12415000,
+    12740000
+   ],
+   "2014": [
+    12610000,
+    13386000,
+    14181000
+   ],
+   "2015": [
+    13663000,
+    14131500,
+    14600000
+   ],
+   "2016": [
+    14210000,
+    14697500,
+    15185000
+   ],
+   "2017": [
+    15063000,
+    15579500,
+    16096000
+   ],
+   "2018": [
+    16129000,
+    17235000,
+    18196000
+   ],
+   "2019": [
+    18970000,
+    18970000,
+    18970000
+   ],
+   "2020": [
+    19711000,
+    19711000,
+    19711000
+   ],
+   "2021": [
+    20697000,
+    20697000,
+    20697000
+   ]
+  },
+  "Kia Rio": {
+   "2013": [
+    13147000,
+    13504500,
+    13862000
+   ],
+   "2014": [
+    13572000,
+    13940500,
+    14309000
+   ],
+   "2015": [
+    14238000,
+    14625000,
+    15012000
+   ],
+   "2016": [
+    15245000,
+    15659000,
+    16073000
+   ],
+   "2017": [
+    16159000,
+    16598500,
+    17038000
+   ],
+   "2018": [
+    17303000,
+    18244000,
+    21373000
+   ],
+   "2019": [
+    18876000,
+    20747000,
+    22671000
+   ],
+   "2020": [
+    20746000,
+    22101000,
+    22543000
+   ],
+   "2021": [
+    21783000,
+    23670000,
+    24594000
+   ],
+   "2022": [
+    27339000,
+    27339000,
+    27339000
+   ],
+   "2023": [
+    29526000,
+    29526000,
+    29526000
+   ]
+  },
+  "Kia Cerato": {
+   "2012": [
+    9715000,
+    10795000,
+    14750000
+   ],
+   "2014": [
+    14262000,
+    14517500,
+    14773000
+   ],
+   "2015": [
+    14743000,
+    14995000,
+    15247000
+   ],
+   "2016": [
+    15373000,
+    15615000,
+    15857000
+   ],
+   "2017": [
+    16022000,
+    18601000,
+    22292000
+   ],
+   "2018": [
+    20273000,
+    23491000,
+    24296000
+   ],
+   "2019": [
+    20710000,
+    23997000,
+    24819000
+   ],
+   "2020": [
+    21546000,
+    24966000,
+    26602000
+   ],
+   "2021": [
+    26057000,
+    26863000,
+    27932000
+   ],
+   "2022": [
+    29400000,
+    30830500,
+    32261000
+   ],
+   "2023": [
+    31752000,
+    33297000,
+    34842000
+   ],
+   "2024": [
+    35183000,
+    35183000,
+    35183000
+   ],
+   "2025": [
+    37428000,
+    37428000,
+    37428000
+   ]
+  },
+  "Kia Sportage": {
+   "0km": [
+    48000000,
+    53000000,
+    58000000
+   ],
+   "2012": [
+    15561000,
+    17698000,
+    21127000
+   ],
+   "2013": [
+    18356000,
+    20426500,
+    22497000
+   ],
+   "2014": [
+    18813000,
+    18813000,
+    18813000
+   ],
+   "2015": [
+    20339000,
+    20339000,
+    20339000
+   ],
+   "2016": [
+    21135000,
+    24147000,
+    26831000
+   ],
+   "2017": [
+    22073000,
+    26206500,
+    32321000
+   ],
+   "2018": [
+    26863000,
+    31029500,
+    33996000
+   ],
+   "2019": [
+    30425000,
+    35171000,
+    37896000
+   ],
+   "2020": [
+    33009000,
+    39500000,
+    41719000
+   ],
+   "2021": [
+    34659000,
+    41475000,
+    43805000
+   ],
+   "2022": [
+    36483000,
+    36483000,
+    36483000
+   ],
+   "2023": [
+    39402000,
+    41401000,
+    47295000
+   ],
+   "2024": [
+    43580000,
+    46682500,
+    49785000
+   ],
+   "2025": [
+    45874000,
+    52115000,
+    66941000
+   ]
+  },
+  "Kia Seltos": {
+   "0km": [
+    34000000,
+    34000000,
+    34000000
+   ],
+   "2020": [
+    26919000,
+    26919000,
+    26919000
+   ],
+   "2021": [
+    28265000,
+    28901000,
+    29537000
+   ],
+   "2022": [
+    31092000,
+    31092000,
+    31092000
+   ],
+   "2023": [
+    33579000,
+    33579000,
+    33579000
+   ],
+   "2024": [
+    35178000,
+    35983500,
+    36789000
+   ],
+   "2025": [
+    38725000,
+    38725000,
+    38725000
+   ]
+  },
+  "Renault Logan": {
+   "2012": [
+    6893000,
+    7716000,
+    8666000
+   ],
+   "2013": [
+    7626000,
+    8960500,
+    10881000
+   ],
+   "2014": [
+    9225000,
+    10385000,
+    11423000
+   ],
+   "2015": [
+    9591000,
+    10798000,
+    11877000
+   ],
+   "2016": [
+    9817000,
+    11050000,
+    12156000
+   ],
+   "2017": [
+    10303000,
+    12371000,
+    12867000
+   ],
+   "2018": [
+    10923000,
+    12295000,
+    13641000
+   ],
+   "2019": [
+    11797000,
+    14394000,
+    17517000
+   ],
+   "2020": [
+    15129000,
+    16581000,
+    18411000
+   ],
+   "2021": [
+    15885000,
+    17017000,
+    19331000
+   ],
+   "2022": [
+    16721000,
+    18326000,
+    20349000
+   ],
+   "2023": [
+    18059000,
+    19792500,
+    21976000
+   ],
+   "2024": [
+    19910000,
+    21821000,
+    24158000
+   ],
+   "2025": [
+    21304000,
+    23348500,
+    25849000
+   ]
+  },
+  "Renault Sandero Stepway": {
+   "2012": [
+    9166000,
+    9687000,
+    10400000
+   ],
+   "2013": [
+    9375000,
+    10005000,
+    10637000
+   ],
+   "2014": [
+    10596000,
+    11162000,
+    11272000
+   ],
+   "2015": [
+    11117000,
+    11826000,
+    13027000
+   ],
+   "2016": [
+    11580000,
+    12956500,
+    13487000
+   ],
+   "2017": [
+    12405000,
+    13503500,
+    14057000
+   ],
+   "2018": [
+    13274000,
+    15006000,
+    15394000
+   ],
+   "2019": [
+    14336000,
+    16625000,
+    20035000
+   ],
+   "2020": [
+    18038000,
+    19686000,
+    21037000
+   ],
+   "2021": [
+    18939000,
+    21118000,
+    22089000
+   ],
+   "2022": [
+    19936000,
+    22084500,
+    23251000
+   ],
+   "2023": [
+    21531000,
+    23851500,
+    25111000
+   ],
+   "2024": [
+    23286000,
+    25414000,
+    26367000
+   ],
+   "2025": [
+    24450000,
+    26684000,
+    27685000
+   ]
+  },
+  "Renault Captur": {
+   "2016": [
+    15723000,
+    15980000,
+    16237000
+   ],
+   "2017": [
+    16386000,
+    16654000,
+    16922000
+   ],
+   "2018": [
+    15042000,
+    18102000,
+    18295000
+   ],
+   "2019": [
+    16245000,
+    19554500,
+    19759000
+   ],
+   "2020": [
+    17053000,
+    20526000,
+    20741000
+   ],
+   "2021": [
+    18801000,
+    22630500,
+    22867000
+   ],
+   "2022": [
+    20305000,
+    24117000,
+    24634000
+   ],
+   "2023": [
+    21726000,
+    25805000,
+    26358000
+   ]
+  },
+  "Renault Duster Oroch": {
+   "2016": [
+    14635000,
+    15486000,
+    16657000
+   ],
+   "2017": [
+    15636000,
+    16546000,
+    17797000
+   ],
+   "2018": [
+    17020000,
+    18872000,
+    21159000
+   ],
+   "2019": [
+    18694000,
+    20727000,
+    23239000
+   ],
+   "2020": [
+    17902000,
+    21320000,
+    24462000
+   ],
+   "2021": [
+    18797000,
+    22909000,
+    25519000
+   ],
+   "2022": [
+    22687000,
+    25482000,
+    28017000
+   ],
+   "2023": [
+    24502000,
+    29584000,
+    30258000
+   ],
+   "2024": [
+    25791000,
+    31141000,
+    31851000
+   ],
+   "2025": [
+    27149000,
+    32780000,
+    33527000
+   ]
+  },
+  "Renault Kangoo": {
+   "2012": [
+    8290000,
+    11796000,
+    13735000
+   ],
+   "2013": [
+    8538000,
+    11471000,
+    14145000
+   ],
+   "2014": [
+    9043000,
+    11968000,
+    14982000
+   ],
+   "2015": [
+    9659000,
+    12784500,
+    16003000
+   ],
+   "2016": [
+    11945000,
+    13153000,
+    15276000
+   ],
+   "2017": [
+    12648000,
+    13946000,
+    16175000
+   ],
+   "2018": [
+    13768000,
+    16232000,
+    20654000
+   ],
+   "2019": [
+    20046000,
+    21529500,
+    22684000
+   ],
+   "2020": [
+    21101000,
+    22662500,
+    23878000
+   ],
+   "2021": [
+    22156000,
+    23796000,
+    25072000
+   ],
+   "2022": [
+    23322000,
+    25048000,
+    26391000
+   ],
+   "2023": [
+    24954000,
+    26802000,
+    28239000
+   ],
+   "2024": [
+    26268000,
+    28948000,
+    31211000
+   ],
+   "2025": [
+    30395000,
+    31813000,
+    32772000
+   ]
+  },
+  "Renault Fluence": {
+   "2012": [
+    9591000,
+    11464500,
+    14202000
+   ],
+   "2013": [
+    9715000,
+    11640000,
+    14517000
+   ],
+   "2014": [
+    10228000,
+    12077000,
+    15284000
+   ],
+   "2015": [
+    10914000,
+    13479000,
+    16807000
+   ],
+   "2016": [
+    12220000,
+    15048000,
+    18251000
+   ],
+   "2017": [
+    13032000,
+    16049000,
+    19466000
+   ],
+   "2018": [
+    13878000,
+    17091000,
+    20729000
+   ]
+  },
+  "Renault Alaskan": {
+   "2020": [
+    21818000,
+    27180500,
+    34767000
+   ],
+   "2021": [
+    23362000,
+    29104500,
+    37228000
+   ],
+   "2022": [
+    25785000,
+    33236000,
+    41166000
+   ],
+   "2023": [
+    27075000,
+    34898000,
+    44438000
+   ],
+   "2024": [
+    29355000,
+    37100000,
+    46777000
+   ],
+   "2025": [
+    30822000,
+    38181000,
+    49116000
+   ]
+  },
+  "Citroën C4 Cactus": {
+   "2017": [
+    14961000,
+    15042000,
+    15123000
+   ],
+   "2018": [
+    14308000,
+    15540500,
+    15773000
+   ],
+   "2019": [
+    12853000,
+    16126000,
+    16484000
+   ],
+   "2020": [
+    14542000,
+    17475000,
+    18246000
+   ],
+   "2021": [
+    15307000,
+    19206000,
+    21497000
+   ],
+   "2022": [
+    19345000,
+    21548000,
+    22572000
+   ],
+   "2023": [
+    20312000,
+    23264000,
+    23984000
+   ],
+   "2024": [
+    23519000,
+    24881000,
+    25246000
+   ],
+   "2025": [
+    25817000,
+    25889000,
+    26125000
+   ]
+  },
+  "Citroën C4 Lounge": {
+   "2013": [
+    10529000,
+    11281500,
+    13069000
+   ],
+   "2014": [
+    10872000,
+    11532000,
+    13722000
+   ],
+   "2015": [
+    11281000,
+    11883500,
+    13969000
+   ],
+   "2016": [
+    11630000,
+    12766000,
+    14689000
+   ],
+   "2017": [
+    12112000,
+    13849500,
+    15268000
+   ],
+   "2018": [
+    12962000,
+    15250000,
+    17051000
+   ],
+   "2019": [
+    14566000,
+    17043000,
+    17739000
+   ],
+   "2020": [
+    16094000,
+    18830000,
+    19599000
+   ],
+   "2021": [
+    17620000,
+    19992000,
+    20597000
+   ],
+   "2022": [
+    18501000,
+    20991000,
+    21627000
+   ]
+  },
+  "Citroën C3 Aircross": {
+   "2012": [
+    9369000,
+    9999500,
+    10998000
+   ],
+   "2013": [
+    9740000,
+    10720000,
+    12023000
+   ],
+   "2014": [
+    10894000,
+    11796000,
+    12352000
+   ],
+   "2015": [
+    11216000,
+    12144000,
+    12716000
+   ],
+   "2016": [
+    11665000,
+    12630000,
+    13226000
+   ],
+   "2017": [
+    12670000,
+    13534500,
+    14399000
+   ],
+   "2018": [
+    13813000,
+    14877000,
+    17795000
+   ],
+   "2019": [
+    15635000,
+    17360000,
+    19398000
+   ],
+   "2020": [
+    16573000,
+    18401000,
+    20562000
+   ],
+   "2021": [
+    17687000,
+    20800000,
+    21200000
+   ],
+   "2024": [
+    19813000,
+    24448000,
+    25794000
+   ],
+   "2025": [
+    22928000,
+    25875000,
+    27152000
+   ]
+  },
+  "Citroën Basalt": {
+   "2024": [
+    19402000,
+    19402000,
+    19402000
+   ],
+   "2025": [
+    20584000,
+    24741500,
+    25161000
+   ]
+  },
+  "Citroën Berlingo": {
+   "2012": [
+    7391000,
+    9463000,
+    11301000
+   ],
+   "2013": [
+    7545000,
+    10887500,
+    12408000
+   ],
+   "2014": [
+    9016000,
+    12733000,
+    13715000
+   ],
+   "2015": [
+    9376000,
+    13241500,
+    14262000
+   ],
+   "2016": [
+    11380000,
+    13746000,
+    14836000
+   ],
+   "2017": [
+    11970000,
+    14515000,
+    17720000
+   ],
+   "2018": [
+    14360000,
+    16361500,
+    19307000
+   ],
+   "2019": [
+    15640000,
+    17905500,
+    21028000
+   ],
+   "2020": [
+    17084000,
+    20231000,
+    22675000
+   ],
+   "2021": [
+    17984000,
+    21753500,
+    23781000
+   ],
+   "2022": [
+    19034000,
+    22496500,
+    24970000
+   ],
+   "2023": [
+    19986000,
+    23621500,
+    26219000
+   ],
+   "2024": [
+    20986000,
+    24802500,
+    27530000
+   ],
+   "2025": [
+    22035000,
+    22943500,
+    23852000
+   ]
+  },
+  "Fiat Mobi": {
+   "2016": [
+    10290000,
+    10900000,
+    11369000
+   ],
+   "2017": [
+    10839000,
+    11605000,
+    12100000
+   ],
+   "2018": [
+    11598000,
+    12419000,
+    12948000
+   ],
+   "2019": [
+    12526000,
+    13412000,
+    13984000
+   ],
+   "2020": [
+    13153000,
+    14083000,
+    14684000
+   ],
+   "2021": [
+    13810000,
+    14809500,
+    15259000
+   ],
+   "2022": [
+    15636000,
+    15636000,
+    15636000
+   ],
+   "2023": [
+    16418000,
+    16418000,
+    16418000
+   ],
+   "2024": [
+    17239000,
+    17441000,
+    17643000
+   ],
+   "2025": [
+    18526000,
+    18526000,
+    18526000
+   ]
+  },
+  "Fiat Strada": {
+   "2012": [
+    7182000,
+    9930500,
+    10749000
+   ],
+   "2013": [
+    8118000,
+    9816000,
+    10934000
+   ],
+   "2014": [
+    8598000,
+    10396000,
+    12623000
+   ],
+   "2015": [
+    9961000,
+    13086000,
+    13599000
+   ],
+   "2016": [
+    10981000,
+    14426000,
+    14991000
+   ],
+   "2017": [
+    12301000,
+    16160000,
+    16794000
+   ],
+   "2018": [
+    13042000,
+    17316500,
+    17804000
+   ],
+   "2019": [
+    14085000,
+    18900000,
+    19229000
+   ],
+   "2020": [
+    14826000,
+    19735000,
+    20764000
+   ],
+   "2021": [
+    16637000,
+    19444500,
+    21802000
+   ],
+   "2022": [
+    17468000,
+    20417000,
+    22892000
+   ],
+   "2023": [
+    18342000,
+    23818000,
+    26957000
+   ],
+   "2024": [
+    23988000,
+    27400000,
+    29767000
+   ],
+   "2025": [
+    22978000,
+    29288000,
+    31747000
+   ]
+  },
+  "Fiat Toro": {
+   "2016": [
+    16853000,
+    18721000,
+    22334000
+   ],
+   "2017": [
+    17942000,
+    20587000,
+    24372000
+   ],
+   "2018": [
+    17570000,
+    22714000,
+    26993000
+   ],
+   "2019": [
+    18494000,
+    23910000,
+    28413000
+   ],
+   "2020": [
+    19974000,
+    25823000,
+    30302000
+   ],
+   "2021": [
+    21025000,
+    30018000,
+    36272000
+   ],
+   "2022": [
+    22854000,
+    31519000,
+    38085000
+   ],
+   "2023": [
+    23997000,
+    34062000,
+    40736000
+   ],
+   "2024": [
+    26271000,
+    37736000,
+    46035000
+   ],
+   "2025": [
+    34878000,
+    41946000,
+    48337000
+   ]
+  },
+  "Fiat Siena": {
+   "2012": [
+    7761000,
+    8864000,
+    9877000
+   ],
+   "2013": [
+    7918000,
+    9043000,
+    10076000
+   ],
+   "2014": [
+    8022000,
+    9030500,
+    9788000
+   ],
+   "2015": [
+    9499000,
+    9808500,
+    10365000
+   ],
+   "2016": [
+    9973000,
+    10315000,
+    10882000
+   ],
+   "2017": [
+    10664000,
+    11193000,
+    11636000
+   ],
+   "2018": [
+    11820000,
+    12406000,
+    12438000
+   ]
+  },
+  "Fiat Grand Siena": {
+   "2012": [
+    8046000,
+    9137000,
+    10043000
+   ],
+   "2013": [
+    8209000,
+    9321000,
+    10246000
+   ],
+   "2014": [
+    8694000,
+    10181000,
+    11007000
+   ],
+   "2015": [
+    9762000,
+    10963000,
+    11655000
+   ],
+   "2016": [
+    10671000,
+    11984500,
+    12741000
+   ],
+   "2017": [
+    11411000,
+    12815000,
+    13372000
+   ],
+   "2018": [
+    11985000,
+    12824000,
+    13596000
+   ]
+  },
+  "Fiat Punto": {
+   "2012": [
+    9799000,
+    10929000,
+    12127000
+   ],
+   "2013": [
+    9992000,
+    11859000,
+    12548000
+   ],
+   "2014": [
+    10089000,
+    11974000,
+    12671000
+   ],
+   "2015": [
+    10684000,
+    12935000,
+    13480000
+   ],
+   "2016": [
+    12365000,
+    13666500,
+    14430000
+   ],
+   "2017": [
+    13242000,
+    14636000,
+    15454000
+   ],
+   "2018": [
+    13776000,
+    13776000,
+    13776000
+   ]
+  },
+  "Fiat Idea": {
+   "2012": [
+    8130000,
+    9857500,
+    10824000
+   ],
+   "2013": [
+    8373000,
+    10152500,
+    11148000
+   ],
+   "2014": [
+    9620000,
+    10316000,
+    11771000
+   ],
+   "2015": [
+    10187000,
+    10924000,
+    12465000
+   ],
+   "2016": [
+    10595000,
+    11863000,
+    12964000
+   ],
+   "2017": [
+    11329000,
+    12685000,
+    13862000
+   ]
+  },
+  "Fiat Fastback": {
+   "2024": [
+    27571000,
+    28918000,
+    30265000
+   ],
+   "2025": [
+    28949000,
+    31689000,
+    34487000
+   ]
+  },
+  "Peugeot 207": {
+   "2012": [
+    8783000,
+    9634000,
+    22800000
+   ],
+   "2013": [
+    9187000,
+    10082500,
+    23535000
+   ],
+   "2014": [
+    9519000,
+    9859500,
+    24927000
+   ],
+   "2015": [
+    9917000,
+    10257000,
+    26924000
+   ],
+   "2016": [
+    10557000,
+    10671500,
+    10786000
+   ]
+  },
+  "Peugeot 408": {
+   "2012": [
+    9405000,
+    10519000,
+    12543000
+   ],
+   "2013": [
+    9621000,
+    10761000,
+    12830000
+   ],
+   "2014": [
+    9933000,
+    11019500,
+    13247000
+   ],
+   "2015": [
+    10254000,
+    11562000,
+    14276000
+   ],
+   "2016": [
+    11306000,
+    12508500,
+    14709000
+   ],
+   "2017": [
+    11640000,
+    12840000,
+    15144000
+   ],
+   "2018": [
+    12930000,
+    13805500,
+    15877000
+   ],
+   "2019": [
+    14480000,
+    15122500,
+    16978000
+   ],
+   "2020": [
+    15890000,
+    17268500,
+    18761000
+   ],
+   "2021": [
+    17443000,
+    19638000,
+    21392000
+   ],
+   "2022": [
+    20997000,
+    21729500,
+    22462000
+   ],
+   "2023": [
+    22467000,
+    23250500,
+    24034000
+   ],
+   "2025": [
+    48102000,
+    48102000,
+    48102000
+   ]
+  },
+  "Peugeot 3008": {
+   "2012": [
+    10056000,
+    11416500,
+    11970000
+   ],
+   "2013": [
+    10455000,
+    12444000,
+    14876000
+   ],
+   "2014": [
+    11718000,
+    13947000,
+    16048000
+   ],
+   "2015": [
+    12300000,
+    15129000,
+    17696000
+   ],
+   "2016": [
+    14184000,
+    17446000,
+    20405000
+   ],
+   "2017": [
+    16659000,
+    23631500,
+    31543000
+   ],
+   "2018": [
+    27491000,
+    30733500,
+    32899000
+   ],
+   "2019": [
+    28938000,
+    34630000,
+    34630000
+   ],
+   "2020": [
+    30461000,
+    36453000,
+    36453000
+   ],
+   "2021": [
+    31984000,
+    37359000,
+    39357000
+   ],
+   "2022": [
+    37118000,
+    39894500,
+    46967000
+   ],
+   "2023": [
+    43609000,
+    46524000,
+    49439000
+   ],
+   "2024": [
+    45905000,
+    45905000,
+    45905000
+   ],
+   "2025": [
+    50221000,
+    50221000,
+    50221000
+   ]
+  },
+  "Peugeot Partner": {
+   "2012": [
+    8090000,
+    11642000,
+    15167000
+   ],
+   "2013": [
+    8741000,
+    13798500,
+    16918000
+   ],
+   "2014": [
+    10219000,
+    13988500,
+    17571000
+   ],
+   "2015": [
+    10610000,
+    14524000,
+    18244000
+   ],
+   "2016": [
+    10920000,
+    14949000,
+    18777000
+   ],
+   "2017": [
+    11681000,
+    15929000,
+    19834000
+   ],
+   "2018": [
+    12901000,
+    18310000,
+    20471000
+   ],
+   "2019": [
+    14993000,
+    19059000,
+    21289000
+   ],
+   "2020": [
+    15610000,
+    19844000,
+    22108000
+   ],
+   "2021": [
+    16211000,
+    21355000,
+    23250000
+   ],
+   "2022": [
+    18696000,
+    21637500,
+    23746000
+   ],
+   "2023": [
+    19630000,
+    22719500,
+    24933000
+   ],
+   "2024": [
+    23076000,
+    24923000,
+    26770000
+   ],
+   "2025": [
+    24434000,
+    26389500,
+    28345000
+   ]
+  },
+  "Volkswagen Suran": {
+   "2012": [
+    8529000,
+    10564500,
+    11932000
+   ],
+   "2013": [
+    8702000,
+    10981000,
+    12906000
+   ],
+   "2014": [
+    10179000,
+    11715000,
+    13541000
+   ],
+   "2015": [
+    10677000,
+    12683000,
+    15070000
+   ],
+   "2016": [
+    12261000,
+    14049000,
+    15665000
+   ],
+   "2017": [
+    12745000,
+    15134000,
+    17096000
+   ],
+   "2018": [
+    14689000,
+    16179000,
+    18125000
+   ],
+   "2019": [
+    15462000,
+    17030500,
+    19079000
+   ]
+  },
+  "Volkswagen Fox": {
+   "2012": [
+    8210000,
+    9699000,
+    11772000
+   ],
+   "2013": [
+    8804000,
+    10579500,
+    12602000
+   ],
+   "2014": [
+    9893000,
+    11601000,
+    13347000
+   ],
+   "2015": [
+    10379000,
+    12621000,
+    14186000
+   ],
+   "2016": [
+    12220000,
+    13502000,
+    14914000
+   ],
+   "2017": [
+    12539000,
+    14200500,
+    16091000
+   ],
+   "2018": [
+    14124000,
+    15196000,
+    17219000
+   ],
+   "2019": [
+    15254000,
+    16392000,
+    17810000
+   ]
+  },
+  "Volkswagen Up!": {
+   "2014": [
+    9281000,
+    9845000,
+    10545000
+   ],
+   "2015": [
+    9745000,
+    10437000,
+    11072000
+   ],
+   "2016": [
+    10209000,
+    10934000,
+    11832000
+   ],
+   "2017": [
+    10673000,
+    12127000,
+    15196000
+   ],
+   "2018": [
+    12251000,
+    13317000,
+    16284000
+   ],
+   "2019": [
+    12993000,
+    14562000,
+    16942000
+   ],
+   "2020": [
+    14757000,
+    15520000,
+    17789000
+   ],
+   "2021": [
+    15406000,
+    16001000,
+    16981000
+   ]
+  },
+  "Volkswagen Virtus": {
+   "2018": [
+    13505000,
+    15815000,
+    19011000
+   ],
+   "2019": [
+    14586000,
+    17532500,
+    21544000
+   ],
+   "2020": [
+    17299000,
+    20693000,
+    24111000
+   ],
+   "2021": [
+    16510000,
+    19749000,
+    25316000
+   ],
+   "2022": [
+    17379000,
+    21412000,
+    26649000
+   ],
+   "2023": [
+    18595000,
+    23409000,
+    28514000
+   ],
+   "2024": [
+    21907000,
+    24580000,
+    29940000
+   ],
+   "2025": [
+    23256000,
+    27211500,
+    31966000
+   ]
+  },
+  "Volkswagen Voyage": {
+   "2012": [
+    7742000,
+    10081000,
+    12043000
+   ],
+   "2013": [
+    8118000,
+    10306000,
+    12286000
+   ],
+   "2014": [
+    8916000,
+    10916000,
+    12879000
+   ],
+   "2015": [
+    11011000,
+    12081000,
+    12992000
+   ],
+   "2016": [
+    12477000,
+    13276500,
+    13765000
+   ],
+   "2017": [
+    13791000,
+    14122500,
+    14454000
+   ],
+   "2018": [
+    14480000,
+    14828000,
+    15176000
+   ],
+   "2019": [
+    15204000,
+    15569500,
+    15935000
+   ],
+   "2020": [
+    15964000,
+    16348000,
+    16732000
+   ]
+  },
+  "Volkswagen Saveiro": {
+   "2012": [
+    7850000,
+    9143000,
+    9897000
+   ],
+   "2013": [
+    8009000,
+    9473000,
+    10734000
+   ],
+   "2014": [
+    9531000,
+    10676000,
+    11369000
+   ],
+   "2015": [
+    10225000,
+    11456000,
+    13442000
+   ],
+   "2016": [
+    10534000,
+    13274000,
+    15593000
+   ],
+   "2017": [
+    12902000,
+    14596500,
+    16365000
+   ],
+   "2018": [
+    13550000,
+    15330000,
+    17778000
+   ],
+   "2019": [
+    14634000,
+    16556500,
+    19200000
+   ],
+   "2020": [
+    15676000,
+    17944000,
+    20544000
+   ],
+   "2021": [
+    16576000,
+    18520000,
+    21461000
+   ],
+   "2022": [
+    17449000,
+    19775500,
+    23268000
+   ],
+   "2023": [
+    19230000,
+    21485000,
+    24897000
+   ],
+   "2024": [
+    20192000,
+    22262000,
+    23874000
+   ],
+   "2025": [
+    22262000,
+    23624500,
+    25067000
+   ]
+  },
+  "Volkswagen Golf": {
+   "0km": [
+    65000000,
+    65000000,
+    65000000
+   ],
+   "2012": [
+    9685000,
+    10895500,
+    18954000
+   ],
+   "2013": [
+    18024000,
+    18994000,
+    19889000
+   ],
+   "2015": [
+    12467000,
+    16619500,
+    19320000
+   ],
+   "2016": [
+    13107000,
+    23244000,
+    27217000
+   ],
+   "2017": [
+    13957000,
+    28027000,
+    29558000
+   ],
+   "2018": [
+    15333000,
+    30791500,
+    32473000
+   ],
+   "2019": [
+    16840000,
+    24793500,
+    34408000
+   ],
+   "2020": [
+    17727000,
+    27890500,
+    40411000
+   ],
+   "2021": [
+    32039000,
+    38352000,
+    44665000
+   ],
+   "2022": [
+    33641000,
+    40269500,
+    46898000
+   ]
+  },
+  "Volkswagen Tiguan": {
+   "2012": [
+    14732000,
+    17009000,
+    17686000
+   ],
+   "2013": [
+    15172000,
+    17517500,
+    18215000
+   ],
+   "2014": [
+    16346000,
+    18873500,
+    19625000
+   ],
+   "2015": [
+    17497000,
+    20202000,
+    21007000
+   ],
+   "2016": [
+    18819000,
+    21728000,
+    22594000
+   ],
+   "2017": [
+    20085000,
+    23266000,
+    30093000
+   ],
+   "2018": [
+    24638000,
+    29084000,
+    32500000
+   ],
+   "2019": [
+    26609000,
+    31410000,
+    35100000
+   ],
+   "2020": [
+    28010000,
+    33063000,
+    38321000
+   ],
+   "2021": [
+    28878000,
+    31911000,
+    40238000
+   ],
+   "2022": [
+    31695000,
+    35485000,
+    42355000
+   ],
+   "2023": [
+    33914000,
+    39316000,
+    45320000
+   ],
+   "2024": [
+    44323000,
+    44323000,
+    44323000
+   ],
+   "2025": [
+    46655000,
+    51743000,
+    54460000
+   ]
+  },
+  "Volkswagen Bora": {
+   "2012": [
+    9681000,
+    10569500,
+    12388000
+   ],
+   "2013": [
+    10254000,
+    11654000,
+    12981000
+   ],
+   "2014": [
+    11062000,
+    12623500,
+    13852000
+   ],
+   "2015": [
+    11598000,
+    13089500,
+    14364000
+   ]
+  },
+  "Chevrolet S10": {
+   "2012": [
+    12599000,
+    18432500,
+    25731000
+   ],
+   "2013": [
+    13098000,
+    19083500,
+    27575000
+   ],
+   "2014": [
+    15035000,
+    20727000,
+    27878000
+   ],
+   "2015": [
+    15197000,
+    22885000,
+    30261000
+   ],
+   "2016": [
+    15666000,
+    23619500,
+    31195000
+   ],
+   "2017": [
+    17308000,
+    26647000,
+    31468000
+   ],
+   "2018": [
+    18090000,
+    28501000,
+    33679000
+   ],
+   "2019": [
+    19060000,
+    28836500,
+    34961000
+   ],
+   "2020": [
+    19643000,
+    30273000,
+    37194000
+   ],
+   "2021": [
+    23652000,
+    33762000,
+    41109000
+   ],
+   "2022": [
+    24835000,
+    36105000,
+    43165000
+   ],
+   "2023": [
+    26076000,
+    37910000,
+    45323000
+   ],
+   "2024": [
+    27449000,
+    40629000,
+    49612000
+   ],
+   "2025": [
+    31792000,
+    42146000,
+    52093000
+   ]
+  },
+  "Chevrolet Agile": {
+   "2012": [
+    9214000,
+    9915500,
+    10311000
+   ],
+   "2013": [
+    9574000,
+    10400500,
+    11075000
+   ],
+   "2014": [
+    10408000,
+    11186000,
+    11551000
+   ],
+   "2015": [
+    10782000,
+    11552000,
+    11946000
+   ],
+   "2016": [
+    11382000,
+    12049000,
+    12447000
+   ],
+   "2017": [
+    12347000,
+    12680000,
+    13013000
+   ]
+  },
+  "Chevrolet Sonic": {
+   "2012": [
+    8998000,
+    9746000,
+    10489000
+   ],
+   "2013": [
+    9444000,
+    10343000,
+    11484000
+   ],
+   "2014": [
+    10100000,
+    11540000,
+    12373000
+   ],
+   "2015": [
+    11105000,
+    11784000,
+    12567000
+   ],
+   "2016": [
+    11664000,
+    12516000,
+    13200000
+   ],
+   "2017": [
+    12364000,
+    13266500,
+    13992000
+   ]
+  },
+  "Chevrolet Cobalt": {
+   "2013": [
+    8698000,
+    9524500,
+    10101000
+   ],
+   "2014": [
+    9334000,
+    10043000,
+    10485000
+   ],
+   "2015": [
+    9728000,
+    10708000,
+    11750000
+   ],
+   "2016": [
+    10912000,
+    12404000,
+    14127000
+   ],
+   "2017": [
+    13386000,
+    14379000,
+    15029000
+   ],
+   "2018": [
+    13880000,
+    14910000,
+    15584000
+   ],
+   "2019": [
+    14857000,
+    15481500,
+    16831000
+   ],
+   "2020": [
+    16034000,
+    16034000,
+    16034000
+   ],
+   "2021": [
+    17004000,
+    17004000,
+    17004000
+   ]
+  },
+  "Chevrolet Celta": {
+   "2012": [
+    6547000,
+    7681000,
+    8181000
+   ],
+   "2013": [
+    7412000,
+    8086000,
+    8576000
+   ],
+   "2014": [
+    8735000,
+    8856000,
+    9705000
+   ],
+   "2015": [
+    9849000,
+    9969500,
+    10090000
+   ],
+   "2016": [
+    10443000,
+    10570500,
+    10698000
+   ]
+  },
+  "Chevrolet Montana": {
+   "2012": [
+    7684000,
+    9313000,
+    10138000
+   ],
+   "2013": [
+    8065000,
+    10059000,
+    11251000
+   ],
+   "2014": [
+    11334000,
+    11584000,
+    11727000
+   ],
+   "2015": [
+    12247000,
+    12453000,
+    12659000
+   ],
+   "2016": [
+    12876000,
+    13048500,
+    13221000
+   ],
+   "2017": [
+    13336000,
+    13567000,
+    13798000
+   ],
+   "2018": [
+    14779000,
+    15035000,
+    15291000
+   ],
+   "2019": [
+    16232000,
+    16513000,
+    16794000
+   ],
+   "2020": [
+    17086000,
+    17382000,
+    17678000
+   ],
+   "2021": [
+    18453000,
+    18772500,
+    19092000
+   ],
+   "2023": [
+    23394000,
+    25251000,
+    27108000
+   ],
+   "2024": [
+    22224000,
+    24625000,
+    28534000
+   ],
+   "2025": [
+    23336000,
+    27860000,
+    30704000
+   ]
+  },
+  "Toyota SW4": {
+   "2012": [
+    28238000,
+    30149500,
+    31136000
+   ],
+   "2013": [
+    28891000,
+    29725000,
+    33239000
+   ],
+   "2014": [
+    30294000,
+    31168000,
+    34853000
+   ],
+   "2015": [
+    31168000,
+    32620000,
+    36934000
+   ],
+   "2016": [
+    32435000,
+    36361000,
+    38400000
+   ],
+   "2017": [
+    33418000,
+    37464000,
+    39565000
+   ],
+   "2018": [
+    34454000,
+    45046000,
+    47556000
+   ],
+   "2019": [
+    46017000,
+    48581000,
+    50084000
+   ],
+   "2020": [
+    48143000,
+    50589500,
+    53092000
+   ],
+   "2021": [
+    52455000,
+    54027000,
+    60176000
+   ],
+   "2022": [
+    57654000,
+    61195000,
+    66057000
+   ],
+   "2023": [
+    62266000,
+    66790000,
+    71342000
+   ],
+   "2024": [
+    71043000,
+    73148000,
+    77182000
+   ],
+   "2025": [
+    74595000,
+    76805500,
+    81041000
+   ]
+  },
+  "Toyota RAV4 HEV": {
+   "0km": [
+    70200000,
+    74150000,
+    78100000
+   ],
+   "2019": [
+    42522000,
+    47354000,
+    49374000
+   ],
+   "2020": [
+    44760000,
+    49846000,
+    51973000
+   ],
+   "2021": [
+    46998000,
+    52338000,
+    54572000
+   ],
+   "2022": [
+    49348000,
+    54955000,
+    57300000
+   ],
+   "2023": [
+    65867000,
+    65867000,
+    65867000
+   ],
+   "2024": [
+    69333000,
+    69333000,
+    69333000
+   ],
+   "2025": [
+    72800000,
+    73591000,
+    74382000
+   ]
+  },
+  "Toyota RAV4": {
+   "0km": [
+    77600000,
+    77600000,
+    77600000
+   ],
+   "2012": [
+    16447000,
+    20646500,
+    28293000
+   ],
+   "2013": [
+    18898000,
+    26966000,
+    30366000
+   ],
+   "2014": [
+    23943000,
+    28486000,
+    31346000
+   ],
+   "2015": [
+    25501000,
+    30340500,
+    33387000
+   ],
+   "2016": [
+    26523000,
+    33260500,
+    39427000
+   ],
+   "2017": [
+    31386000,
+    37341500,
+    41091000
+   ],
+   "2018": [
+    33586000,
+    39958500,
+    43972000
+   ],
+   "2019": [
+    36273000,
+    43155500,
+    47489000
+   ]
+  },
+  "Mitsubishi L200": {
+   "0km": [
+    51500000,
+    51500000,
+    51500000
+   ],
+   "2012": [
+    21306000,
+    21694000,
+    22082000
+   ],
+   "2013": [
+    19657000,
+    22252000,
+    24243000
+   ],
+   "2014": [
+    20241000,
+    22913000,
+    24963000
+   ],
+   "2015": [
+    21026000,
+    23801000,
+    25930000
+   ],
+   "2016": [
+    21045000,
+    24249000,
+    27362000
+   ],
+   "2017": [
+    21868000,
+    25197000,
+    28969000
+   ],
+   "2018": [
+    22699000,
+    25695500,
+    30070000
+   ],
+   "2019": [
+    25342000,
+    31872500,
+    37327000
+   ],
+   "2020": [
+    33147000,
+    37645000,
+    39872000
+   ],
+   "2021": [
+    39527000,
+    40720000,
+    41866000
+   ],
+   "2022": [
+    41504000,
+    42756000,
+    43959000
+   ],
+   "2023": [
+    44824000,
+    46826000,
+    47956000
+   ],
+   "2024": [
+    50480000,
+    50480000,
+    50480000
+   ],
+   "2025": [
+    52556000,
+    52556000,
+    52556000
+   ]
+  },
+  "Mitsubishi Outlander": {
+   "0km": [
+    51500000,
+    51500000,
+    51500000
+   ],
+   "2012": [
+    15356000,
+    18353000,
+    19860000
+   ],
+   "2013": [
+    16783000,
+    19533500,
+    20362000
+   ],
+   "2014": [
+    18266000,
+    21259500,
+    22162000
+   ],
+   "2015": [
+    19513000,
+    22711500,
+    23675000
+   ],
+   "2016": [
+    20859000,
+    25130500,
+    30707000
+   ],
+   "2017": [
+    27389000,
+    29784000,
+    32179000
+   ],
+   "2018": [
+    28548000,
+    31044000,
+    33540000
+   ],
+   "2019": [
+    35861000,
+    38600000,
+    41339000
+   ],
+   "2020": [
+    43808000,
+    43808000,
+    43808000
+   ],
+   "2021": [
+    45998000,
+    45998000,
+    45998000
+   ],
+   "2022": [
+    48298000,
+    48298000,
+    48298000
+   ],
+   "2023": [
+    50385000,
+    50385000,
+    50385000
+   ],
+   "2024": [
+    52162000,
+    52162000,
+    52162000
+   ],
+   "2025": [
+    55322000,
+    55322000,
+    55322000
+   ]
+  }
+ },
+ "guiaMes": "dic 2026"
+}
