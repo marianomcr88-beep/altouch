@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Qué auto">
-<meta name="app-version" content="1">
+<meta name="app-version" content="3">
 <title>¿Qué auto me conviene? · altouch</title>
 <meta name="claude:search" content="Calculadora para comparar autos usados y 0km por su costo real por mes en Argentina. Cargás tu perfil y cada auto con su precio, y la app arma un ranking con compra, patente, seguro, nafta o energía, services, intereses, lo que tu plata deja de rendir y la reventa. Cada auto tiene una pantalla con el plan año por año y una comparación lado a lado. App de altouch en tonos azules sobre fondo oscuro.">
 <link rel="manifest" href="./manifest.json">
@@ -52,6 +52,7 @@ p{line-height:1.45;}
 label.f,div.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--dim);}
 label.f .lt{display:flex;justify-content:space-between;align-items:center;gap:6px;}
 input.in,select.in{font-family:inherit;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--border-strong);border-radius:12px;height:48px;padding:0 14px;width:100%;outline:none;}
+select.in{font-size:15px;padding:0 8px 0 12px;}
 input.in:focus,select.in:focus{border-color:#8FD3FF;}
 input.in::placeholder{color:var(--faint);}
 input.in.num{font-family:var(--mono);}
@@ -121,7 +122,7 @@ select.in option{background:var(--bg-1);}
 .appfoot{display:flex;align-items:center;justify-content:center;gap:7px;padding-top:20px;opacity:.7;}
 .appfoot svg{width:15px;height:15px;flex-shrink:0;}
 .appfoot span{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);}
-.vtag{font-size:10px;color:var(--faint);text-align:center;margin-top:4px;}
+.vtag{font-size:12px;color:var(--dim);text-align:center;margin-top:6px;line-height:1.5;}
 .install-btn{display:none;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--panel);color:var(--text);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;}
 #toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg-2);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;max-width:90%;text-align:center;}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
@@ -221,16 +222,25 @@ select.in option{background:var(--bg-1);}
   <!-- 2 · Agregar -->
   <section class="card" id="agregar">
     <h2>2 · Agregar vehículo</h2>
-    <p class="small">Para calcular hacen falta el modelo y el precio, y si es usado, el año y los km. Lo opcional no es necesario: si no lo cargás, lo estimamos.</p>
-    <label class="f"><span class="lt">Marca, modelo y versión<span class="tag ob">Obligatorio</span></span>
-      <input class="in" id="a-modelo" list="catalogo" placeholder="Ej.: Chevrolet Cruze RS" autocomplete="off"></label>
-    <datalist id="catalogo"></datalist>
+    <p class="small">Para calcular hacen falta la marca, el modelo y el precio, y si es usado, el año y los km. Si tu auto no está en la lista, elegí "Otra" y escribilo. Lo opcional no es necesario: si no lo cargás, lo estimamos.</p>
+    <div class="grid2">
+      <label class="f"><span class="lt">Marca<span class="tag ob">Obligatorio</span></span>
+        <select class="in" id="a-marca"></select></label>
+      <label class="f"><span class="lt">Modelo<span class="tag ob">Obligatorio</span></span>
+        <select class="in" id="a-mod" disabled><option value="">Elegí la marca</option></select></label>
+    </div>
+    <div class="grid2 hidden" id="a-manual">
+      <label class="f" id="a-marca-txt-l">Marca<input class="in" id="a-marca-txt" placeholder="Ej.: Nissan" autocomplete="off"></label>
+      <label class="f">Modelo<input class="in" id="a-mod-txt" placeholder="Ej.: Kicks" autocomplete="off"></label>
+    </div>
+    <label class="f"><span class="lt">Versión<span class="tag op">Opcional</span></span>
+      <input class="in" id="a-version" placeholder="Ej.: RS 1.4 turbo automático" autocomplete="off"></label>
     <p class="small" id="a-ficha"></p>
     <div class="grid2">
       <label class="f"><span class="lt">Motor</span>
         <select class="in" id="a-motor"><option value="nafta">Nafta</option><option value="hev">Híbrido</option><option value="ev">Eléctrico</option><option value="diesel">Diésel</option></select></label>
       <label class="f"><span class="lt">Origen</span>
-        <select class="in" id="a-origen"><option value="imp">Importado</option><option value="nac">Nacional o Mercosur</option></select></label>
+        <select class="in" id="a-origen"><option value="imp">Importado</option><option value="nac">Arg. o Brasil</option></select></label>
     </div>
     <div class="grid2">
       <label class="f"><span class="lt">Año<span class="tag ob">Si es usado</span></span><input class="in num" id="a-anio" inputmode="numeric" placeholder="0km: vacío"></label>
@@ -491,7 +501,7 @@ let CATALOGO = [
   { nombre: 'MG ZS HEV', motor: 'hev', origen: 'imp', consumo: 5.2, dep: 0.11, incierta: true, lista: { v: 27500, mon: 'USD' } }
 ];
 // Guía de precios de usados (CCA), por modelo y año. Se carga a mano cada mes.
-let GUIA_CCA = {}; // viene en catalogo.json → guiaCCA: { 'Chevrolet Cruze': { '2022': 33000000 } }
+let GUIA_CCA = {}, GUIA_MES = '', CATALOGO_VER = ''; // viene en catalogo.json → guiaCCA: { 'Chevrolet Cruze': { '2022': 33000000 } }
 
 // ── Almacenamiento ───────────────────────────────────────────────────────
 const LS = { perfil: 'queauto_perfil', autos: 'queauto_autos', installed: 'queauto_installed' };
@@ -615,13 +625,15 @@ function bindPerfil() {
 // ── Agregar vehículo ─────────────────────────────────────────────────────
 function leerForm() {
   const km = num($('a-km').value), anio = num($('a-anio').value), precio = num($('a-precio').value);
-  return { nombre: $('a-modelo').value.trim(), motor: $('a-motor').value, origen: $('a-origen').value, km: km || 0, anio: anio || null,
+  const m = marcaModelo();
+  return { nombre: m.nombre, marca: m.marca, modelo: m.modelo, cat: m.cat, motor: $('a-motor').value, origen: $('a-origen').value, km: km || 0, anio: anio || null,
     precio, moneda: segGet('seg-mon'), patente: $('a-patente').value.trim().toUpperCase(), seguro: num($('a-seguro').value),
     tna: num($('a-tna').value), cuotas: num($('a-cuotas').value), tipo: segGet('seg-cred'), link: $('a-link').value.trim() };
 }
 function faltan(f) {
   const x = [];
-  if (!f.nombre) x.push('modelo'); if (!f.precio) x.push('precio');
+  if (!f.marca) x.push('marca'); else if (!f.modelo) x.push('modelo');
+  if (!f.precio) x.push('precio');
   if (f.km > 0 && !f.anio) x.push('año (es usado)');
   if (f.anio && !f.km && f.anio < new Date().getFullYear()) x.push('km (es usado)');
   return x;
@@ -631,18 +643,47 @@ function actualizarForm() {
   $('a-falta').textContent = x.length ? 'Falta completar: ' + x.join(', ') : '';
   $('a-btn').disabled = x.length > 0;
 }
-function onModelo() {
-  const c = buscarCatalogo($('a-modelo').value);
+// Marca › modelo desde el catálogo; "Otra…" habilita la carga a mano
+const OTRA = '__otra__';
+const marcaDe = n => n.split(' ')[0];
+const modeloDe = n => n.split(' ').slice(1).join(' ');
+function llenarMarcas() {
+  const sel = $('a-marca'), prev = sel.value;
+  const marcas = [...new Set(CATALOGO.map(c => marcaDe(c.nombre)))].sort((a, b) => a.localeCompare(b, 'es'));
+  sel.innerHTML = '<option value="">Elegí</option>' + marcas.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('') + '<option value="' + OTRA + '">Otra marca (escribirla)</option>';
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+function llenarModelos() {
+  const marca = $('a-marca').value, sel = $('a-mod');
+  if (!marca || marca === OTRA) { sel.innerHTML = '<option value="">' + (marca === OTRA ? 'Escribilo abajo' : 'Elegí la marca') + '</option>'; sel.disabled = true; return; }
+  const mods = CATALOGO.filter(c => marcaDe(c.nombre) === marca).map(c => modeloDe(c.nombre)).sort((a, b) => a.localeCompare(b, 'es'));
+  sel.innerHTML = '<option value="">Elegí</option>' + mods.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('') + '<option value="' + OTRA + '">Otro modelo (escribirlo)</option>';
+  sel.disabled = false;
+}
+function marcaModelo() {
+  const mSel = $('a-marca').value, oSel = $('a-mod').value, version = $('a-version').value.trim();
+  const marca = mSel === OTRA ? $('a-marca-txt').value.trim() : mSel;
+  const modelo = (mSel === OTRA || oSel === OTRA) ? $('a-mod-txt').value.trim() : oSel;
+  const cat = (mSel && mSel !== OTRA && oSel && oSel !== OTRA) ? CATALOGO.find(c => c.nombre === mSel + ' ' + oSel) || null : null;
+  return { marca, modelo, cat, nombre: [marca, modelo, version].filter(Boolean).join(' ') };
+}
+function onMarcaModelo(e) {
+  if (e && e.target.id === 'a-marca') llenarModelos();
+  const mSel = $('a-marca').value, oSel = $('a-mod').value;
+  const manual = mSel === OTRA || oSel === OTRA;
+  $('a-manual').classList.toggle('hidden', !manual);
+  $('a-marca-txt-l').classList.toggle('hidden', mSel !== OTRA);
+  const c = marcaModelo().cat;
   if (c) {
     $('a-motor').value = c.motor; $('a-origen').value = c.origen;
-    $('a-ficha').textContent = 'Ficha del catálogo (' + c.nombre + '): consumo ' + String(c.consumo).replace('.', ',') + (c.motor === 'ev' ? ' kWh' : ' l') + ' cada 100 km.' + (c.nota ? ' ' + c.nota : '');
+    $('a-ficha').textContent = 'Ficha del catálogo: consumo ' + String(c.consumo).replace('.', ',') + (c.motor === 'ev' ? ' kWh' : ' l') + ' cada 100 km.' + (c.nota ? ' ' + c.nota : '');
     if (!$('a-precio').value && c.lista && !num($('a-km').value)) { $('a-precio').value = c.lista.v.toLocaleString('es-AR'); segSet('seg-mon', c.lista.mon); $('a-ficha').textContent += ' Cargamos el precio de lista' + (c.lista.fecha ? ' (' + c.lista.fecha + ')' : '') + ': revisalo con el de la publicación.'; }
-  } else $('a-ficha').textContent = $('a-modelo').value.trim() ? 'No está en el catálogo: elegí motor y origen y estimamos el resto.' : '';
+  } else $('a-ficha').textContent = manual ? 'No está en el catálogo: elegí motor y origen y estimamos el resto.' : '';
   actualizarForm();
 }
 function agregar() {
   const f = leerForm(); if (faltan(f).length) { actualizarForm(); return; }
-  const c = buscarCatalogo(f.nombre);
+  const c = f.cat || buscarCatalogo(f.nombre);
   // Moneda: si el precio es menor a 1.000.000 y quedó en pesos, es un precio en dólares
   let moneda = f.moneda, nota = '';
   if (moneda === 'ARS' && f.precio < 1000000) { moneda = 'USD'; nota = 'Tomamos el precio en dólares porque es menor a 1.000.000.'; }
@@ -650,10 +691,11 @@ function agregar() {
     id: Date.now(), nombre: f.nombre, motor: f.motor, origen: f.origen, km: f.km, anio: f.anio, precio: f.precio, moneda,
     patente: f.patente, seguro: f.seguro, link: f.link, nota,
     fin: f.tna != null ? { tna: f.tna / 100, cuotas: f.cuotas || 36, tipo: f.tipo } : null,
-    consumo: c ? c.consumo : null, dep: c ? c.dep : null, incierta: c ? !!c.incierta : null, catalogo: !!c
+    consumo: c ? c.consumo : null, dep: c ? c.dep : null, incierta: c ? !!c.incierta : null, catalogo: !!c, catNombre: c ? c.nombre : null
   };
   autos.push(auto); lsSet(LS.autos, autos); abierto = auto.id;
-  ['a-modelo', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
+  ['a-marca-txt', 'a-mod-txt', 'a-version', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
+  $('a-marca').value = ''; llenarModelos(); $('a-manual').classList.add('hidden');
   segSet('seg-mon', 'ARS'); $('a-ficha').textContent = ''; actualizarForm(); render();
   toast('Listo: ' + auto.nombre + ' está en el ranking');
   setTimeout(() => { const el = document.querySelector('[data-car="' + auto.id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
@@ -664,6 +706,21 @@ function borrar(id) { autos = autos.filter(a => a.id !== id); lsSet(LS.autos, au
 function calcTodos() {
   const pm = perfilMotor();
   return autos.map(a => ({ a, r: QAEngine.calcular(a, pm) })).filter(x => x.r.ok).sort((x, y) => x.r.porMes - y.r.porMes);
+}
+// Compara el precio con la guía CCA del modelo y año (mín, mediana y máx entre versiones), corregida por km:
+// 1% por cada 10.000 km de diferencia con un promedio de 15.000 km por año, hasta ±15%.
+function mercado(a, r) {
+  if (!r.interp.usado) return null;
+  const c = (a.catNombre && CATALOGO.find(x => x.nombre === a.catNombre)) || buscarCatalogo(a.nombre);
+  const g = c && GUIA_CCA[c.nombre] && GUIA_CCA[c.nombre][String(r.interp.anio)];
+  if (!g) return null;
+  const [mn, med, mx] = Array.isArray(g) ? g : [g, g, g];
+  const kmProm = Math.max(1, r.interp.antig) * 15000;
+  const aj = 1 - Math.max(-0.15, Math.min(0.15, (a.km - kmProm) / 10000 * 0.01));
+  const una = mn === mx, lo = mn * aj * (una ? 0.9 : 0.95), hi = mx * aj * (una ? 1.1 : 1.05);
+  const d = r.precio < lo ? (r.precio - lo) / lo : r.precio > hi ? (r.precio - hi) / hi : 0;
+  if (Math.abs(d) < 0.01) return { d: 0, mn: mn * aj, med: med * aj, mx: mx * aj, una, aj };
+  return { d, mn: mn * aj, med: med * aj, mx: mx * aj, una, aj };
 }
 function chipsDe(a, r) {
   const ch = [], motor = { nafta: 'Nafta', hev: 'Híbrido', ev: 'Eléctrico', diesel: 'Diésel' }[a.motor];
@@ -680,13 +737,11 @@ function chipsDe(a, r) {
     else ch.push(['Ojo: la patente es de ~' + p.anio + ' y el auto dice ' + anioAuto, 'bad']);
   }
   // Precio de mercado (guía CCA, corregida por km)
-  const c = buscarCatalogo(a.nombre), g = c && GUIA_CCA[c.nombre] && GUIA_CCA[c.nombre][a.anio];
-  if (r.interp.usado && g) {
-    const kmProm = Math.max(1, r.interp.antig) * 15000, ajuste = 1 - Math.max(-0.15, Math.min(0.15, (a.km - kmProm) / 10000 * 0.01));
-    const ref = g * ajuste, d = (r.precio - ref) / ref;
-    if (d < -0.1) ch.push([Math.round(-d * 100) + '% por debajo del mercado', 'ok']);
-    else if (d > 0.1) ch.push([Math.round(d * 100) + '% por encima del mercado', 'bad']);
-    else ch.push(['En precio de mercado', '']);
+  const m = mercado(a, r);
+  if (m) {
+    if (m.d < 0) ch.push([Math.round(-m.d * 100) + '% por debajo de la guía de usados', 'ok']);
+    else if (m.d > 0) ch.push([Math.round(m.d * 100) + '% por encima de la guía de usados', 'bad']);
+    else ch.push(['Dentro del rango de la guía de usados', '']);
   }
   if (r.estimados.length) ch.push(['Estimado: ' + r.estimados.join(', '), '']);
   return ch;
@@ -732,6 +787,7 @@ function render() {
       desglose(a, r).map(([k, v, t]) => '<div class="r"><span>' + esc(k) + '</span><b style="color:' + (t === 'g' ? 'var(--green-t)' : t === 'r' ? 'var(--red-t)' : '#fff') + '">' + v + '</b></div>').join('') +
       '<div class="r tot"><span>Costo real total</span><b>' + fmtM(r.total) + '</b></div>' +
       (a.nota ? '<p class="small">' + esc(a.nota) + '</p>' : '') +
+      (mercado(a, r) ? '<p class="small">Guía de usados de la CCA (' + esc(GUIA_MES || '') + ') para un ' + r.interp.anio + ' con ' + Math.round(a.km).toLocaleString('es-AR') + ' km: ' + (mercado(a, r).una ? fmtM(mercado(a, r).med) : 'de ' + fmtM(mercado(a, r).mn) + ' a ' + fmtM(mercado(a, r).mx) + ' según versión') + '. Es una referencia: el estado real lo revisa un mecánico.</p>' : '') +
       '<div class="links">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">Ver publicación ↗</a>' : '') +
       (a.patente ? '<a href="https://www.santafe.gov.ar/e-pt-liq-deuda/" target="_blank" rel="noopener" onclick="copiarPatente(\'' + esc(a.patente.replace(/[^A-Z0-9]/g, '')) + '\')">Deuda de patente (API) ↗</a>' : '') +
       '<button class="del" onclick="borrar(' + a.id + ')">Quitar del ranking</button></div></div>' : '';
@@ -824,12 +880,13 @@ fetch('./valores.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null)
 }).catch(() => {});
 
 // ── Catálogo (catalogo.json) ─────────────────────────────────────────────
-function llenarCatalogo() { $('catalogo').innerHTML = CATALOGO.map(c => '<option value="' + esc(c.nombre) + '">').join(''); }
+function llenarCatalogo() { llenarMarcas(); llenarModelos(); }
 fetch('./catalogo.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
   if (!j || !Array.isArray(j.modelos) || !j.modelos.length) return;
-  CATALOGO = j.modelos; GUIA_CCA = j.guiaCCA || {};
+  CATALOGO = j.modelos; GUIA_CCA = j.guiaCCA || {}; GUIA_MES = j.guiaMes || ''; CATALOGO_VER = j.version || '';
+  mostrarVersion();
   // los autos ya cargados toman la ficha nueva si su modelo está en el catálogo
-  autos.forEach(a => { const c = buscarCatalogo(a.nombre); if (c) { a.consumo = c.consumo; a.dep = c.dep; a.incierta = !!c.incierta; a.catalogo = true; } });
+  autos.forEach(a => { const c = (a.catNombre && CATALOGO.find(x => x.nombre === a.catNombre)) || buscarCatalogo(a.nombre); if (c) { a.consumo = c.consumo; a.dep = c.dep; a.incierta = !!c.incierta; a.catalogo = true; } });
   llenarCatalogo(); render();
 }).catch(() => {});
 
@@ -837,7 +894,8 @@ fetch('./catalogo.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null
 llenarCatalogo();
 bindPerfil(); cargarPerfilUI();
 segBind('seg-mon', () => actualizarForm()); segBind('seg-cred', () => {});
-['a-modelo'].forEach(id => $(id).addEventListener('input', onModelo));
+['a-marca', 'a-mod'].forEach(id => $(id).addEventListener('change', onMarcaModelo));
+['a-marca-txt', 'a-mod-txt', 'a-version'].forEach(id => $(id).addEventListener('input', () => onMarcaModelo()));
 ['a-anio', 'a-km', 'a-precio'].forEach(id => $(id).addEventListener('input', actualizarForm));
 actualizarForm(); render();
 </script>
@@ -896,7 +954,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && swReg) swReg.update().catch(() => {}); });
   setInterval(() => { if (swReg) swReg.update().catch(() => {}); }, 30 * 60 * 1000);
 }
-$('v-tag').textContent = 'v' + APP_VERSION;
+function mostrarVersion() { $('v-tag').textContent = 'Versión ' + APP_VERSION + (GUIA_MES ? ' · Catálogo y guía de usados: ' + GUIA_MES : ''); }
+mostrarVersion();
 </script>
 
 <div id="altouch-ad-slot" aria-hidden="false"></div>
