@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Qué auto">
-<meta name="app-version" content="5">
+<meta name="app-version" content="6">
 <title>¿Qué auto me conviene? · altouch</title>
 <meta name="claude:search" content="Calculadora para comparar autos usados y 0km por su costo real por mes en Argentina. Cargás tu perfil y cada auto con su precio, y la app arma un ranking con compra, patente, seguro, nafta o energía, services, intereses, lo que tu plata deja de rendir y la reventa. Cada auto tiene una pantalla con el plan año por año y una comparación lado a lado. App de altouch en tonos azules sobre fondo oscuro.">
 <link rel="manifest" href="./manifest.json">
@@ -109,6 +109,8 @@ select.in option{background:var(--bg-1);}
 .links{display:flex;flex-wrap:wrap;gap:8px 16px;}
 .links a,.links button{font-family:inherit;font-size:13px;font-weight:700;color:#fff;text-decoration:underline;background:none;border:none;cursor:pointer;padding:0;}
 .links .del{color:var(--red-t);}
+.links .edit{color:#8FD3FF;}
+.editando{margin:0;padding:10px 12px;border-radius:12px;border:1px solid #3A8DFF;background:rgba(58,141,255,.12);font-size:14px;line-height:1.4;}
 .plan-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--grad);color:#fff;font-size:14px;font-weight:800;text-decoration:none;border:none;font-family:inherit;cursor:pointer;width:100%;}
 .empty{border:1px dashed var(--border-strong);border-radius:var(--radius);padding:20px;text-align:center;color:var(--dim);font-size:14px;line-height:1.5;}
 .topbar{display:flex;align-items:center;gap:12px;}
@@ -223,7 +225,8 @@ select.in option{background:var(--bg-1);}
 
   <!-- 2 · Agregar -->
   <section class="card" id="agregar">
-    <h2>2 · Agregar vehículo</h2>
+    <h2 id="a-titulo">2 · Agregar vehículo</h2>
+    <p class="editando hidden" id="a-editando"></p>
     <p class="small">Para calcular hacen falta la marca, el modelo y el precio, y si es usado, el año y los km. Si tu auto no está en la lista, elegí "Otra" y escribilo. Lo opcional no es necesario: si no lo cargás, lo estimamos.</p>
     <div class="grid2">
       <label class="f"><span class="lt">Marca<span class="tag ob">Obligatorio</span></span>
@@ -277,6 +280,7 @@ select.in option{background:var(--bg-1);}
     </div>
     <p class="miss" id="a-falta"></p>
     <button class="btn btn-accent" id="a-btn" onclick="agregar()">Agregar al ranking</button>
+    <button class="btn btn-ghost hidden" id="a-cancelar" onclick="cancelarEdicion()">Cancelar la edición</button>
   </section>
 
   <!-- 3 · Ranking -->
@@ -716,19 +720,56 @@ function agregar() {
   let moneda = f.moneda, nota = '';
   if (moneda === 'ARS' && f.precio < 1000000) { moneda = 'USD'; nota = 'Tomamos el precio en dólares porque es menor a 1.000.000.'; }
   const auto = {
-    id: Date.now(), nombre: f.nombre, motor: f.motor, origen: f.origen, km: f.km, anio: f.anio, precio: f.precio, moneda,
+    id: editando || Date.now(), nombre: f.nombre, motor: f.motor, origen: f.origen, km: f.km, anio: f.anio, precio: f.precio, moneda,
     patente: f.patente, seguro: f.seguro, link: f.link, nota, gastosIncluidos: f.gastosIncluidos, serviceReciente: f.serviceReciente, cubiertas: f.cubiertas, marca: f.marca, modelo: f.modelo,
     fin: f.tna != null ? { tna: f.tna / 100, cuotas: f.cuotas || 36, tipo: f.tipo } : null,
     consumo: c ? c.consumo : null, dep: c ? c.dep : null, incierta: c ? !!c.incierta : null, catalogo: !!c, catNombre: c ? c.nombre : null
   };
-  autos.push(auto); lsSet(LS.autos, autos); abierto = auto.id;
-  ['a-marca-txt', 'a-mod-txt', 'a-version', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
-  $('a-marca').value = ''; llenarModelos(); $('a-manual').classList.add('hidden'); $('a-gastos').checked = false; $('a-serv').checked = false; $('a-cub').value = '';
-  segSet('seg-mon', 'ARS'); $('a-ficha').textContent = ''; actualizarForm(); render();
-  toast('Listo: ' + auto.nombre + ' está en el ranking');
+  const eraEdicion = !!editando;
+  if (eraEdicion) autos = autos.map(a => a.id === editando ? auto : a); else autos.push(auto);
+  lsSet(LS.autos, autos); abierto = auto.id; salirEdicion();
+  limpiarForm(); render();
+  toast(eraEdicion ? 'Listo: guardamos los cambios de ' + auto.nombre : 'Listo: ' + auto.nombre + ' está en el ranking');
   setTimeout(() => { const el = document.querySelector('[data-car="' + auto.id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
 }
-function borrar(id) { autos = autos.filter(a => a.id !== id); lsSet(LS.autos, autos); render(); }
+function borrar(id) { if (editando === id) cancelarEdicion(); autos = autos.filter(a => a.id !== id); lsSet(LS.autos, autos); render(); }
+// ── Editar un auto ya cargado: vuelve a llenar el formulario y "Guardar cambios" lo reemplaza en el mismo lugar
+let editando = null;
+function limpiarForm() {
+  ['a-marca-txt', 'a-mod-txt', 'a-version', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
+  $('a-marca').value = ''; llenarModelos(); $('a-manual').classList.add('hidden'); $('a-gastos').checked = false; $('a-serv').checked = false; $('a-cub').value = '';
+  segSet('seg-mon', 'ARS'); segSet('seg-cred', 'fija'); $('a-ficha').textContent = ''; actualizarForm();
+}
+function salirEdicion() {
+  editando = null; $('a-editando').classList.add('hidden'); $('a-cancelar').classList.add('hidden');
+  $('a-titulo').textContent = '2 · Agregar vehículo'; $('a-btn').textContent = 'Agregar al ranking';
+}
+function cancelarEdicion() { salirEdicion(); limpiarForm(); toast('Edición cancelada: el auto quedó como estaba'); }
+function editar(id) {
+  const a = autos.find(x => x.id === id); if (!a) return;
+  limpiarForm(); editando = id;
+  // Marca y modelo: del catálogo si se puede; si no, a mano. La versión es lo que sobra del nombre.
+  const catN = a.catNombre && CATALOGO.find(c => c.nombre === a.catNombre) ? a.catNombre : null;
+  const marca = a.marca || (catN ? marcaDe(catN) : marcaDe(a.nombre)), modelo = a.modelo || (catN ? modeloDe(catN) : modeloDe(a.nombre));
+  const base = (marca + ' ' + modelo).trim(), version = a.nombre.startsWith(base) ? a.nombre.slice(base.length).trim() : '';
+  const enLista = sel => [...$(sel).options].some(o => o.value === (sel === 'a-marca' ? marca : modelo));
+  if (enLista('a-marca')) { $('a-marca').value = marca; llenarModelos(); } else { $('a-marca').value = OTRA; llenarModelos(); $('a-marca-txt').value = marca; }
+  if ($('a-marca').value !== OTRA && enLista('a-mod')) $('a-mod').value = modelo; else { if ($('a-marca').value !== OTRA) $('a-mod').value = OTRA; $('a-mod-txt').value = modelo; }
+  $('a-version').value = version;
+  $('a-anio').value = a.anio || ''; $('a-km').value = a.km ? Math.round(a.km).toLocaleString('es-AR') : '';
+  $('a-precio').value = a.precio ? a.precio.toLocaleString('es-AR') : ''; segSet('seg-mon', a.moneda || 'ARS');
+  onMarcaModelo(); // completa motor, origen y ficha del catálogo
+  $('a-motor').value = a.motor || $('a-motor').value; $('a-origen').value = a.origen || $('a-origen').value;
+  $('a-gastos').checked = !!a.gastosIncluidos; $('a-serv').checked = !!a.serviceReciente; $('a-cub').value = a.cubiertas || '';
+  $('a-patente').value = a.patente || ''; $('a-seguro').value = a.seguro ? a.seguro.toLocaleString('es-AR') : ''; $('a-link').value = a.link || '';
+  if (a.fin) { $('a-tna').value = String(Math.round(a.fin.tna * 10000) / 100).replace('.', ','); $('a-cuotas').value = a.fin.cuotas || ''; segSet('seg-cred', a.fin.tipo || 'fija'); }
+  if ($('opc').classList.contains('hidden')) toggleOpc(); // abrimos los opcionales para que veas cubiertas, service y financiación
+  $('a-titulo').textContent = '2 · Editar vehículo'; $('a-btn').textContent = 'Guardar cambios';
+  $('a-editando').textContent = 'Estás editando ' + a.nombre + '. Cambiá lo que necesites y tocá "Guardar cambios": el auto se recalcula en el mismo lugar del ranking.';
+  $('a-editando').classList.remove('hidden'); $('a-cancelar').classList.remove('hidden');
+  actualizarForm();
+  $('agregar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 // ── Ranking ──────────────────────────────────────────────────────────────
 function calcTodos() {
@@ -823,15 +864,15 @@ function render() {
       '<div class="links">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">Ver publicación ↗</a>' : '') +
       (a.patente ? '<a href="https://www.santafe.gov.ar/e-pt-liq-deuda/" target="_blank" rel="noopener" onclick="copiarPatente(\'' + esc(a.patente.replace(/[^A-Z0-9]/g, '')) + '\')">Deuda de patente (API) ↗</a>' : '') +
       (r.interp.usado ? '<a href="' + linkML(a, r) + '" target="_blank" rel="noopener">Ver autos parecidos en MercadoLibre ↗</a>' : '') +
-      '<button class="del" onclick="borrar(' + a.id + ')">Quitar del ranking</button></div></div>' : '';
+      '<button class="edit" onclick="editar(' + a.id + ')">Editar datos</button><button class="del" onclick="borrar(' + a.id + ')">Quitar del ranking</button></div></div>' : '';
     return '<article class="car' + (i === 0 ? ' first' : '') + '" data-car="' + a.id + '">' +
       '<div class="row" style="align-items:flex-start;gap:12px;"><div class="pos">' + (i + 1) + '</div><div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;"><h3>' + esc(a.nombre) + '</h3><span class="small">' + esc(interpTxt(a, r)) + '</span></div></div>' +
       '<div class="row" style="align-items:baseline;gap:6px;"><span class="big">' + fmtMil(r.porMes) + '</span><span class="sub">por mes</span></div>' +
       (chips ? '<div class="chips">' + chips + '</div>' : '') +
       '<div class="kpis"><div><span>Entrada</span><b>' + fmtM(r.entrada) + '</b></div><div><span>A financiar</span><b>' + (r.financiado > 0 ? fmtM(r.financiado) : '—') + '</b></div><div><span>Cuota</span><b>' + cuota + '</b></div></div>' +
-      '<button class="btn btn-ghost btn-sm" onclick="toggleCar(' + a.id + ')">' + (open ? 'Ocultar desglose ▴' : 'Ver desglose ▾') + '</button>' + dl +
+      '<div class="row" style="gap:8px;"><button class="btn btn-ghost btn-sm" style="flex:1 1 0;width:auto;min-width:0;" onclick="toggleCar(' + a.id + ')">' + (open ? 'Ocultar desglose ▴' : 'Ver desglose ▾') + '</button><button class="btn btn-ghost btn-sm" style="flex:0 0 auto;width:auto;padding:0 18px;" onclick="editar(' + a.id + ')">✎ Editar</button></div>' + dl +
       '<button class="plan-link" onclick="abrirPlan(' + a.id + ')">Ver tu plan con este auto ›</button></article>';
-  }).join('') + errores.map(a => '<div class="empty" style="text-align:left;">' + esc(a.nombre) + ': ' + esc(QAEngine.calcular(a, perfilMotor()).errores.join(', ')) + '. <button class="links del" style="background:none;border:none;color:var(--red-t);text-decoration:underline;font-family:inherit;cursor:pointer;" onclick="borrar(' + a.id + ')">Quitar</button></div>').join('') + '</div>';
+  }).join('') + errores.map(a => '<div class="empty" style="text-align:left;">' + esc(a.nombre) + ': ' + esc(QAEngine.calcular(a, perfilMotor()).errores.join(', ')) + '. <button class="links del" style="background:none;border:none;color:var(--red-t);text-decoration:underline;font-family:inherit;cursor:pointer;" onclick="editar(' + a.id + ')">Editar</button> <button class="links del" style="background:none;border:none;color:var(--red-t);text-decoration:underline;font-family:inherit;cursor:pointer;" onclick="borrar(' + a.id + ')">Quitar</button></div>').join('') + '</div>';
 }
 // Búsqueda en MercadoLibre del mismo modelo y año (la zona y los km se filtran en la página)
 function linkML(a, r) {

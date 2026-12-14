@@ -1,7 +1,7 @@
 // ¿Qué auto me conviene? Service Worker — altouch
 // Subir este número cada vez que cambie el meta app-version del index.html.
 const PREFIX = 'queauto-';
-const CACHE  = PREFIX + 'v5';
+const CACHE  = PREFIX + 'v6';
 
 const ASSETS = [
   './',
