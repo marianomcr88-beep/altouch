@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Qué auto">
-<meta name="app-version" content="3">
+<meta name="app-version" content="5">
 <title>¿Qué auto me conviene? · altouch</title>
 <meta name="claude:search" content="Calculadora para comparar autos usados y 0km por su costo real por mes en Argentina. Cargás tu perfil y cada auto con su precio, y la app arma un ranking con compra, patente, seguro, nafta o energía, services, intereses, lo que tu plata deja de rendir y la reventa. Cada auto tiene una pantalla con el plan año por año y una comparación lado a lado. App de altouch en tonos azules sobre fondo oscuro.">
 <link rel="manifest" href="./manifest.json">
@@ -80,6 +80,8 @@ select.in option{background:var(--bg-1);}
 .btn-dash{background:transparent;border:1px dashed var(--border-strong);color:rgba(255,255,255,.8);font-size:14px;font-weight:700;min-height:44px;justify-content:flex-start;padding:0 14px;}
 .btn-sm{min-height:44px;font-size:13px;border-radius:10px;}
 .miss{font-size:12px;color:var(--warn);}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;min-height:44px;cursor:pointer;}
+.chk input{width:22px;height:22px;accent-color:#8FD3FF;flex-shrink:0;}
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;}
 .info div{display:flex;flex-direction:column;gap:2px;}
 .info span{font-size:11px;color:var(--dim);}
@@ -251,14 +253,21 @@ select.in option{background:var(--bg-1);}
         <input class="in num" id="a-precio" inputmode="decimal" placeholder="31.500.000" style="flex:1;min-width:0;">
         <div class="seg" id="seg-mon"><button data-v="ARS" class="on">$</button><button data-v="USD">US$</button></div>
       </div></label>
+    <label class="chk" for="a-gastos"><input type="checkbox" id="a-gastos"><span id="a-gastos-txt">El precio ya incluye los gastos de transferencia</span></label>
+    <p class="small" style="margin-top:-6px;">Marcalo si en la publicación o en la negociación los gastos ya están adentro del precio. Así no los sumamos dos veces.</p>
     <label class="f"><span class="lt">Patente (si se ve en la publicación)<span class="tag op">Opcional</span></span>
       <input class="in num" id="a-patente" placeholder="AF 123 CD" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em;">
       <span style="font-weight:400;font-size:12px;line-height:1.4;">Con la patente revisamos si el año coincide y te dejamos a mano la consulta de deuda.</span></label>
     <button class="btn btn-dash" id="tg-opc" onclick="toggleOpc()">+ Opcionales: seguro, financiación y link</button>
     <div class="hidden" id="opc" style="display:flex;flex-direction:column;gap:10px;">
       <label class="f"><span class="lt">Seguro cotizado ($ por año)<span class="tag op">Opcional</span></span><input class="in num" id="a-seguro" inputmode="numeric" placeholder="Si no lo cargás: 4,5% del valor"></label>
+      <label class="chk" for="a-serv"><input type="checkbox" id="a-serv"><span>Service recién hecho (según el vendedor)</span></label>
+      <p class="small" style="margin-top:-6px;">Si no lo marcás, en un usado sumamos un service apenas lo comprás, porque no sabés cómo viene. Pedí la factura o la libreta: si no hay, mejor no marcarlo.</p>
+      <label class="f"><span class="lt">Cubiertas (según el vendedor)<span class="tag op">Opcional</span></span>
+        <select class="in" id="a-cub"><option value="">No sé (las tomamos a media vida)</option><option value="nuevas">Nuevas</option><option value="media">A media vida</option><option value="cambiar">Para cambiar</option></select></label>
+      <p class="small">Mirá la fecha grabada en la cubierta: cuatro números, semana y año (2324 es la semana 23 de 2024). Con más de 5 o 6 años conviene cambiarlas aunque tengan dibujo. Un 0km ya viene con service al día y cubiertas nuevas.</p>
       <div class="grid2">
-        <label class="f"><span class="lt">Tasa anual (TNA %)<span class="tag op">Opcional</span></span><input class="in num" id="a-tna" inputmode="decimal" placeholder="45"></label>
+        <label class="f"><span class="lt">Tasa anual %<span class="tag op">Opcional</span></span><input class="in num" id="a-tna" inputmode="decimal" placeholder="45"></label>
         <label class="f"><span class="lt">Cuotas<span class="tag op">Opcional</span></span><input class="in num" id="a-cuotas" inputmode="numeric" placeholder="36"></label>
       </div>
       <div class="f" role="group" aria-label="Tipo de crédito">Tipo de crédito
@@ -275,6 +284,7 @@ select.in option{background:var(--bg-1);}
     <div style="display:flex;flex-direction:column;gap:4px;">
       <h2>3 · Ranking</h2>
       <p class="small" id="rk-sub"></p>
+      <p class="small hidden" id="rk-nota" style="color:var(--warn);">Los valores son orientativos: sirven para comparar autos entre sí, no para saber el precio exacto de cada uno.</p>
     </div>
     <div id="ranking"></div>
     <div class="card" style="background:transparent;">
@@ -368,15 +378,19 @@ select.in option{background:var(--bg-1);}
     const Y = perfil.anios, N = Y * 12;
     const motor = car.motor || 'nafta';
     const origen = car.origen || 'imp';
-    const precio = it.precio;
+    // Si el precio publicado ya incluye los gastos (transferencia en un usado; flete y patentamiento en un 0km),
+    // se separa el valor del auto de esos gastos para no sumarlos dos veces. El valor del auto es la base de
+    // la patente, el seguro, la reventa y la comparación con la guía; lo que se paga de entrada no cambia.
+    const tasaTransf = K.valFiscal * ((origen === 'nac' ? K.dnrpaNac : K.dnrpaImp) + K.sellos);
+    const precio = !car.gastosIncluidos ? it.precio
+      : it.usado ? Math.max(0, (it.precio - K.gastosFijosTransf) / (1 + tasaTransf))
+      : it.precio / (1 + K.gastosEntrega0km);
     const piM = Math.pow(1 + (perfil.inflacion || 0), 1 / 12) - 1;   // inflación mensual
     const iM = Math.pow(1 + (perfil.rendimiento || 0), 1 / 12) - 1;  // rendimiento real mensual
     const estimados = [];
 
     // Compra
-    const gastosCompra = it.usado
-      ? precio * K.valFiscal * ((origen === 'nac' ? K.dnrpaNac : K.dnrpaImp) + K.sellos) + K.gastosFijosTransf
-      : precio * K.gastosEntrega0km;
+    const gastosCompra = it.usado ? precio * tasaTransf + K.gastosFijosTransf : precio * K.gastosEntrega0km;
     const entrada = precio + gastosCompra;
     const recursos = perfil.capital == null ? Infinity : perfil.capital + (perfil.entrego || 0);
     const propio = Math.min(entrada, recursos);
@@ -404,11 +418,24 @@ select.in option{background:var(--bg-1);}
 
     // Services: lo que se cumpla primero (km o tiempo)
     const intervalo = K.intervalo[motor];
-    const nServ = Math.max(Y, Math.ceil(perfil.kmAnio * Y / intervalo));
+    const nServProg = Math.max(Y, Math.ceil(perfil.kmAnio * Y / intervalo));
     const cServ = it.usado ? (motor === 'diesel' ? K.service.usadoDiesel : K.service.usado) : K.service[motor];
-    const mesesServ = new Set();
-    for (let j = 1; j <= nServ; j++) mesesServ.add(Math.max(1, Math.round(j * N / nServ)));
-    const neumMes = perfil.kmAnio / 12 / K.neumaticos.cadaKm * K.neumaticos.costo;
+    const servPorMes = {};
+    for (let j = 1; j <= nServProg; j++) { const mm = Math.max(1, Math.round(j * N / nServProg)); servPorMes[mm] = (servPorMes[mm] || 0) + 1; }
+    // Usado: si no viene con el service recién hecho (según el vendedor), se hace uno al comprarlo
+    const servCompra = it.usado && !car.serviceReciente;
+    if (servCompra) servPorMes[1] = (servPorMes[1] || 0) + 1;
+    const nServ = nServProg + (servCompra ? 1 : 0);
+
+    // Cubiertas: cambios reales de juego según cómo vienen (0km: nuevas; usado sin dato: a media vida)
+    const estadoCub = it.usado ? (car.cubiertas || 'media') : 'nuevas';
+    const kmRestan = { nuevas: K.neumaticos.cadaKm, media: K.neumaticos.cadaKm / 2, cambiar: 0 }[estadoCub] ?? K.neumaticos.cadaKm / 2;
+    const cubPorMes = {}; let nCub = 0;
+    // un cambio que caería en los últimos 5.000 km no se cuenta: lo normal es vender sin cambiarlas
+    for (let km = kmRestan; km < perfil.kmAnio * Y - 5000; km += K.neumaticos.cadaKm) {
+      const mm = Math.min(N, Math.max(1, Math.ceil(km / perfil.kmAnio * 12)));
+      cubPorMes[mm] = (cubPorMes[mm] || 0) + 1; nCub++;
+    }
 
     // Reventa (en pesos de hoy)
     let dep = car.dep;
@@ -433,7 +460,7 @@ select.in option{background:var(--bg-1);}
       }
       const seg = seguroAnual / 12, ene = energiaAnual / 12;
       cat.seguro += seg; cat.energia += ene; cat.cochera += cocheraMes; g += seg + ene + cocheraMes;
-      const man = (mesesServ.has(m) ? cServ : 0) + neumMes + reparacionAnual(antigEseAnio + 1) / 12;
+      const man = (servPorMes[m] || 0) * cServ + (cubPorMes[m] || 0) * K.neumaticos.costo + reparacionAnual(antigEseAnio + 1) / 12;
       cat.mantenimiento += man; g += man;
       // cuota
       let c = 0;
@@ -464,10 +491,10 @@ select.in option{background:var(--bg-1);}
     }
 
     return {
-      ok: true, interp: it, estimados,
+      ok: true, interp: it, estimados, gastosIncluidos: !!car.gastosIncluidos,
       precio, gastosCompra, entrada, propio, financiado: F,
       cuota, cuotas: n, tipoCredito: fin ? fin.tipo : null, tna: fin ? fin.tna : null,
-      nServ, reventa, dep,
+      nServ, servCompra, nCub, estadoCub, reventa, dep,
       cat, total, porMes: total / N, sumaSimple,
       bolsilloInicial: propio, bolsilloAnio1Mes: plan[0] ? plan[0].porMes : 0, plan,
       // si no lo comprás: tu plata y lo que no gastás, invertidos
@@ -627,7 +654,7 @@ function leerForm() {
   const km = num($('a-km').value), anio = num($('a-anio').value), precio = num($('a-precio').value);
   const m = marcaModelo();
   return { nombre: m.nombre, marca: m.marca, modelo: m.modelo, cat: m.cat, motor: $('a-motor').value, origen: $('a-origen').value, km: km || 0, anio: anio || null,
-    precio, moneda: segGet('seg-mon'), patente: $('a-patente').value.trim().toUpperCase(), seguro: num($('a-seguro').value),
+    precio, moneda: segGet('seg-mon'), gastosIncluidos: $('a-gastos').checked, serviceReciente: $('a-serv').checked, cubiertas: $('a-cub').value || null, patente: $('a-patente').value.trim().toUpperCase(), seguro: num($('a-seguro').value),
     tna: num($('a-tna').value), cuotas: num($('a-cuotas').value), tipo: segGet('seg-cred'), link: $('a-link').value.trim() };
 }
 function faltan(f) {
@@ -640,6 +667,7 @@ function faltan(f) {
 }
 function actualizarForm() {
   const f = leerForm(), x = faltan(f);
+  $('a-gastos-txt').textContent = f.km > 0 || f.anio ? 'El precio ya incluye los gastos de transferencia' : 'El precio ya incluye flete, patentamiento y formularios';
   $('a-falta').textContent = x.length ? 'Falta completar: ' + x.join(', ') : '';
   $('a-btn').disabled = x.length > 0;
 }
@@ -689,13 +717,13 @@ function agregar() {
   if (moneda === 'ARS' && f.precio < 1000000) { moneda = 'USD'; nota = 'Tomamos el precio en dólares porque es menor a 1.000.000.'; }
   const auto = {
     id: Date.now(), nombre: f.nombre, motor: f.motor, origen: f.origen, km: f.km, anio: f.anio, precio: f.precio, moneda,
-    patente: f.patente, seguro: f.seguro, link: f.link, nota,
+    patente: f.patente, seguro: f.seguro, link: f.link, nota, gastosIncluidos: f.gastosIncluidos, serviceReciente: f.serviceReciente, cubiertas: f.cubiertas, marca: f.marca, modelo: f.modelo,
     fin: f.tna != null ? { tna: f.tna / 100, cuotas: f.cuotas || 36, tipo: f.tipo } : null,
     consumo: c ? c.consumo : null, dep: c ? c.dep : null, incierta: c ? !!c.incierta : null, catalogo: !!c, catNombre: c ? c.nombre : null
   };
   autos.push(auto); lsSet(LS.autos, autos); abierto = auto.id;
   ['a-marca-txt', 'a-mod-txt', 'a-version', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
-  $('a-marca').value = ''; llenarModelos(); $('a-manual').classList.add('hidden');
+  $('a-marca').value = ''; llenarModelos(); $('a-manual').classList.add('hidden'); $('a-gastos').checked = false; $('a-serv').checked = false; $('a-cub').value = '';
   segSet('seg-mon', 'ARS'); $('a-ficha').textContent = ''; actualizarForm(); render();
   toast('Listo: ' + auto.nombre + ' está en el ranking');
   setTimeout(() => { const el = document.querySelector('[data-car="' + auto.id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
@@ -739,9 +767,9 @@ function chipsDe(a, r) {
   // Precio de mercado (guía CCA, corregida por km)
   const m = mercado(a, r);
   if (m) {
-    if (m.d < 0) ch.push([Math.round(-m.d * 100) + '% por debajo de la guía de usados', 'ok']);
-    else if (m.d > 0) ch.push([Math.round(m.d * 100) + '% por encima de la guía de usados', 'bad']);
-    else ch.push(['Dentro del rango de la guía de usados', '']);
+    if (m.d < 0) ch.push(['Guía de usados: ' + Math.round(-m.d * 100) + '% por debajo', 'ok']);
+    else if (m.d > 0) ch.push(['Guía de usados: ' + Math.round(m.d * 100) + '% por encima', 'bad']);
+    else ch.push(['Guía de usados: dentro del rango', '']);
   }
   if (r.estimados.length) ch.push(['Estimado: ' + r.estimados.join(', '), '']);
   return ch;
@@ -749,17 +777,17 @@ function chipsDe(a, r) {
 function interpTxt(a, r) {
   const motor = { nafta: 'Nafta', hev: 'Híbrido', ev: 'Eléctrico', diesel: 'Diésel' }[a.motor];
   const base = r.interp.usado ? 'Usado ' + r.interp.anio + ' · ' + Math.round(a.km).toLocaleString('es-AR') + ' km' : '0km';
-  const mon = a.moneda === 'USD' ? 'US$ ' + Math.round(a.precio).toLocaleString('es-AR') + ' → ' + fmtM(r.precio) : 'en pesos';
+  const mon = (a.moneda === 'USD' ? 'US$ ' + Math.round(a.precio).toLocaleString('es-AR') + ' → ' + fmtM(r.entrada) : 'en pesos') + (a.gastosIncluidos ? ' · gastos incluidos' : '');
   return base + ' · ' + motor + ' · ' + mon;
 }
 function desglose(a, r) {
   const c = r.cat, energia = a.motor === 'ev' ? 'Energía' : a.motor === 'diesel' ? 'Gasoil' : 'Nafta';
   const filas = [
-    [r.interp.usado ? 'Compra y transferencia' : 'Compra y entrega', fmtCorto(c.compra)],
+    [(r.interp.usado ? 'Compra y transferencia' : 'Compra y entrega') + (a.gastosIncluidos ? ' (ya incluidos en el precio)' : ''), fmtCorto(c.compra)],
     ['Patente', c.patente < 1 ? '$0 · exenta' : fmtCorto(c.patente)],
     ['Seguro' + (a.seguro ? '' : ' (estimado)'), fmtCorto(c.seguro)],
     [energia, fmtCorto(c.energia)],
-    ['Mantenimiento · ' + r.nServ + ' services', fmtCorto(c.mantenimiento)]
+    ['Mantenimiento · ' + r.nServ + ' services' + (r.servCompra ? ' (uno al comprarlo)' : r.interp.usado ? ' (service recién hecho)' : '') + ' · cubiertas: ' + (r.nCub === 0 ? 'ningún cambio' : r.nCub + (r.nCub === 1 ? ' juego' : ' juegos')) + (r.interp.usado ? ' (' + { nuevas: 'vienen nuevas', media: a.cubiertas ? 'a media vida' : 'estado sin dato', cambiar: 'para cambiar' }[r.estadoCub] + ')' : ''), fmtCorto(c.mantenimiento)]
   ];
   if (c.cochera > 0) filas.push(['Cochera', fmtCorto(c.cochera)]);
   if (r.financiado > 0) {
@@ -775,13 +803,17 @@ function render() {
   $('rk-sub').textContent = lista.length
     ? 'Del más barato al más caro, por costo real por mes en ' + perfil.anios + (perfil.anios === 1 ? ' año' : ' años') + ', en pesos de hoy.'
     : '';
+  $('rk-nota').classList.toggle('hidden', !lista.length);
   if (!lista.length && !errores.length) {
     $('ranking').innerHTML = '<div class="empty">Todavía no cargaste ningún auto.<br>Agregá dos o más y acá los vas a ver ordenados del que menos te cuesta al que más.</div>';
     return;
   }
   $('ranking').innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;">' + lista.map(({ a, r }, i) => {
     const open = abierto === a.id;
-    const chips = chipsDe(a, r).map(([t, k]) => '<span class="chip ' + k + '">' + esc(t) + '</span>').join('');
+    const cerca = j => lista[j] && Math.abs(lista[j].r.porMes - r.porMes) / Math.min(lista[j].r.porMes, r.porMes) < 0.05;
+    const empate = cerca(i - 1) ? i : cerca(i + 1) ? i + 2 : 0;
+    const chips = (empate ? '<span class="chip warn">Casi empatado con el #' + empate + ': decidí por estado y comodidad</span>' : '') +
+      chipsDe(a, r).map(([t, k]) => '<span class="chip ' + k + '">' + esc(t) + '</span>').join('');
     const cuota = r.financiado > 0 ? (r.cuota >= 1e6 ? fmtM2(r.cuota) : fmtMil(r.cuota)) + ' ×' + r.cuotas : '—';
     const dl = open ? '<div class="dl"><span class="small" style="font-weight:700;">En ' + perfil.anios + ' años, en pesos de hoy</span>' +
       desglose(a, r).map(([k, v, t]) => '<div class="r"><span>' + esc(k) + '</span><b style="color:' + (t === 'g' ? 'var(--green-t)' : t === 'r' ? 'var(--red-t)' : '#fff') + '">' + v + '</b></div>').join('') +
@@ -790,6 +822,7 @@ function render() {
       (mercado(a, r) ? '<p class="small">Guía de usados de la CCA (' + esc(GUIA_MES || '') + ') para un ' + r.interp.anio + ' con ' + Math.round(a.km).toLocaleString('es-AR') + ' km: ' + (mercado(a, r).una ? fmtM(mercado(a, r).med) : 'de ' + fmtM(mercado(a, r).mn) + ' a ' + fmtM(mercado(a, r).mx) + ' según versión') + '. Es una referencia: el estado real lo revisa un mecánico.</p>' : '') +
       '<div class="links">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">Ver publicación ↗</a>' : '') +
       (a.patente ? '<a href="https://www.santafe.gov.ar/e-pt-liq-deuda/" target="_blank" rel="noopener" onclick="copiarPatente(\'' + esc(a.patente.replace(/[^A-Z0-9]/g, '')) + '\')">Deuda de patente (API) ↗</a>' : '') +
+      (r.interp.usado ? '<a href="' + linkML(a, r) + '" target="_blank" rel="noopener">Ver autos parecidos en MercadoLibre ↗</a>' : '') +
       '<button class="del" onclick="borrar(' + a.id + ')">Quitar del ranking</button></div></div>' : '';
     return '<article class="car' + (i === 0 ? ' first' : '') + '" data-car="' + a.id + '">' +
       '<div class="row" style="align-items:flex-start;gap:12px;"><div class="pos">' + (i + 1) + '</div><div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;"><h3>' + esc(a.nombre) + '</h3><span class="small">' + esc(interpTxt(a, r)) + '</span></div></div>' +
@@ -799,6 +832,12 @@ function render() {
       '<button class="btn btn-ghost btn-sm" onclick="toggleCar(' + a.id + ')">' + (open ? 'Ocultar desglose ▴' : 'Ver desglose ▾') + '</button>' + dl +
       '<button class="plan-link" onclick="abrirPlan(' + a.id + ')">Ver tu plan con este auto ›</button></article>';
   }).join('') + errores.map(a => '<div class="empty" style="text-align:left;">' + esc(a.nombre) + ': ' + esc(QAEngine.calcular(a, perfilMotor()).errores.join(', ')) + '. <button class="links del" style="background:none;border:none;color:var(--red-t);text-decoration:underline;font-family:inherit;cursor:pointer;" onclick="borrar(' + a.id + ')">Quitar</button></div>').join('') + '</div>';
+}
+// Búsqueda en MercadoLibre del mismo modelo y año (la zona y los km se filtran en la página)
+function linkML(a, r) {
+  const base = a.marca && a.modelo ? a.marca + ' ' + a.modelo : a.nombre;
+  const slug = (base + ' ' + r.interp.anio).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return 'https://listado.mercadolibre.com.ar/' + slug;
 }
 function toggleCar(id) { abierto = abierto === id ? null : id; render(); }
 function copiarPatente(p) { try { navigator.clipboard.writeText(p); toast('Patente ' + p + ' copiada: pegala en la consulta'); } catch (e) {} }
