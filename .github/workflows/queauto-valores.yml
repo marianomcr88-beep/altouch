@@ -1,0 +1,35 @@
+# Actualiza los valores del día de "¿Qué auto me conviene?" (dólar y nafta).
+# Corre todos los días a las 9:17 de Argentina (12:17 UTC) y también a mano
+# desde la pestaña Actions → "queauto · valores del día" → Run workflow.
+name: queauto · valores del día
+
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Bajar dólar y nafta
+        run: node scripts/queauto-valores.mjs
+      - name: Guardar si cambió
+        run: |
+          if git diff --quiet -- queauto/valores.json; then
+            echo "Sin cambios"
+          else
+            git config user.name "altouch-bot"
+            git config user.email "altouch-bot@users.noreply.github.com"
+            git add queauto/valores.json
+            git commit -m "queauto: valores del día"
+            git push
+          fi
