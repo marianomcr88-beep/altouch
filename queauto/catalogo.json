@@ -1,0 +1,573 @@
+{
+ "version": "2026-12-14",
+ "nota": "Consumo mixto en litros (kWh si es eléctrico) cada 100 km y depreciación anual: estimados a verificar. Precios de lista de referencia, con su fecha.",
+ "modelos": [
+  {
+   "nombre": "Fiat Cronos",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.08,
+   "lista": {
+    "v": 40400000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Fabricado en Córdoba. Versión de lista: Like 1.3 MT."
+  },
+  {
+   "nombre": "Fiat Argo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.08,
+   "nota": "Dejó de venderse 0km en 2026: se carga como usado."
+  },
+  {
+   "nombre": "Fiat Pulse",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.09,
+   "lista": {
+    "v": 48460000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Drive 1.3 MT."
+  },
+  {
+   "nombre": "Fiat 600 Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.3,
+   "dep": 0.1,
+   "lista": {
+    "v": 49340000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Híbrido liviano (48 V): confirmá en API si tiene la exención de patente."
+  },
+  {
+   "nombre": "Fiat Palio",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.2,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Fiat Uno",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Peugeot 208",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.08,
+   "lista": {
+    "v": 34960000,
+    "mon": "ARS",
+    "fecha": "sep 2026"
+   },
+   "nota": "Fabricado en El Palomar. Versión de lista: Active MT."
+  },
+  {
+   "nombre": "Peugeot 2008",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.09
+  },
+  {
+   "nombre": "Peugeot 308",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.0,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Citroën C3",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.09
+  },
+  {
+   "nombre": "Renault Kwid",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 5.5,
+   "dep": 0.09,
+   "lista": {
+    "v": 26950000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "El 0km más barato de diciembre 2026. Versión de lista: Techno."
+  },
+  {
+   "nombre": "Renault Sandero",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Renault Clio",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Renault Kardian",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.09
+  },
+  {
+   "nombre": "Renault Duster",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Volkswagen Gol Trend",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.07,
+   "nota": "El usado más vendido del país: fácil de revender."
+  },
+  {
+   "nombre": "Volkswagen Gol",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Volkswagen Polo",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.08,
+   "lista": {
+    "v": 40466000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Track."
+  },
+  {
+   "nombre": "Volkswagen Tera",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.08,
+   "lista": {
+    "v": 39591050,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: Trend 1.6 MSI manual."
+  },
+  {
+   "nombre": "Volkswagen Nivus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Volkswagen T-Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.08,
+   "lista": {
+    "v": 39646250,
+    "mon": "ARS",
+    "fecha": "nov 2026"
+   },
+   "nota": "Precio de lista: versión más barata."
+  },
+  {
+   "nombre": "Volkswagen Taos",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Volkswagen Vento",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Chevrolet Onix",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.0,
+   "dep": 0.08,
+   "lista": {
+    "v": 34279900,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: LT Turbo MT."
+  },
+  {
+   "nombre": "Chevrolet Tracker",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.8,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Chevrolet Cruze",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.08,
+   "nota": "Fabricado en Alvear (Santa Fe): repuestos y service sencillos."
+  },
+  {
+   "nombre": "Chevrolet Corsa",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Classic",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Prisma",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Chevrolet Spin",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 9.0,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Ford Ka",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Ford Fiesta",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Ford Focus",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.5,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Ford EcoSport",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 8.5,
+   "dep": 0.08
+  },
+  {
+   "nombre": "Ford Territory",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 8.5,
+   "dep": 0.1,
+   "nota": "Fabricado en China."
+  },
+  {
+   "nombre": "Toyota Etios",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.06
+  },
+  {
+   "nombre": "Toyota Yaris Cross HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 4.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 54528000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Versión de lista: SEG HEV."
+  },
+  {
+   "nombre": "Toyota Yaris Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.5,
+   "dep": 0.06,
+   "lista": {
+    "v": 41962000,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Precio de lista: versión más barata."
+  },
+  {
+   "nombre": "Toyota Yaris",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 6.3,
+   "dep": 0.06
+  },
+  {
+   "nombre": "Toyota Corolla Cross HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 5.5,
+   "dep": 0.06,
+   "nota": "El híbrido usado más vendido del país."
+  },
+  {
+   "nombre": "Toyota Corolla Cross",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.06
+  },
+  {
+   "nombre": "Toyota Corolla HEV",
+   "motor": "hev",
+   "origen": "nac",
+   "consumo": 4.5,
+   "dep": 0.06
+  },
+  {
+   "nombre": "Toyota Corolla",
+   "motor": "nafta",
+   "origen": "nac",
+   "consumo": 7.5,
+   "dep": 0.06
+  },
+  {
+   "nombre": "Toyota Hilux",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.5,
+   "dep": 0.06,
+   "nota": "La más vendida del país, 0km y usada: reventa muy firme."
+  },
+  {
+   "nombre": "Ford Ranger",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 9.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "Volkswagen Amarok",
+   "motor": "diesel",
+   "origen": "nac",
+   "consumo": 10.0,
+   "dep": 0.07
+  },
+  {
+   "nombre": "BYD Dolphin Mini",
+   "motor": "ev",
+   "origen": "imp",
+   "consumo": 11,
+   "dep": 0.13,
+   "incierta": true,
+   "lista": {
+    "v": 36800660,
+    "mon": "ARS",
+    "fecha": "nov 2026"
+   }
+  },
+  {
+   "nombre": "BYD Yuan Pro",
+   "motor": "ev",
+   "origen": "imp",
+   "consumo": 14,
+   "dep": 0.13,
+   "incierta": true,
+   "lista": {
+    "v": 29990,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "BYD Atto 2 DM-i",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.0,
+   "dep": 0.12,
+   "incierta": true,
+   "lista": {
+    "v": 51503900,
+    "mon": "ARS",
+    "fecha": "dic 2026"
+   },
+   "nota": "Híbrido enchufable: el consumo supone que lo cargás seguido. Versión de lista: GS."
+  },
+  {
+   "nombre": "BYD Song Pro DM-i",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.5,
+   "dep": 0.12,
+   "incierta": true,
+   "lista": {
+    "v": 34990,
+    "mon": "USD",
+    "fecha": "2026"
+   },
+   "nota": "Híbrido enchufable: el consumo supone que lo cargás seguido."
+  },
+  {
+   "nombre": "Chery Tiggo 2 Pro Max",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.8,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 25500,
+    "mon": "USD",
+    "fecha": "2026"
+   },
+   "nota": "Versión de lista: CVT Confort."
+  },
+  {
+   "nombre": "Chery Tiggo 4 Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 33500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Chery Tiggo 7 Pro Hybrid",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.8,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 32900,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Haval Jolion Pro HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 28990,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "Haval H6 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 33500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "MG ZS HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 5.2,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 27500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "MG3 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 4.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 23500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "BAIC X35",
+   "motor": "nafta",
+   "origen": "imp",
+   "consumo": 7.8,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 25500,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  },
+  {
+   "nombre": "BAIC BJ30 HEV",
+   "motor": "hev",
+   "origen": "imp",
+   "consumo": 6.5,
+   "dep": 0.11,
+   "incierta": true,
+   "lista": {
+    "v": 35800,
+    "mon": "USD",
+    "fecha": "2026"
+   }
+  }
+ ],
+ "guiaCCA": {}
+}

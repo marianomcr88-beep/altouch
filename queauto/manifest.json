@@ -1,0 +1,19 @@
+{
+  "name": "¿Qué auto me conviene? · altouch",
+  "short_name": "Qué auto",
+  "description": "Compará autos usados y 0km por lo que te cuestan de verdad, por mes: compra, gastos, intereses, lo que tu plata deja de rendir y la reventa.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0C1A24",
+  "theme_color": "#0C1A24",
+  "categories": ["finance", "utilities", "shopping"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

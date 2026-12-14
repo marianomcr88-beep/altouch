@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0C1A24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Qué auto">
+<meta name="app-version" content="1">
+<title>¿Qué auto me conviene? · altouch</title>
+<meta name="claude:search" content="Calculadora para comparar autos usados y 0km por su costo real por mes en Argentina. Cargás tu perfil y cada auto con su precio, y la app arma un ranking con compra, patente, seguro, nafta o energía, services, intereses, lo que tu plata deja de rendir y la reventa. Cada auto tiene una pantalla con el plan año por año y una comparación lado a lado. App de altouch en tonos azules sobre fondo oscuro.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#0C1A24; --bg-1:#1A2B3C; --bg-2:#22384B;
+  --panel:rgba(255,255,255,0.06); --panel-strong:rgba(255,255,255,0.10);
+  --border:rgba(255,255,255,0.12); --border-strong:rgba(255,255,255,0.22);
+  --text:#FFFFFF; --dim:rgba(255,255,255,0.62); --faint:rgba(255,255,255,0.40);
+  --accent:#3A8DFF; --accent-soft:#8FD3FF; --green:#7FC97A; --green-t:#9BDB97; --red:#FF5A6E; --red-t:#FF8A99; --warn:#FFD27A;
+  --radius:14px;
+  --grad:linear-gradient(135deg,#8FD3FF 0%,#3A8DFF 55%,#4B4FE0 100%);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;}
+body{font-family:'M PLUS Rounded 1c',system-ui,sans-serif;background:var(--bg-0);color:var(--text);}
+#app{max-width:440px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,#1A2B3C 0%,#0C1A24 420px);position:relative;}
+.screen{padding:24px 18px calc(90px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:20px;}
+.hidden{display:none !important;}
+h1{font-size:22px;font-weight:800;line-height:1.15;}
+h2{font-size:16px;font-weight:800;}
+h3{font-size:16px;font-weight:800;line-height:1.25;}
+p{line-height:1.45;}
+.sub{font-size:13px;color:var(--dim);}
+.small{font-size:12px;color:var(--dim);line-height:1.45;}
+.mono{font-family:var(--mono);}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;}
+.box{background:var(--panel);border:1px solid var(--border-strong);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.hero{display:flex;align-items:center;gap:14px;}
+.hero-ic{width:56px;height:56px;border-radius:16px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 30px rgba(58,141,255,.35);}
+.row{display:flex;align-items:center;gap:8px;}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.tag{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:6px;white-space:nowrap;}
+.tag.ob{background:rgba(143,211,255,.16);color:#8FD3FF;}
+.tag.op{background:var(--panel-strong);color:rgba(255,255,255,.72);}
+label.f,div.f{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--dim);}
+label.f .lt{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+input.in,select.in{font-family:inherit;font-size:16px;color:var(--text);background:var(--panel);border:1px solid var(--border-strong);border-radius:12px;height:48px;padding:0 14px;width:100%;outline:none;}
+input.in:focus,select.in:focus{border-color:#8FD3FF;}
+input.in::placeholder{color:var(--faint);}
+input.in.num{font-family:var(--mono);}
+select.in option{background:var(--bg-1);}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.seg{display:flex;background:var(--panel);border:1px solid var(--border-strong);border-radius:12px;padding:3px;gap:3px;}
+.seg button{flex:1;font-family:inherit;font-size:14px;font-weight:700;color:var(--dim);background:transparent;border:none;border-radius:9px;min-width:48px;min-height:40px;padding:0 8px;cursor:pointer;}
+.seg button.on{background:#8FD3FF;color:#0C1A24;font-weight:800;}
+.opt{font-family:inherit;font-size:12px;font-weight:700;line-height:1.25;color:var(--text);background:transparent;border:1px solid var(--border-strong);border-radius:10px;min-height:52px;padding:6px 4px;cursor:pointer;}
+.opt span{display:block;font-weight:500;font-size:11px;opacity:.8;}
+.opt.on{background:#8FD3FF;color:#0C1A24;}
+.stepper{display:flex;align-items:center;gap:12px;}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--panel-strong);color:var(--text);font-family:inherit;font-size:22px;font-weight:700;cursor:pointer;}
+.stepper .val{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;}
+.stepper .val b{font-family:var(--mono);font-size:28px;}
+.qbtn{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.30);background:transparent;color:var(--text);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;flex-shrink:0;}
+.qbtn.on{background:#fff;color:#0C1A24;}
+.pop{background:var(--bg-2);border:1px solid var(--border-strong);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.5;}
+.btn{width:100%;min-height:56px;border-radius:var(--radius);border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;}
+.btn:active{transform:scale(.98);}
+.btn-accent{background:var(--grad);box-shadow:0 8px 24px rgba(58,141,255,.28);}
+.btn-accent:disabled{opacity:.45;box-shadow:none;cursor:default;}
+.btn-ghost{background:var(--panel);border:1px solid var(--border-strong);font-size:15px;min-height:48px;}
+.btn-dash{background:transparent;border:1px dashed var(--border-strong);color:rgba(255,255,255,.8);font-size:14px;font-weight:700;min-height:44px;justify-content:flex-start;padding:0 14px;}
+.btn-sm{min-height:44px;font-size:13px;border-radius:10px;}
+.miss{font-size:12px;color:var(--warn);}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;}
+.info div{display:flex;flex-direction:column;gap:2px;}
+.info span{font-size:11px;color:var(--dim);}
+.info b{font-size:14px;}
+.car{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;}
+.car.first{border-color:rgba(255,255,255,.30);}
+.pos{width:32px;height:32px;border-radius:10px;background:var(--panel-strong);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.car.first .pos{background:#8FD3FF;color:#0C1A24;}
+.big{font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:-.02em;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;}
+.chip{font-size:12px;font-weight:700;line-height:1.3;padding:5px 10px;border-radius:20px;background:var(--panel-strong);color:rgba(255,255,255,.85);}
+.chip.ok{background:rgba(127,201,122,.16);color:var(--green-t);}
+.chip.warn{background:rgba(255,197,61,.14);color:var(--warn);}
+.chip.bad{background:rgba(255,90,110,.14);color:var(--red-t);}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px;border-top:1px solid var(--border);}
+.kpis div{display:flex;flex-direction:column;gap:2px;}
+.kpis span{font-size:11px;color:var(--dim);}
+.kpis b{font-family:var(--mono);font-size:13px;}
+.dl{display:flex;flex-direction:column;gap:8px;}
+.dl .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.35;}
+.dl .r span:first-child{color:rgba(255,255,255,.8);}
+.dl .r b{font-family:var(--mono);white-space:nowrap;}
+.dl .tot{padding-top:8px;border-top:1px solid var(--border);}
+.dl .tot span:first-child{color:#fff;font-weight:800;}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;}
+.links a,.links button{font-family:inherit;font-size:13px;font-weight:700;color:#fff;text-decoration:underline;background:none;border:none;cursor:pointer;padding:0;}
+.links .del{color:var(--red-t);}
+.plan-link{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--grad);color:#fff;font-size:14px;font-weight:800;text-decoration:none;border:none;font-family:inherit;cursor:pointer;width:100%;}
+.empty{border:1px dashed var(--border-strong);border-radius:var(--radius);padding:20px;text-align:center;color:var(--dim);font-size:14px;line-height:1.5;}
+.topbar{display:flex;align-items:center;gap:12px;}
+.back{width:44px;height:44px;border-radius:12px;background:var(--panel);border:1px solid var(--border);color:#fff;font-size:20px;cursor:pointer;flex-shrink:0;}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);}
+.bar i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#8FD3FF,#3A8DFF);}
+.cmp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:baseline;}
+.cmp.h{font-size:11px;font-weight:800;color:var(--dim);padding-bottom:8px;border-bottom:1px solid var(--border);}
+.cmp .k{font-size:12px;line-height:1.3;color:rgba(255,255,255,.8);}
+.cmp .v{text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;}
+.cmp .v.g{color:var(--green-t);}
+.verdict{background:rgba(143,211,255,.10);border:1px solid rgba(143,211,255,.30);border-radius:var(--radius);padding:14px 16px;font-size:13px;line-height:1.5;}
+.appfoot{display:flex;align-items:center;justify-content:center;gap:7px;padding-top:20px;opacity:.7;}
+.appfoot svg{width:15px;height:15px;flex-shrink:0;}
+.appfoot span{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);}
+.vtag{font-size:10px;color:var(--faint);text-align:center;margin-top:4px;}
+.install-btn{display:none;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--panel);color:var(--text);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+#toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg-2);border:1px solid var(--border-strong);color:var(--text);padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;max-width:90%;text-align:center;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#update-bar{position:fixed;left:12px;right:12px;max-width:416px;margin:0 auto;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--bg-1);border:1px solid var(--border-strong);border-radius:16px;padding:13px 13px 13px 16px;display:none;align-items:center;gap:12px;box-shadow:0 12px 34px rgba(0,0,0,.5);}
+#update-bar.on{display:flex;}
+#update-bar .ub-txt{flex:1;min-width:0;}
+#update-bar .ub-txt b{display:block;font-size:14px;font-weight:800;line-height:1.3;}
+#update-bar .ub-txt span{font-size:12px;color:var(--dim);line-height:1.35;}
+#update-bar .ub-btn{flex-shrink:0;height:42px;padding:0 16px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;}
+#update-bar .ub-x{flex-shrink:0;width:32px;height:32px;border:none;background:transparent;color:var(--dim);font-size:22px;cursor:pointer;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ═════════════ PANTALLA PRINCIPAL ═════════════ -->
+<main class="screen" id="s-main">
+  <header class="hero">
+    <div class="hero-ic">
+      <svg viewBox="0 0 64 32" width="42" height="21" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.5 25H6.5V18.5L8.5 13.5L17 9.5Q24.5 7.3 33 8L45 14.5L56 17Q60.5 18.3 60.5 22V25H53.5"/>
+        <path d="M21.5 25H42.5"/><circle cx="16" cy="25" r="5.2"/><circle cx="48" cy="25" r="5.2"/>
+        <path d="M18 15.5L22.5 11.6Q27.5 10.3 32.6 10.6L40 15.5Z" fill="#FFFFFF" stroke-width="1.6"/>
+        <path d="M54 20.5Q39 19.4 23 21.6" stroke-width="2"/>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <h1>¿Qué auto me conviene?</h1>
+      <p class="sub">Compará usados y 0km por lo que te cuestan de verdad, por mes.</p>
+    </div>
+  </header>
+
+  <!-- 1 · Perfil -->
+  <section class="card" id="perfil">
+    <h2>1 · Tu perfil</h2>
+    <p class="small">Nada de esto es obligatorio: cada dato ya trae un valor estimado. Si cargás el tuyo, el resultado es más preciso.</p>
+
+    <div class="box">
+      <div class="row"><span style="font-size:14px;font-weight:800;flex:1;">¿Cuánto me lo pienso quedar?</span><span class="tag ob">Recomendado</span>
+        <button class="qbtn" id="q-anios" aria-label="Para qué sirve este dato" onclick="toggleQ('anios')">?</button></div>
+      <div class="stepper">
+        <button onclick="setAnios(-1)" aria-label="Un año menos">−</button>
+        <div class="val"><b id="v-anios">4</b><span class="sub">años</span></div>
+        <button onclick="setAnios(1)" aria-label="Un año más">+</button>
+      </div>
+      <div class="pop hidden" id="pop-anios">
+        <p>Son los años que pensás usar el auto antes de venderlo. Es el dato que más cambia el resultado.</p>
+        <p style="color:rgba(255,255,255,.75)">Todo lo que el auto te cuesta (lo que pierde de valor, patente, seguro, services e intereses) se reparte en esa cantidad de meses. Un 0km pierde mucho valor apenas sale de la concesionaria: si lo tenés poco tiempo, esa pérdida pesa más por mes. Si no estás seguro, dejá 4 años.</p>
+      </div>
+    </div>
+
+    <div class="box">
+      <label class="f" for="p-capital"><span class="lt"><span style="font-size:14px;font-weight:800;color:#fff;">¿Con cuánta plata contás?</span><span class="tag ob">Recomendado</span></span></label>
+      <div class="row">
+        <input class="in num" id="p-capital" inputmode="decimal" placeholder="Ej.: 20.000.000" style="flex:1;min-width:0;">
+        <div class="seg" id="seg-capmon"><button data-v="ARS" class="on">$</button><button data-v="USD">US$</button></div>
+      </div>
+      <p class="small">Lo que podés poner de contado, un estimado alcanza. Lo que falte se financia, y los intereses se suman al costo. Si no lo cargás, calculamos como si pagaras todo de contado.</p>
+    </div>
+
+    <div class="box">
+      <div class="row"><span style="font-size:14px;font-weight:800;flex:1;">¿Cuánto te rinde la plata?</span><span class="tag op">Opcional</span></div>
+      <div class="grid3" id="opt-rend">
+        <button class="opt" data-v="0">Plazo fijo<span>empata la inflación</span></button>
+        <button class="opt on" data-v="0.03">Invertida<span>+3% por año</span></button>
+        <button class="opt" data-v="0.06">Más riesgo<span>+6% por año</span></button>
+      </div>
+      <p class="small">La plata que ponés en el auto deja de rendirte. Lo sumamos al costo, así comparar contado y cuotas es justo.</p>
+    </div>
+
+    <div class="grid2">
+      <label class="f">Km por año<input class="in num" id="p-km" inputmode="numeric" placeholder="12.000"></label>
+      <label class="f">Cochera ($ por mes)<input class="in num" id="p-cochera" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <div class="f" role="group" aria-label="Combustible que usás">Combustible que usás
+      <div class="seg" id="seg-comb"><button data-v="super" class="on">Súper</button><button data-v="premium">Premium</button></div>
+    </div>
+    <div class="f" role="group" aria-label="¿Cargarías un eléctrico en tu casa?">¿Cargarías un eléctrico en tu casa?
+      <div class="seg" id="seg-casa"><button data-v="1" class="on">Sí</button><button data-v="0">No, en la calle</button></div>
+    </div>
+
+    <button class="btn btn-dash" id="tg-mas-perfil" onclick="toggleMasPerfil()">+ Valores de referencia (dólar, nafta, gasoil, luz…)</button>
+    <div class="hidden" id="mas-perfil" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="grid2">
+        <label class="f">Nafta súper ($/l)<input class="in num" id="p-super" inputmode="numeric"></label>
+        <label class="f">Nafta premium ($/l)<input class="in num" id="p-premium" inputmode="numeric"></label>
+        <label class="f">Gasoil ($/l)<input class="in num" id="p-gasoil" inputmode="numeric"></label>
+        <label class="f">Electricidad ($/kWh)<input class="in num" id="p-kwh" inputmode="numeric"></label>
+        <label class="f">Dólar oficial ($)<input class="in num" id="p-dolar" inputmode="numeric"></label>
+        <label class="f">Inflación esperada (% anual)<input class="in num" id="p-infl" inputmode="decimal"></label>
+        <label class="f">Auto que entregás ($)<input class="in num" id="p-entrego" inputmode="numeric" placeholder="0"></label>
+      </div>
+      <p class="small" id="fuente-valores"></p>
+    </div>
+  </section>
+
+  <!-- 2 · Agregar -->
+  <section class="card" id="agregar">
+    <h2>2 · Agregar vehículo</h2>
+    <p class="small">Para calcular hacen falta el modelo y el precio, y si es usado, el año y los km. Lo opcional no es necesario: si no lo cargás, lo estimamos.</p>
+    <label class="f"><span class="lt">Marca, modelo y versión<span class="tag ob">Obligatorio</span></span>
+      <input class="in" id="a-modelo" list="catalogo" placeholder="Ej.: Chevrolet Cruze RS" autocomplete="off"></label>
+    <datalist id="catalogo"></datalist>
+    <p class="small" id="a-ficha"></p>
+    <div class="grid2">
+      <label class="f"><span class="lt">Motor</span>
+        <select class="in" id="a-motor"><option value="nafta">Nafta</option><option value="hev">Híbrido</option><option value="ev">Eléctrico</option><option value="diesel">Diésel</option></select></label>
+      <label class="f"><span class="lt">Origen</span>
+        <select class="in" id="a-origen"><option value="imp">Importado</option><option value="nac">Nacional o Mercosur</option></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span class="lt">Año<span class="tag ob">Si es usado</span></span><input class="in num" id="a-anio" inputmode="numeric" placeholder="0km: vacío"></label>
+      <label class="f"><span class="lt">Km<span class="tag ob">Si es usado</span></span><input class="in num" id="a-km" inputmode="numeric" placeholder="0km: vacío"></label>
+    </div>
+    <label class="f"><span class="lt">Precio<span class="tag ob">Obligatorio</span></span>
+      <div class="row">
+        <input class="in num" id="a-precio" inputmode="decimal" placeholder="31.500.000" style="flex:1;min-width:0;">
+        <div class="seg" id="seg-mon"><button data-v="ARS" class="on">$</button><button data-v="USD">US$</button></div>
+      </div></label>
+    <label class="f"><span class="lt">Patente (si se ve en la publicación)<span class="tag op">Opcional</span></span>
+      <input class="in num" id="a-patente" placeholder="AF 123 CD" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em;">
+      <span style="font-weight:400;font-size:12px;line-height:1.4;">Con la patente revisamos si el año coincide y te dejamos a mano la consulta de deuda.</span></label>
+    <button class="btn btn-dash" id="tg-opc" onclick="toggleOpc()">+ Opcionales: seguro, financiación y link</button>
+    <div class="hidden" id="opc" style="display:flex;flex-direction:column;gap:10px;">
+      <label class="f"><span class="lt">Seguro cotizado ($ por año)<span class="tag op">Opcional</span></span><input class="in num" id="a-seguro" inputmode="numeric" placeholder="Si no lo cargás: 4,5% del valor"></label>
+      <div class="grid2">
+        <label class="f"><span class="lt">Tasa anual (TNA %)<span class="tag op">Opcional</span></span><input class="in num" id="a-tna" inputmode="decimal" placeholder="45"></label>
+        <label class="f"><span class="lt">Cuotas<span class="tag op">Opcional</span></span><input class="in num" id="a-cuotas" inputmode="numeric" placeholder="36"></label>
+      </div>
+      <div class="f" role="group" aria-label="Tipo de crédito">Tipo de crédito
+        <div class="seg" id="seg-cred"><button data-v="fija" class="on">Tasa fija</button><button data-v="uva">UVA</button></div></div>
+      <p class="small">Solo se usa si te falta plata para pagarlo. Si no cargás la tasa, tomamos 45% anual fija en 36 cuotas. En UVA, la cuota sube con la inflación.</p>
+      <label class="f"><span class="lt">Link de la publicación<span class="tag op">Opcional</span></span><input class="in" id="a-link" inputmode="url" placeholder="Pegá el link de MercadoLibre"></label>
+    </div>
+    <p class="miss" id="a-falta"></p>
+    <button class="btn btn-accent" id="a-btn" onclick="agregar()">Agregar al ranking</button>
+  </section>
+
+  <!-- 3 · Ranking -->
+  <section style="display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;flex-direction:column;gap:4px;">
+      <h2>3 · Ranking</h2>
+      <p class="small" id="rk-sub"></p>
+    </div>
+    <div id="ranking"></div>
+    <div class="card" style="background:transparent;">
+      <h3 style="font-size:14px;">¿Qué es el costo real por mes?</h3>
+      <p class="small">Lo que pagás para comprarlo, más todo lo que gastás mientras lo tenés (intereses incluidos) y lo que tu plata dejó de rendir, menos lo que recuperás al venderlo, dividido por los meses que lo usás. Todo en pesos de hoy. No es la cuota: es lo que el auto te cuesta de verdad.</p>
+    </div>
+  </section>
+
+  <button class="install-btn" id="install-btn" onclick="installPWA()">📲 Instalar en mi celular</button>
+  <div class="appfoot"><svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="atg-main" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB265"/><stop offset=".55" stop-color="#FF6B35"/><stop offset="1" stop-color="#FF3D57"/></linearGradient></defs><circle cx="19" cy="26" r="5.5" fill="url(#atg-main)"/><path d="M16.92 14.18 A12 12 0 1 1 16.92 37.82" stroke="url(#atg-main)" stroke-width="3.4" stroke-linecap="round"/><path d="M15.61 6.80 A19.5 19.5 0 1 1 15.61 45.20" stroke="url(#atg-main)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><span>altouch · soluciones de bolsillo</span></div>
+  <div class="vtag" id="v-tag"></div>
+</main>
+
+<!-- ═════════════ PANTALLA: TU PLAN ═════════════ -->
+<main class="screen hidden" id="s-plan"></main>
+
+<div id="update-bar">
+  <div class="ub-txt"><b>Hay una versión nueva 🎉</b><span>Actualizá para tener las últimas funciones.</span></div>
+  <button class="ub-btn" id="ub-btn" onclick="applyUpdate()">Actualizar</button>
+  <button class="ub-x" onclick="hideUpdateBar()" aria-label="Ahora no">×</button>
+</div>
+<div id="toast"></div>
+</div>
+
+<script>
+// ¿Qué auto me conviene? — motor de cálculo (altouch)
+// Todo se calcula mes a mes y en PESOS DE HOY: los gastos que siguen la
+// inflación (nafta, seguro, service) quedan a valor de hoy; las cuotas de
+// tasa fija se licúan con la inflación esperada; las UVA no.
+// A cada peso que sale se le suma lo que hubiera rendido invertido
+// (rendimiento real anual, por encima de la inflación).
+(function (root) {
+  'use strict';
+
+  const K = {
+    valFiscal: 0.90,            // valuación fiscal ≈ 90% del precio (estimado)
+    patDescAnual: 0.35,         // descuento por pago anual (ley 2026)
+    exencionAnios: 5,           // híbridos y eléctricos (Ley 13.781)
+    sellos: 0.012,              // sellos Santa Fe, transferencia de usado
+    dnrpaNac: 0.01, dnrpaImp: 0.02,
+    gastosFijosTransf: 400000,  // 08, firmas, verificación, informe, gestor (estimado)
+    gastosEntrega0km: 0.05,     // patentamiento, flete, formularios (estimado)
+    seguroPct: 0.045,           // anual sobre el valor (estimado)
+    service: { nafta: 450000, hev: 450000, ev: 250000, diesel: 550000, usado: 300000, usadoDiesel: 400000 },
+    intervalo: { nafta: 10000, hev: 10000, ev: 20000, diesel: 10000 },
+    neumaticos: { cadaKm: 45000, costo: 1000000 },
+    caida0km: 0.15,             // lo que pierde un 0km al salir de la concesionaria
+    depDefault: { nac: 0.08, imp: 0.11, ev: 0.13 },
+    consumoDefault: { nafta: 8, hev: 5.5, ev: 13, diesel: 9.5 },
+    cargaPublicaFactor: 2,      // sin carga en casa, el kWh sale ~el doble (estimado)
+    creditoDefault: { tna: 0.45, cuotas: 36, tipo: 'fija' } // si hace falta financiar y no se cargó
+  };
+
+  function alicuotaPatente(antig) {
+    if (antig <= 5) return 0.023;
+    if (antig <= 10) return 0.020;
+    return 0.018;
+  }
+  function reparacionAnual(antig) { // antigüedad que tiene el auto ESE año
+    if (antig <= 3) return 0;
+    if (antig <= 6) return 300000;
+    if (antig <= 10) return 600000;
+    return 900000;
+  }
+  function pmt(r, n, p) { return r === 0 ? p / n : p * r / (1 - Math.pow(1 + r, -n)); }
+  function saldo(r, n, p, k) { // saldo de un préstamo francés tras k cuotas
+    if (k >= n) return 0;
+    if (r === 0) return p * (1 - k / n);
+    const c = pmt(r, n, p);
+    return p * Math.pow(1 + r, k) - c * (Math.pow(1 + r, k) - 1) / r;
+  }
+
+  // ── Interpretar la carga del usuario ──────────────────────────────────
+  function interpretar(car, perfil) {
+    const errores = [];
+    const usado = !!(car.km && car.km > 0);
+    const anioActual = perfil.anioActual || new Date().getFullYear();
+    let anio = usado ? car.anio : anioActual;
+    if (usado && !anio) errores.push('falta el año');
+    if (!car.precio) errores.push('falta el precio');
+    let moneda = car.moneda || (car.precio && car.precio < 1000000 ? 'USD' : 'ARS');
+    const precio = moneda === 'USD' ? car.precio * perfil.dolar : car.precio;
+    return { usado, anio, antig: Math.max(0, anioActual - (anio || anioActual)), moneda, precio, errores };
+  }
+
+  // ── Cálculo de un auto ─────────────────────────────────────────────────
+  function calcular(car, perfil) {
+    const it = interpretar(car, perfil);
+    if (it.errores.length) return { ok: false, errores: it.errores, interp: it };
+
+    const Y = perfil.anios, N = Y * 12;
+    const motor = car.motor || 'nafta';
+    const origen = car.origen || 'imp';
+    const precio = it.precio;
+    const piM = Math.pow(1 + (perfil.inflacion || 0), 1 / 12) - 1;   // inflación mensual
+    const iM = Math.pow(1 + (perfil.rendimiento || 0), 1 / 12) - 1;  // rendimiento real mensual
+    const estimados = [];
+
+    // Compra
+    const gastosCompra = it.usado
+      ? precio * K.valFiscal * ((origen === 'nac' ? K.dnrpaNac : K.dnrpaImp) + K.sellos) + K.gastosFijosTransf
+      : precio * K.gastosEntrega0km;
+    const entrada = precio + gastosCompra;
+    const recursos = perfil.capital == null ? Infinity : perfil.capital + (perfil.entrego || 0);
+    const propio = Math.min(entrada, recursos);
+    const F = entrada - propio;
+
+    // Crédito
+    let fin = car.fin && car.fin.tna != null ? car.fin : null;
+    if (F > 0 && !fin) { fin = K.creditoDefault; estimados.push('financiación'); }
+    const n = fin ? fin.cuotas : 0;
+    const rM = fin ? fin.tna / 12 : 0;
+    const cuota = F > 0 ? pmt(rM, n, F) : 0; // nominal (fija) o real (UVA)
+
+    // Energía
+    const cons = car.consumo || K.consumoDefault[motor];
+    if (!car.consumo) estimados.push('consumo');
+    let precioEnergia;
+    if (motor === 'ev') precioEnergia = perfil.kwh * (perfil.cargaCasa ? 1 : K.cargaPublicaFactor);
+    else if (motor === 'diesel') precioEnergia = perfil.gasoil;
+    else precioEnergia = perfil.combustible === 'premium' ? perfil.naftaPremium : perfil.naftaSuper;
+    const energiaAnual = perfil.kmAnio / 100 * cons * precioEnergia;
+
+    const seguroAnual = car.seguro || precio * K.seguroPct;
+    if (!car.seguro) estimados.push('seguro');
+    const cocheraMes = perfil.cocheraMes || 0;
+
+    // Services: lo que se cumpla primero (km o tiempo)
+    const intervalo = K.intervalo[motor];
+    const nServ = Math.max(Y, Math.ceil(perfil.kmAnio * Y / intervalo));
+    const cServ = it.usado ? (motor === 'diesel' ? K.service.usadoDiesel : K.service.usado) : K.service[motor];
+    const mesesServ = new Set();
+    for (let j = 1; j <= nServ; j++) mesesServ.add(Math.max(1, Math.round(j * N / nServ)));
+    const neumMes = perfil.kmAnio / 12 / K.neumaticos.cadaKm * K.neumaticos.costo;
+
+    // Reventa (en pesos de hoy)
+    let dep = car.dep;
+    if (dep == null) { dep = motor === 'ev' ? K.depDefault.ev : K.depDefault[origen]; estimados.push('reventa'); }
+    const reventa = precio * (it.usado ? 1 : 1 - K.caida0km) * Math.pow(1 - dep, Y);
+
+    // ── Flujo mes a mes ──
+    const cat = { compra: entrada, patente: 0, seguro: 0, energia: 0, mantenimiento: 0, cochera: 0, intereses: 0, reventa: -reventa };
+    const flujo = new Array(N + 1).fill(0);   // lo que sale (+) o entra (−), pesos de hoy
+    const bolsillo = new Array(N + 1).fill(0); // solo lo que sale de tu bolsillo
+    flujo[0] += propio; bolsillo[0] += propio;
+    let cuotasReales = 0;
+    for (let m = 1; m <= N; m++) {
+      const k = Math.floor((m - 1) / 12);       // año del período (0..Y-1)
+      const antigEseAnio = it.antig + k;
+      let g = 0;
+      // patente: se paga en el primer mes de cada año
+      if ((m - 1) % 12 === 0) {
+        const exento = (motor === 'hev' || motor === 'ev') && antigEseAnio < K.exencionAnios;
+        const p = exento ? 0 : precio * K.valFiscal * alicuotaPatente(antigEseAnio) * (1 - K.patDescAnual);
+        cat.patente += p; g += p;
+      }
+      const seg = seguroAnual / 12, ene = energiaAnual / 12;
+      cat.seguro += seg; cat.energia += ene; cat.cochera += cocheraMes; g += seg + ene + cocheraMes;
+      const man = (mesesServ.has(m) ? cServ : 0) + neumMes + reparacionAnual(antigEseAnio + 1) / 12;
+      cat.mantenimiento += man; g += man;
+      // cuota
+      let c = 0;
+      if (F > 0 && m <= n) c = fin.tipo === 'uva' ? cuota : cuota / Math.pow(1 + piM, m);
+      if (F > 0 && m === N && n > N) { // vende antes de terminar: cancela el saldo
+        const s = saldo(rM, n, F, N);
+        c += fin.tipo === 'uva' ? s : s / Math.pow(1 + piM, N);
+      }
+      cuotasReales += c; g += c;
+      flujo[m] += g; bolsillo[m] += g;
+    }
+    flujo[N] -= reventa;
+    cat.intereses = F > 0 ? cuotasReales - F : 0;
+
+    // Valor presente y valor al final, con lo que tu plata hubiera rendido
+    let vp = 0;
+    for (let m = 0; m <= N; m++) vp += flujo[m] / Math.pow(1 + iM, m);
+    const vf = vp * Math.pow(1 + iM, N);
+    const sumaSimple = flujo.reduce((a, b) => a + b, 0);
+    cat.rendimiento = vf - sumaSimple;
+    const total = vf;
+
+    // Plan año por año (pesos de hoy)
+    const plan = [];
+    for (let k = 0; k < Y; k++) {
+      let s = 0; for (let m = k * 12 + 1; m <= (k + 1) * 12; m++) s += bolsillo[m];
+      plan.push({ anio: k + 1, bolsillo: s, porMes: s / 12 });
+    }
+
+    return {
+      ok: true, interp: it, estimados,
+      precio, gastosCompra, entrada, propio, financiado: F,
+      cuota, cuotas: n, tipoCredito: fin ? fin.tipo : null, tna: fin ? fin.tna : null,
+      nServ, reventa, dep,
+      cat, total, porMes: total / N, sumaSimple,
+      bolsilloInicial: propio, bolsilloAnio1Mes: plan[0] ? plan[0].porMes : 0, plan,
+      // si no lo comprás: tu plata y lo que no gastás, invertidos
+      sinAuto: { capitalInvertido: propio * Math.pow(1 + iM, N), diferencia: vf }
+    };
+  }
+
+  const api = { K, calcular, interpretar, pmt };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.QAEngine = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+'use strict';
+// ── Datos de referencia (se pisan con valores.json si está) ──────────────
+const VALORES_BASE = {
+  fecha: '14/12/2026',
+  dolar: 1655, naftaSuper: 2195, naftaPremium: 2371, gasoil: 2230, kwh: 250, inflacion: 0.24,
+  fuentes: 'Dólar oficial: cierre 10/12/2026. Nafta: YPF Santa Fe. Gasoil: estimado. Inflación: expectativa del REM del Banco Central. Luz: estimado.'
+};
+let VALORES = { ...VALORES_BASE };
+
+// Catálogo: se carga de catalogo.json (se actualiza sin tocar este archivo).
+// Esta lista es solo el respaldo si el archivo no carga. dep = depreciación anual.
+let CATALOGO = [
+  { nombre: 'BYD Dolphin Mini', motor: 'ev', origen: 'imp', consumo: 11, dep: 0.13, incierta: true, lista: { v: 36800660, mon: 'ARS' } },
+  { nombre: 'Chery Tiggo 2 Pro Max', motor: 'nafta', origen: 'imp', consumo: 7.8, dep: 0.11, incierta: true, lista: { v: 25500, mon: 'USD' } },
+  { nombre: 'Chevrolet Cruze', motor: 'nafta', origen: 'nac', consumo: 7.5, dep: 0.08, nota: 'Fabricado en Alvear (Santa Fe): repuestos y service sencillos.' },
+  { nombre: 'Haval Jolion Pro HEV', motor: 'hev', origen: 'imp', consumo: 5.5, dep: 0.11, incierta: true, lista: { v: 28990, mon: 'USD' } },
+  { nombre: 'MG ZS HEV', motor: 'hev', origen: 'imp', consumo: 5.2, dep: 0.11, incierta: true, lista: { v: 27500, mon: 'USD' } }
+];
+// Guía de precios de usados (CCA), por modelo y año. Se carga a mano cada mes.
+let GUIA_CCA = {}; // viene en catalogo.json → guiaCCA: { 'Chevrolet Cruze': { '2022': 33000000 } }
+
+// ── Almacenamiento ───────────────────────────────────────────────────────
+const LS = { perfil: 'queauto_perfil', autos: 'queauto_autos', installed: 'queauto_installed' };
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+const PERFIL_DEF = { anios: 4, capital: null, capMon: 'ARS', rend: 0.03, kmAnio: null, cochera: null, comb: 'super', casa: true,
+  naftaSuper: null, naftaPremium: null, gasoil: null, kwh: null, dolar: null, infl: null, entrego: null };
+let perfil = { ...PERFIL_DEF, ...lsGet(LS.perfil, {}) };
+let autos = lsGet(LS.autos, []);
+let abierto = null;
+
+// ── Utilidades ───────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function num(s) { // "31.500.000" → 31500000 ; "28.990" → 28990 ; "1,8" → 1.8
+  if (s == null) return null; s = String(s).trim(); if (!s) return null;
+  s = s.replace(/[^\d.,-]/g, '');
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, '');
+  const n = parseFloat(s); return isFinite(n) ? n : null;
+}
+const fmt = n => '$' + Math.round(n).toLocaleString('es-AR');
+const fmtM = n => (n < -0.5 ? '−' : '') + '$' + (Math.abs(n) / 1e6).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' M';
+const fmtMil = n => fmt(Math.round(n / 1000) * 1000);
+const fmtM2 = n => '$' + (n / 1e6).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' M';
+const fmtCorto = n => Math.abs(n) >= 1e6 ? fmtM(n) : (n < 0 ? '−' : '') + fmt(Math.abs(n));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let toastTimer; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200); }
+function segBind(id, onPick) {
+  $(id).querySelectorAll('button').forEach(b => b.addEventListener('click', e => { e.preventDefault(); segSet(id, b.dataset.v); onPick(b.dataset.v); }));
+}
+function segSet(id, v) { $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); }
+function segGet(id) { const b = $(id).querySelector('button.on'); return b ? b.dataset.v : null; }
+
+// ── Patente: fecha de patentamiento estimada por la serie ────────────────
+const SERIE_MERCOSUR = [ // primeras dos letras + número → año decimal
+  ['AA000', 2016.25], ['AA900', 2017.0], ['AB000', 2017.08], ['AC000', 2017.83], ['AC200', 2018.0], ['AD000', 2018.5],
+  ['AD400', 2019.0], ['AE000', 2019.75], ['AE100', 2020.0], ['AE600', 2021.0], ['AF000', 2021.58], ['AF600', 2022.75],
+  ['AF770', 2023.0], ['AG000', 2023.33], ['AG300', 2023.75], ['AG450', 2024.0], ['AG650', 2024.42], ['AH000', 2025.0], ['AI000', 2026.2]
+];
+const SERIE_VIEJA = [['KU', 2012], ['MB', 2013], ['NM', 2014], ['ON', 2015], ['PM', 2016]];
+const L = c => c.charCodeAt(0) - 65;
+function interp(tabla, x) {
+  if (x < tabla[0][0]) return null;
+  for (let i = 0; i < tabla.length - 1; i++) if (x < tabla[i + 1][0]) {
+    const [x0, y0] = tabla[i], [x1, y1] = tabla[i + 1]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
+  }
+  return tabla[tabla.length - 1][1];
+}
+function anioPatente(p) {
+  p = (p || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  let m = p.match(/^([A-Z]{2})(\d{3})([A-Z]{2})$/);
+  if (m) {
+    const v = s => (L(s[0]) * 26 + L(s[1])) * 1000 + +s.slice(2);
+    const a = interp(SERIE_MERCOSUR.map(([s, y]) => [v(s), y]), v(m[1] + m[2]));
+    return a ? { formato: 'Mercosur', anio: Math.floor(a) } : null;
+  }
+  m = p.match(/^([A-Z]{3})(\d{3})$/);
+  if (m) {
+    const v = s => L(s[0]) * 26 + L(s[1]);
+    const x = v(m[1]);
+    if (x < v('KU')) return { formato: 'vieja', anio: null, antes: 2012 };
+    const a = interp(SERIE_VIEJA.map(([s, y]) => [v(s), y]), x);
+    return { formato: 'vieja', anio: Math.floor(a || 2016) };
+  }
+  return { invalida: true };
+}
+
+// ── Perfil → parámetros del motor ────────────────────────────────────────
+function perfilMotor() {
+  const dolar = perfil.dolar || VALORES.dolar;
+  let capital = perfil.capital;
+  if (capital != null && perfil.capMon === 'USD') capital = capital * dolar;
+  return {
+    anios: perfil.anios, kmAnio: perfil.kmAnio || 12000, combustible: perfil.comb,
+    naftaSuper: perfil.naftaSuper || VALORES.naftaSuper, naftaPremium: perfil.naftaPremium || VALORES.naftaPremium, gasoil: perfil.gasoil || VALORES.gasoil,
+    cargaCasa: perfil.casa, kwh: perfil.kwh || VALORES.kwh, cocheraMes: perfil.cochera || 0,
+    capital, entrego: perfil.entrego || 0, dolar,
+    inflacion: perfil.infl != null ? perfil.infl / 100 : VALORES.inflacion, rendimiento: perfil.rend,
+    anioActual: new Date().getFullYear()
+  };
+}
+function buscarCatalogo(nombre) {
+  const n = (nombre || '').toLowerCase().trim(); if (!n) return null;
+  const hits = CATALOGO.filter(c => n.startsWith(c.nombre.toLowerCase()) || (n.length >= 4 && c.nombre.toLowerCase().startsWith(n)));
+  return hits.sort((a, b) => b.nombre.length - a.nombre.length)[0] || null;
+}
+
+// ── Perfil: UI ───────────────────────────────────────────────────────────
+function guardarPerfil() { lsSet(LS.perfil, perfil); render(); }
+function setAnios(d) { perfil.anios = Math.min(10, Math.max(1, perfil.anios + d)); $('v-anios').textContent = perfil.anios; guardarPerfil(); }
+function toggleQ(k) { const p = $('pop-' + k), on = p.classList.toggle('hidden'); $('q-' + k).classList.toggle('on', !on); }
+function toggleMasPerfil() { const h = $('mas-perfil').classList.toggle('hidden'); $('tg-mas-perfil').textContent = (h ? '+ ' : '− ') + 'Valores de referencia (dólar, nafta, gasoil, luz…)'; }
+function toggleOpc() { const h = $('opc').classList.toggle('hidden'); $('tg-opc').textContent = h ? '+ Opcionales: seguro, financiación y link' : '− Ocultar opcionales'; }
+
+function cargarPerfilUI() {
+  $('v-anios').textContent = perfil.anios;
+  const set = (id, v) => { $(id).value = v == null ? '' : Number(v).toLocaleString('es-AR'); };
+  set('p-capital', perfil.capital); set('p-km', perfil.kmAnio); set('p-cochera', perfil.cochera); set('p-entrego', perfil.entrego);
+  segSet('seg-capmon', perfil.capMon); segSet('seg-comb', perfil.comb); segSet('seg-casa', perfil.casa ? '1' : '0');
+  document.querySelectorAll('#opt-rend .opt').forEach(b => b.classList.toggle('on', +b.dataset.v === perfil.rend));
+  // valores de referencia: si el usuario no los cambió, muestran el del día
+  const ref = (id, own, base) => { $(id).value = own != null ? Number(own).toLocaleString('es-AR') : ''; $(id).placeholder = Number(base).toLocaleString('es-AR'); };
+  ref('p-super', perfil.naftaSuper, VALORES.naftaSuper); ref('p-premium', perfil.naftaPremium, VALORES.naftaPremium);
+  ref('p-kwh', perfil.kwh, VALORES.kwh); ref('p-gasoil', perfil.gasoil, VALORES.gasoil); ref('p-dolar', perfil.dolar, VALORES.dolar);
+  $('p-infl').value = perfil.infl != null ? String(perfil.infl).replace('.', ',') : ''; $('p-infl').placeholder = String(Math.round(VALORES.inflacion * 100));
+  $('fuente-valores').textContent = 'Valores al ' + VALORES.fecha + '. ' + VALORES.fuentes + ' Si dejás un campo vacío, se usa el del día.';
+}
+function bindPerfil() {
+  const campos = { 'p-capital': 'capital', 'p-km': 'kmAnio', 'p-cochera': 'cochera', 'p-entrego': 'entrego', 'p-super': 'naftaSuper',
+    'p-premium': 'naftaPremium', 'p-gasoil': 'gasoil', 'p-kwh': 'kwh', 'p-dolar': 'dolar', 'p-infl': 'infl' };
+  Object.entries(campos).forEach(([id, k]) => $(id).addEventListener('change', () => { perfil[k] = num($(id).value); cargarPerfilUI(); guardarPerfil(); }));
+  segBind('seg-capmon', v => { perfil.capMon = v; guardarPerfil(); });
+  segBind('seg-comb', v => { perfil.comb = v; guardarPerfil(); });
+  segBind('seg-casa', v => { perfil.casa = v === '1'; guardarPerfil(); });
+  document.querySelectorAll('#opt-rend .opt').forEach(b => b.addEventListener('click', () => {
+    perfil.rend = +b.dataset.v; document.querySelectorAll('#opt-rend .opt').forEach(x => x.classList.toggle('on', x === b)); guardarPerfil();
+  }));
+}
+
+// ── Agregar vehículo ─────────────────────────────────────────────────────
+function leerForm() {
+  const km = num($('a-km').value), anio = num($('a-anio').value), precio = num($('a-precio').value);
+  return { nombre: $('a-modelo').value.trim(), motor: $('a-motor').value, origen: $('a-origen').value, km: km || 0, anio: anio || null,
+    precio, moneda: segGet('seg-mon'), patente: $('a-patente').value.trim().toUpperCase(), seguro: num($('a-seguro').value),
+    tna: num($('a-tna').value), cuotas: num($('a-cuotas').value), tipo: segGet('seg-cred'), link: $('a-link').value.trim() };
+}
+function faltan(f) {
+  const x = [];
+  if (!f.nombre) x.push('modelo'); if (!f.precio) x.push('precio');
+  if (f.km > 0 && !f.anio) x.push('año (es usado)');
+  if (f.anio && !f.km && f.anio < new Date().getFullYear()) x.push('km (es usado)');
+  return x;
+}
+function actualizarForm() {
+  const f = leerForm(), x = faltan(f);
+  $('a-falta').textContent = x.length ? 'Falta completar: ' + x.join(', ') : '';
+  $('a-btn').disabled = x.length > 0;
+}
+function onModelo() {
+  const c = buscarCatalogo($('a-modelo').value);
+  if (c) {
+    $('a-motor').value = c.motor; $('a-origen').value = c.origen;
+    $('a-ficha').textContent = 'Ficha del catálogo (' + c.nombre + '): consumo ' + String(c.consumo).replace('.', ',') + (c.motor === 'ev' ? ' kWh' : ' l') + ' cada 100 km.' + (c.nota ? ' ' + c.nota : '');
+    if (!$('a-precio').value && c.lista && !num($('a-km').value)) { $('a-precio').value = c.lista.v.toLocaleString('es-AR'); segSet('seg-mon', c.lista.mon); $('a-ficha').textContent += ' Cargamos el precio de lista' + (c.lista.fecha ? ' (' + c.lista.fecha + ')' : '') + ': revisalo con el de la publicación.'; }
+  } else $('a-ficha').textContent = $('a-modelo').value.trim() ? 'No está en el catálogo: elegí motor y origen y estimamos el resto.' : '';
+  actualizarForm();
+}
+function agregar() {
+  const f = leerForm(); if (faltan(f).length) { actualizarForm(); return; }
+  const c = buscarCatalogo(f.nombre);
+  // Moneda: si el precio es menor a 1.000.000 y quedó en pesos, es un precio en dólares
+  let moneda = f.moneda, nota = '';
+  if (moneda === 'ARS' && f.precio < 1000000) { moneda = 'USD'; nota = 'Tomamos el precio en dólares porque es menor a 1.000.000.'; }
+  const auto = {
+    id: Date.now(), nombre: f.nombre, motor: f.motor, origen: f.origen, km: f.km, anio: f.anio, precio: f.precio, moneda,
+    patente: f.patente, seguro: f.seguro, link: f.link, nota,
+    fin: f.tna != null ? { tna: f.tna / 100, cuotas: f.cuotas || 36, tipo: f.tipo } : null,
+    consumo: c ? c.consumo : null, dep: c ? c.dep : null, incierta: c ? !!c.incierta : null, catalogo: !!c
+  };
+  autos.push(auto); lsSet(LS.autos, autos); abierto = auto.id;
+  ['a-modelo', 'a-anio', 'a-km', 'a-precio', 'a-patente', 'a-seguro', 'a-tna', 'a-cuotas', 'a-link'].forEach(id => $(id).value = '');
+  segSet('seg-mon', 'ARS'); $('a-ficha').textContent = ''; actualizarForm(); render();
+  toast('Listo: ' + auto.nombre + ' está en el ranking');
+  setTimeout(() => { const el = document.querySelector('[data-car="' + auto.id + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+function borrar(id) { autos = autos.filter(a => a.id !== id); lsSet(LS.autos, autos); render(); }
+
+// ── Ranking ──────────────────────────────────────────────────────────────
+function calcTodos() {
+  const pm = perfilMotor();
+  return autos.map(a => ({ a, r: QAEngine.calcular(a, pm) })).filter(x => x.r.ok).sort((x, y) => x.r.porMes - y.r.porMes);
+}
+function chipsDe(a, r) {
+  const ch = [], motor = { nafta: 'Nafta', hev: 'Híbrido', ev: 'Eléctrico', diesel: 'Diésel' }[a.motor];
+  if ((a.motor === 'ev' || a.motor === 'hev') && r.interp.antig < 5) ch.push(['Sin patente ' + (5 - r.interp.antig) + (5 - r.interp.antig === 1 ? ' año' : ' años'), '']);
+  if (r.financiado > 0 && r.tna === 0) ch.push(['Tasa 0%', '']);
+  if (r.financiado > 0 && r.tipoCredito === 'uva') ch.push(['Crédito UVA: la cuota sube con la inflación', 'warn']);
+  if (a.incierta || (a.incierta == null && a.motor === 'ev')) ch.push(['Reventa incierta', 'warn']);
+  // Patente
+  if (a.patente) {
+    const p = anioPatente(a.patente), anioAuto = r.interp.anio;
+    if (p.invalida) ch.push(['Patente con formato raro: revisala', 'warn']);
+    else if (p.anio == null) ch.push(['Patente de antes de ' + p.antes, '']);
+    else if (Math.abs(p.anio - anioAuto) <= 1) ch.push(['Patente ' + a.patente.replace(/[^A-Z0-9]/g, '').slice(0, 2) + ': coincide con ' + anioAuto, 'ok']);
+    else ch.push(['Ojo: la patente es de ~' + p.anio + ' y el auto dice ' + anioAuto, 'bad']);
+  }
+  // Precio de mercado (guía CCA, corregida por km)
+  const c = buscarCatalogo(a.nombre), g = c && GUIA_CCA[c.nombre] && GUIA_CCA[c.nombre][a.anio];
+  if (r.interp.usado && g) {
+    const kmProm = Math.max(1, r.interp.antig) * 15000, ajuste = 1 - Math.max(-0.15, Math.min(0.15, (a.km - kmProm) / 10000 * 0.01));
+    const ref = g * ajuste, d = (r.precio - ref) / ref;
+    if (d < -0.1) ch.push([Math.round(-d * 100) + '% por debajo del mercado', 'ok']);
+    else if (d > 0.1) ch.push([Math.round(d * 100) + '% por encima del mercado', 'bad']);
+    else ch.push(['En precio de mercado', '']);
+  }
+  if (r.estimados.length) ch.push(['Estimado: ' + r.estimados.join(', '), '']);
+  return ch;
+}
+function interpTxt(a, r) {
+  const motor = { nafta: 'Nafta', hev: 'Híbrido', ev: 'Eléctrico', diesel: 'Diésel' }[a.motor];
+  const base = r.interp.usado ? 'Usado ' + r.interp.anio + ' · ' + Math.round(a.km).toLocaleString('es-AR') + ' km' : '0km';
+  const mon = a.moneda === 'USD' ? 'US$ ' + Math.round(a.precio).toLocaleString('es-AR') + ' → ' + fmtM(r.precio) : 'en pesos';
+  return base + ' · ' + motor + ' · ' + mon;
+}
+function desglose(a, r) {
+  const c = r.cat, energia = a.motor === 'ev' ? 'Energía' : a.motor === 'diesel' ? 'Gasoil' : 'Nafta';
+  const filas = [
+    [r.interp.usado ? 'Compra y transferencia' : 'Compra y entrega', fmtCorto(c.compra)],
+    ['Patente', c.patente < 1 ? '$0 · exenta' : fmtCorto(c.patente)],
+    ['Seguro' + (a.seguro ? '' : ' (estimado)'), fmtCorto(c.seguro)],
+    [energia, fmtCorto(c.energia)],
+    ['Mantenimiento · ' + r.nServ + ' services', fmtCorto(c.mantenimiento)]
+  ];
+  if (c.cochera > 0) filas.push(['Cochera', fmtCorto(c.cochera)]);
+  if (r.financiado > 0) {
+    if (c.intereses < 0) filas.push(['Intereses: la inflación licúa las cuotas', fmtCorto(c.intereses), 'g']);
+    else filas.push(['Intereses (' + Math.round(r.tna * 100) + '% ' + (r.tipoCredito === 'uva' ? 'UVA' : 'TNA') + ', ya descontada la inflación)', fmtCorto(c.intereses), 'r']);
+  }
+  if (c.rendimiento > 1) filas.push(['Lo que tu plata dejó de rendir', fmtCorto(c.rendimiento)]);
+  filas.push(['Reventa estimada', fmtCorto(c.reventa), 'g']);
+  return filas;
+}
+function render() {
+  const lista = calcTodos(), errores = autos.filter(a => !QAEngine.calcular(a, perfilMotor()).ok);
+  $('rk-sub').textContent = lista.length
+    ? 'Del más barato al más caro, por costo real por mes en ' + perfil.anios + (perfil.anios === 1 ? ' año' : ' años') + ', en pesos de hoy.'
+    : '';
+  if (!lista.length && !errores.length) {
+    $('ranking').innerHTML = '<div class="empty">Todavía no cargaste ningún auto.<br>Agregá dos o más y acá los vas a ver ordenados del que menos te cuesta al que más.</div>';
+    return;
+  }
+  $('ranking').innerHTML = '<div style="display:flex;flex-direction:column;gap:12px;">' + lista.map(({ a, r }, i) => {
+    const open = abierto === a.id;
+    const chips = chipsDe(a, r).map(([t, k]) => '<span class="chip ' + k + '">' + esc(t) + '</span>').join('');
+    const cuota = r.financiado > 0 ? (r.cuota >= 1e6 ? fmtM2(r.cuota) : fmtMil(r.cuota)) + ' ×' + r.cuotas : '—';
+    const dl = open ? '<div class="dl"><span class="small" style="font-weight:700;">En ' + perfil.anios + ' años, en pesos de hoy</span>' +
+      desglose(a, r).map(([k, v, t]) => '<div class="r"><span>' + esc(k) + '</span><b style="color:' + (t === 'g' ? 'var(--green-t)' : t === 'r' ? 'var(--red-t)' : '#fff') + '">' + v + '</b></div>').join('') +
+      '<div class="r tot"><span>Costo real total</span><b>' + fmtM(r.total) + '</b></div>' +
+      (a.nota ? '<p class="small">' + esc(a.nota) + '</p>' : '') +
+      '<div class="links">' + (a.link ? '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">Ver publicación ↗</a>' : '') +
+      (a.patente ? '<a href="https://www.santafe.gov.ar/e-pt-liq-deuda/" target="_blank" rel="noopener" onclick="copiarPatente(\'' + esc(a.patente.replace(/[^A-Z0-9]/g, '')) + '\')">Deuda de patente (API) ↗</a>' : '') +
+      '<button class="del" onclick="borrar(' + a.id + ')">Quitar del ranking</button></div></div>' : '';
+    return '<article class="car' + (i === 0 ? ' first' : '') + '" data-car="' + a.id + '">' +
+      '<div class="row" style="align-items:flex-start;gap:12px;"><div class="pos">' + (i + 1) + '</div><div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;"><h3>' + esc(a.nombre) + '</h3><span class="small">' + esc(interpTxt(a, r)) + '</span></div></div>' +
+      '<div class="row" style="align-items:baseline;gap:6px;"><span class="big">' + fmtMil(r.porMes) + '</span><span class="sub">por mes</span></div>' +
+      (chips ? '<div class="chips">' + chips + '</div>' : '') +
+      '<div class="kpis"><div><span>Entrada</span><b>' + fmtM(r.entrada) + '</b></div><div><span>A financiar</span><b>' + (r.financiado > 0 ? fmtM(r.financiado) : '—') + '</b></div><div><span>Cuota</span><b>' + cuota + '</b></div></div>' +
+      '<button class="btn btn-ghost btn-sm" onclick="toggleCar(' + a.id + ')">' + (open ? 'Ocultar desglose ▴' : 'Ver desglose ▾') + '</button>' + dl +
+      '<button class="plan-link" onclick="abrirPlan(' + a.id + ')">Ver tu plan con este auto ›</button></article>';
+  }).join('') + errores.map(a => '<div class="empty" style="text-align:left;">' + esc(a.nombre) + ': ' + esc(QAEngine.calcular(a, perfilMotor()).errores.join(', ')) + '. <button class="links del" style="background:none;border:none;color:var(--red-t);text-decoration:underline;font-family:inherit;cursor:pointer;" onclick="borrar(' + a.id + ')">Quitar</button></div>').join('') + '</div>';
+}
+function toggleCar(id) { abierto = abierto === id ? null : id; render(); }
+function copiarPatente(p) { try { navigator.clipboard.writeText(p); toast('Patente ' + p + ' copiada: pegala en la consulta'); } catch (e) {} }
+
+// ── Pantalla: Tu plan con este auto ──────────────────────────────────────
+let planId = null, cmpId = null;
+function abrirPlan(id) {
+  planId = id; const lista = calcTodos();
+  const otros = lista.filter(x => x.a.id !== id); cmpId = otros.length ? otros[0].a.id : null;
+  renderPlan(); $('s-main').classList.add('hidden'); $('s-plan').classList.remove('hidden'); window.scrollTo(0, 0);
+  history.pushState({ plan: id }, '');
+}
+function cerrarPlan(fromPop) { $('s-plan').classList.add('hidden'); $('s-main').classList.remove('hidden'); if (!fromPop) history.back(); }
+window.addEventListener('popstate', () => { if (!$('s-plan').classList.contains('hidden')) cerrarPlan(true); });
+function renderPlan() {
+  const lista = calcTodos(), yo = lista.find(x => x.a.id === planId); if (!yo) { cerrarPlan(); return; }
+  const { a, r } = yo, Y = perfil.anios, max = Math.max(...r.plan.map(p => p.porMes), 1);
+  const rendTxt = perfil.rend === 0 ? 'en plazo fijo (empata la inflación)' : 'invertidos (+' + Math.round(perfil.rend * 100) + '% por año sobre la inflación)';
+  const notaAnio = (k, p) => {
+    if (r.financiado > 0 && k * 12 < r.cuotas) return k === 0 ? 'Incluye las cuotas del crédito.' : 'Sigue pagando cuotas.';
+    const antig = r.interp.antig + k + 1; return antig > 3 && antig <= 4 ? 'Fuera de garantía: empiezan las reparaciones.' : 'Seguro, energía, patente y service.';
+  };
+  let html = '<div class="topbar"><button class="back" onclick="cerrarPlan()" aria-label="Volver al ranking">‹</button><h1 style="font-size:20px;">Tu plan con este auto</h1></div>' +
+    '<section class="card" style="border-color:rgba(255,255,255,.30);gap:6px;"><h2 style="font-size:18px;">' + esc(a.nombre) + '</h2><span class="small">' + esc(interpTxt(a, r)) + ' · ' + Y + (Y === 1 ? ' año' : ' años') + ' · ' + (perfilMotor().kmAnio).toLocaleString('es-AR') + ' km por año</span>' +
+    '<div class="row" style="align-items:baseline;gap:6px;padding-top:6px;"><span class="big">' + fmtMil(r.porMes) + '</span><span class="sub">costo real por mes</span></div></section>' +
+    '<section style="display:flex;flex-direction:column;gap:12px;"><div style="display:flex;flex-direction:column;gap:4px;"><h2>De tu bolsillo, año por año</h2><p class="small">Cuotas, patente, seguro, energía y services. En pesos de hoy: con la inflación los montos van a subir, pero valen lo mismo.</p></div>' +
+    '<div class="card" style="gap:14px;"><div class="between"><span style="font-size:14px;font-weight:700;">Al comprar</span><b class="mono">' + fmtM(r.propio) + '</b></div>' +
+    '<p class="small" style="margin-top:-8px;">' + (r.financiado > 0 ? 'Tu plata. Los otros ' + fmtM(r.financiado) + ' se financian' + (r.tna === 0 ? ' a tasa 0%' : ' al ' + Math.round(r.tna * 100) + '% anual' + (r.tipoCredito === 'uva' ? ' UVA' : '')) + ' en ' + r.cuotas + ' cuotas.' : 'Todo de contado.') + '</p>' +
+    r.plan.map((p, k) => '<div style="display:flex;flex-direction:column;gap:6px;"><div class="between"><span style="font-size:14px;font-weight:700;">Año ' + p.anio + '</span><b class="mono">' + fmtMil(p.porMes) + '<span style="font-family:\'M PLUS Rounded 1c\',sans-serif;font-size:12px;font-weight:500;color:var(--dim);"> por mes</span></b></div>' +
+      '<div class="bar"><i style="width:' + Math.max(3, Math.round(p.porMes / max * 100)) + '%"></i></div><span class="small">' + notaAnio(k, p) + '</span></div>').join('') +
+    '<div class="between" style="padding-top:12px;border-top:1px solid var(--border);"><span style="font-size:14px;font-weight:700;">Al venderlo</span><b class="mono" style="color:var(--green-t);">+ ' + fmtM(r.reventa) + '</b></div></div></section>' +
+    '<section class="card" style="gap:10px;"><h2>¿Y si no lo comprás?</h2>' +
+    '<p style="font-size:13px;color:rgba(255,255,255,.8);">Tus ' + fmtM(r.propio) + ' ' + rendTxt + ' valdrían <b style="color:#fff;">' + fmtM(r.sinAuto.capitalInvertido) + '</b> en ' + Y + (Y === 1 ? ' año' : ' años') + ', en pesos de hoy.</p>' +
+    '<p style="font-size:13px;color:rgba(255,255,255,.8);">Tener este auto ' + Y + (Y === 1 ? ' año' : ' años') + ' te cuesta en total <b style="color:#fff;">' + fmtM(r.total) + '</b>, contando lo que tu plata deja de rendir y lo que recuperás al venderlo.</p>' +
+    '<p class="small">Sin auto igual te tenés que mover: eso lo vas a poder comparar en "¿Qué pasaría si…?", que viene pronto.</p></section>';
+  const otros = lista.filter(x => x.a.id !== planId);
+  if (otros.length) {
+    const o = otros.find(x => x.a.id === cmpId) || otros[0], q = o.r;
+    const resto = arr => arr.length ? arr.reduce((s, p) => s + p.porMes, 0) / arr.length : null;
+    const filas = [
+      ['Costo real por mes', r.porMes, q.porMes, 'min'], ['Pagás al comprar', r.propio, q.propio, 'min'],
+      ['Bolsillo por mes, año 1', r.plan[0].porMes, q.plan[0].porMes, 'min']
+    ];
+    if (Y > 1) filas.push(['Bolsillo por mes, años 2 a ' + Y, resto(r.plan.slice(1)), resto(q.plan.slice(1)), 'min']);
+    filas.push(['Recuperás al vender', r.reventa, q.reventa, 'max'], ['Costo total en ' + Y + (Y === 1 ? ' año' : ' años'), r.total, q.total, 'min']);
+    const corto = s => s.length > 16 ? s.slice(0, 15) + '…' : s;
+    html += '<section style="display:flex;flex-direction:column;gap:12px;"><h2>Comparalo con</h2>' +
+      '<select class="in" onchange="cmpId=+this.value;renderPlan()" aria-label="Elegí otro auto para comparar">' + otros.map(x => '<option value="' + x.a.id + '"' + (x.a.id === o.a.id ? ' selected' : '') + '>' + esc(x.a.nombre) + (x.r.interp.usado ? ' ' + x.r.interp.anio : ' 0km') + '</option>').join('') + '</select>' +
+      '<div class="card" style="gap:10px;"><div class="cmp h"><span></span><span style="text-align:right;">' + esc(corto(a.nombre)) + '</span><span style="text-align:right;">' + esc(corto(o.a.nombre)) + '</span></div>' +
+      filas.map(([k, x, y, m]) => {
+        const iguales = Math.abs(x - y) < 1, mejorX = !iguales && (m === 'min' ? x < y : x > y);
+        const f = v => v >= 1e7 ? fmtM(v) : fmtMil(v);
+        return '<div class="cmp"><span class="k">' + k + '</span><span class="v' + (mejorX ? ' g' : '') + '">' + f(x) + '</span><span class="v' + (!iguales && !mejorX ? ' g' : '') + '">' + f(y) + '</span></div>';
+      }).join('') + '</div><div class="verdict">' + veredicto(a, r, o.a, q) + '</div></section>';
+  }
+  html += '<div class="appfoot"><svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="atg-plan" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB265"/><stop offset=".55" stop-color="#FF6B35"/><stop offset="1" stop-color="#FF3D57"/></linearGradient></defs><circle cx="19" cy="26" r="5.5" fill="url(#atg-plan)"/><path d="M16.92 14.18 A12 12 0 1 1 16.92 37.82" stroke="url(#atg-plan)" stroke-width="3.4" stroke-linecap="round"/><path d="M15.61 6.80 A19.5 19.5 0 1 1 15.61 45.20" stroke="url(#atg-plan)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><span>altouch · soluciones de bolsillo</span></div>';
+  $('s-plan').innerHTML = html;
+}
+function veredicto(a, r, b, q) {
+  const n1 = esc(a.nombre), n2 = esc(b.nombre), dm = q.porMes - r.porMes, db = r.plan[0].porMes - q.plan[0].porMes;
+  if (Math.abs(dm) < 5000) return n1 + ' y ' + n2 + ' te salen prácticamente lo mismo por mes. Decidí por lo que no está en los números: tamaño, comodidad, confianza en la marca.';
+  let t;
+  if (dm > 0) {
+    t = n1 + ' te sale ' + fmtMil(dm) + ' menos por mes que ' + n2 + '.';
+    if (db > q.plan[0].porMes * 0.1) t += ' Pero el primer año te pide ' + fmtMil(db) + ' más por mes de bolsillo. Si llegás cómodo al primer año, ' + n1 + ' conviene.';
+    else t += ' Y además te pide menos de bolsillo el primer año.';
+  } else {
+    t = n1 + ' te sale ' + fmtMil(-dm) + ' más por mes que ' + n2 + '.';
+    if (db < 0) t += ' A cambio, el primer año te pide ' + fmtMil(-db) + ' menos por mes de bolsillo.';
+  }
+  return t;
+}
+
+// ── Valores del día (valores.json, generado por el proceso diario) ───────
+fetch('./valores.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => {
+  if (!v) return;
+  ['dolar', 'naftaSuper', 'naftaPremium', 'gasoil', 'kwh', 'inflacion', 'fecha', 'fuentes'].forEach(k => { if (v[k] != null) VALORES[k] = v[k]; });
+  cargarPerfilUI(); render();
+}).catch(() => {});
+
+// ── Catálogo (catalogo.json) ─────────────────────────────────────────────
+function llenarCatalogo() { $('catalogo').innerHTML = CATALOGO.map(c => '<option value="' + esc(c.nombre) + '">').join(''); }
+fetch('./catalogo.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || !Array.isArray(j.modelos) || !j.modelos.length) return;
+  CATALOGO = j.modelos; GUIA_CCA = j.guiaCCA || {};
+  // los autos ya cargados toman la ficha nueva si su modelo está en el catálogo
+  autos.forEach(a => { const c = buscarCatalogo(a.nombre); if (c) { a.consumo = c.consumo; a.dep = c.dep; a.incierta = !!c.incierta; a.catalogo = true; } });
+  llenarCatalogo(); render();
+}).catch(() => {});
+
+// ── Arranque ─────────────────────────────────────────────────────────────
+llenarCatalogo();
+bindPerfil(); cargarPerfilUI();
+segBind('seg-mon', () => actualizarForm()); segBind('seg-cred', () => {});
+['a-modelo'].forEach(id => $(id).addEventListener('input', onModelo));
+['a-anio', 'a-km', 'a-precio'].forEach(id => $(id).addEventListener('input', actualizarForm));
+actualizarForm(); render();
+</script>
+<script>
+// ── Instalación PWA ──────────────────────────────────────────────────────
+let deferredPrompt = null;
+const IS_IOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_SAFARI = /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(navigator.userAgent);
+const IS_STANDALONE = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; const b = $('install-btn'); if (b && !IS_STANDALONE) b.style.display = 'flex'; });
+if (!IS_STANDALONE && !lsGet(LS.installed, false)) { const b = $('install-btn'); if (b) b.style.display = 'flex'; }
+function installPWA() {
+  if (IS_IOS) {
+    if (IS_STANDALONE) { toast('Ya la tenés instalada 🎉'); return; }
+    if (!IS_SAFARI) { showInstallHelp('Abrila en Safari', 'En iPhone solo se puede instalar desde Safari.<br><br>1. Tocá el menú (⋯) de este navegador<br>2. Elegí <b>"Abrir en Safari"</b><br>3. Ahí volvé a tocar "Instalar en mi celular"'); return; }
+    showInstallHelp('Instalar en tu iPhone', '1. Tocá el botón <b>Compartir</b> ⬆️ (abajo, en el centro de Safari)<br>2. Bajá en la lista y elegí <b>"Agregar a pantalla de inicio"</b><br>3. Tocá <b>"Agregar"</b> arriba a la derecha<br><br>Ojo: si después la sacás de la pantalla de inicio, iOS te borra los autos cargados.');
+    return;
+  }
+  if (!deferredPrompt) { showInstallHelp('Instalar ¿Qué auto me conviene?', 'Tu navegador no te deja instalarla desde acá, pero sí desde su menú:<br><br>1. Tocá el menú <b>⋮</b> arriba a la derecha<br>2. Elegí <b>"Instalar"</b> o <b>"Agregar a la pantalla principal"</b><br>3. Confirmá<br><br>Si no te aparece esa opción, probá recargar la página.'); return; }
+  deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { deferredPrompt = null; const b = $('install-btn'); if (b) b.style.display = 'none'; });
+}
+window.addEventListener('appinstalled', () => { deferredPrompt = null; lsSet(LS.installed, true); const b = $('install-btn'); if (b) b.style.display = 'none'; try { toast('¡Listo, quedó instalada!'); } catch (e) {} });
+function showInstallHelp(titulo, htmlPasos) {
+  document.getElementById('install-help')?.remove();
+  const ov = document.createElement('div'); ov.id = 'install-help';
+  ov.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(6,14,20,.72);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;padding:16px;';
+  ov.innerHTML = '<div style="background:#1A2B3C;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:20px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5);font-size:15px;line-height:1.6;margin-bottom:env(safe-area-inset-bottom);">' +
+    '<div style="font-size:19px;font-weight:800;margin-bottom:12px;">📲 ' + titulo + '</div><div style="opacity:.9;">' + htmlPasos + '</div>' +
+    '<button id="install-help-close" style="margin-top:18px;width:100%;height:50px;border:none;border-radius:14px;font-family:inherit;font-size:16px;font-weight:700;background:linear-gradient(135deg,#8FD3FF 0%,#3A8DFF 55%,#4B4FE0 100%);color:#fff;cursor:pointer;">Entendido</button></div>';
+  ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+  ov.querySelector('#install-help-close').addEventListener('click', () => ov.remove());
+  document.body.appendChild(ov);
+}
+
+// ── Service Worker + detección de versión nueva ──────────────────────────
+const APP_VERSION = document.querySelector('meta[name="app-version"]')?.content || '0';
+let swReg = null, waitingSW = null, refreshing = false;
+function showUpdateBar() { $('update-bar').classList.add('on'); }
+function hideUpdateBar() { $('update-bar').classList.remove('on'); }
+function applyUpdate() {
+  const b = $('ub-btn'); if (b) { b.textContent = 'Actualizando…'; b.disabled = true; }
+  if (waitingSW) { waitingSW.postMessage({ type: 'SKIP_WAITING' }); setTimeout(() => { if (!refreshing) { refreshing = true; location.reload(); } }, 2500); }
+  else { refreshing = true; location.reload(); }
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController || refreshing) return; refreshing = true; location.reload(); });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      swReg = reg;
+      if (reg.waiting && navigator.serviceWorker.controller) { waitingSW = reg.waiting; showUpdateBar(); }
+      reg.addEventListener('updatefound', () => { const nw = reg.installing; if (!nw) return;
+        nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) { waitingSW = nw; showUpdateBar(); } }); });
+    }).catch(() => {});
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && swReg) swReg.update().catch(() => {}); });
+  setInterval(() => { if (swReg) swReg.update().catch(() => {}); }, 30 * 60 * 1000);
+}
+$('v-tag').textContent = 'v' + APP_VERSION;
+</script>
+
+<div id="altouch-ad-slot" aria-hidden="false"></div>
+<style>
+  #altouch-ad-slot{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;z-index:40;display:none;}
+  #altouch-ad-slot.is-visible{display:block;}
+  .altouch-ad{display:flex;flex-direction:column;gap:2px;padding:9px 18px calc(9px + env(safe-area-inset-bottom));background:var(--bg-2,#22384B);border-top:1px solid var(--border,rgba(255,255,255,.12));text-decoration:none;}
+  .altouch-ad-eyebrow{font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint,rgba(255,255,255,.40));}
+  .altouch-ad-text{font-size:13px;color:var(--dim,rgba(255,255,255,.62));}
+</style>
+<script>
+(function () {
+  var APP_SLUG = 'queauto'; // <-- coincide con la clave en ads-config.json
+  fetch('/ads-config.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cfg) {
+      if (!cfg) return; var conf = cfg[APP_SLUG]; if (!conf || !conf.enabled) return;
+      var slot = document.getElementById('altouch-ad-slot');
+      slot.innerHTML = '<a class="altouch-ad" href="' + conf.url + '" target="_blank" rel="noopener"><span class="altouch-ad-eyebrow">' + (conf.label || 'TAMBIÉN EN ALTOUCH') + '</span><span class="altouch-ad-text">' + conf.text + '</span></a>';
+      slot.classList.add('is-visible');
+    }).catch(function () {});
+})();
+</script>
+</body>
+</html>

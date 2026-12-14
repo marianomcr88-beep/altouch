@@ -36,7 +36,8 @@
     {"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"CryptoGest","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://altouch.com.ar/cryptogest","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}},
     {"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Findes","applicationCategory":"LifestyleApplication","operatingSystem":"Web","url":"https://altouch.com.ar/findes","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}},
     {"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Turno cercano","applicationCategory":"MedicalApplication","operatingSystem":"Web","url":"https://altouch.com.ar/turnocercano","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}},
-    {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"¿Cuál conviene?","applicationCategory":"ShoppingApplication","operatingSystem":"Web","url":"https://altouch.com.ar/cualconviene","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}}
+    {"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"¿Cuál conviene?","applicationCategory":"ShoppingApplication","operatingSystem":"Web","url":"https://altouch.com.ar/cualconviene","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}},
+    {"@type":"ListItem","position":6,"item":{"@type":"SoftwareApplication","name":"¿Qué auto me conviene?","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://altouch.com.ar/queauto","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"}}}
   ]
 }
 </script>
@@ -200,6 +201,9 @@ footer{
       <linearGradient id="grad-salud" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
         <stop stop-color="#C8E893"/><stop offset=".55" stop-color="#4CAF50"/><stop offset="1" stop-color="#1B5E20"/>
       </linearGradient>
+      <linearGradient id="grad-queauto" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#8FD3FF"/><stop offset=".55" stop-color="#3A8DFF"/><stop offset="1" stop-color="#4B4FE0"/>
+      </linearGradient>
     </defs>
   </svg>
 
@@ -258,6 +262,22 @@ footer{
         <div class="body">
           <div class="name">¿Cuál conviene?</div>
           <p class="blurb">Comparás hasta 5 productos y te decimos cuál sale menos por kilo, litro o unidad.</p>
+        </div>
+        <span class="arrow" aria-hidden="true">›</span>
+      </a>
+
+      <a class="tile" href="queauto/" data-umami-event="click-queauto">
+        <svg class="icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="52" height="52" rx="14.56" fill="url(#grad-queauto)"/>
+          <g transform="translate(26 26.5) scale(0.62) translate(-33.5 -17)" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M10.5 25H6.5V18.5L8.5 13.5L17 9.5Q24.5 7.3 33 8L45 14.5L56 17Q60.5 18.3 60.5 22V25H53.5"/><path d="M21.5 25H42.5"/>
+            <circle cx="16" cy="25" r="5.2"/><circle cx="48" cy="25" r="5.2"/>
+            <path d="M18 15.5L22.5 11.6Q27.5 10.3 32.6 10.6L40 15.5Z" fill="#fff" stroke-width="1.6"/>
+          </g>
+        </svg>
+        <div class="body">
+          <div class="name">¿Qué auto me conviene?</div>
+          <p class="blurb">Compará usados y 0km por lo que te cuestan de verdad por mes: compra, gastos, intereses y reventa.</p>
         </div>
         <span class="arrow" aria-hidden="true">›</span>
       </a>

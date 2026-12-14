@@ -22,5 +22,11 @@
     "label": "TAMBIÉN EN ALTOUCH",
     "text": "NMCLB — sumá tus cuentas y mirá si el total cierra.",
     "url": "https://altouch.com.ar/nmclb"
+  },
+  "queauto": {
+    "enabled": false,
+    "label": "TAMBIÉN EN ALTOUCH",
+    "text": "¿Cuál conviene? — compará precios por kilo, litro o unidad.",
+    "url": "https://altouch.com.ar/cualconviene"
   }
 }

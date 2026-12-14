@@ -1,0 +1,13 @@
+{
+  "fecha": "14/12/2026",
+  "dolar": 1655,
+  "naftaSuper": 2195,
+  "naftaPremium": 2371,
+  "kwh": 250,
+  "inflacion": 0.24,
+  "fuentes": "Dólar oficial: cierre 10/12/2026. Nafta: YPF Santa Fe. Gasoil: estimado (Diesel 500). Inflación: expectativa del REM del Banco Central (nov 2026). Luz: estimado.",
+  "fechaInflacion": "nov 2026",
+  "fechaDolar": "10/12/2026",
+  "fechaNafta": "carga manual",
+  "gasoil": 2230
+}
