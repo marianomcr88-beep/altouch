@@ -1,13 +1,13 @@
 {
-  "fecha": "16/12/2026",
+  "fecha": "17/12/2026",
   "dolar": 1645,
   "naftaSuper": 2195,
   "naftaPremium": 2371,
   "kwh": 250,
   "inflacion": 0.24,
-  "fuentes": "Dólar oficial: 16/12/2026. Nafta y gasoil: YPF Santa Fe (Secretaría de Energía), carga manual. Inflación: expectativa del REM del Banco Central (nov 2026). Luz: estimado.",
+  "fuentes": "Dólar oficial: 17/12/2026. Nafta y gasoil: YPF Santa Fe (Secretaría de Energía), carga manual. Inflación: expectativa del REM del Banco Central (nov 2026). Luz: estimado.",
   "fechaInflacion": "nov 2026",
-  "fechaDolar": "16/12/2026",
+  "fechaDolar": "17/12/2026",
   "fechaNafta": "carga manual",
   "gasoil": 2230
 }
